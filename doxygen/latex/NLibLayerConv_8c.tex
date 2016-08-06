@@ -1,0 +1,490 @@
+\hypertarget{NLibLayerConv_8c}{}\section{src/modules/\+N\+Lib\+Layer\+Conv.c File Reference}
+\label{NLibLayerConv_8c}\index{src/modules/\+N\+Lib\+Layer\+Conv.\+c@{src/modules/\+N\+Lib\+Layer\+Conv.\+c}}
+
+
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Convolutional layer on the C\+PU.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{structNLibLayerConvSub}{N\+Lib\+Layer\+Conv\+Sub}
+\begin{DoxyCompactList}\small\item\em Private data structure containing the specific data of a convolutional layer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \hyperlink{NLibLayerConv_8c_a87fd6209373dd505bded6aa31acfb316}{nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the layer supports training via backpropagation. Currently, backpropagation is not implemented on C\+P\+U-\/\+Convolutional-\/layers. \end{DoxyCompactList}\item 
+static gsl\+\_\+vector $\ast$ \hyperlink{NLibLayerConv_8c_a07a66675dd5f864e1dc8fabb19935465}{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns an internal pointer to the activation vector. \end{DoxyCompactList}\item 
+static gsl\+\_\+vector $\ast$ \hyperlink{NLibLayerConv_8c_a29773b6f0c8f15f327ab0f9bb7900726}{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns a newly allocated gsl\+\_\+vector containing the activations. \end{DoxyCompactList}\item 
+static gsl\+\_\+vector $\ast$ \hyperlink{NLibLayerConv_8c_a4a6cb683acc9533def5beee78f74e919}{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns an internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. Currently does nothing useful since backpropagation is unsupported on C\+P\+U-\/\+Convolutional-\/layers. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_ab68acf9fc1e481db3382a204f3f40d40}{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$c, uint\+\_\+fast32\+\_\+t $\ast$h, uint\+\_\+fast32\+\_\+t $\ast$w)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s dimensions to the pointers passed as parameters. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a5328480867b77e3a918d90bc26bc90c3}{nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Internal function to calculate the layer\textquotesingle{}s weighted/convolutions. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a537feb85800744bcf9ec60cfb037ec3a}{nlib\+\_\+layer\+\_\+conv\+\_\+feedforward} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Calculates the layer\textquotesingle{}s activations. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a13d9f0d955a081df94bde2f43dcfa649}{nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)
+\begin{DoxyCompactList}\small\item\em Propagates the error backwards through the layer and updates its gradients. \end{DoxyCompactList}\item 
+static char $\ast$ \hyperlink{NLibLayerConv_8c_af0991d23decf52901604c7ec70c62595}{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Generates a human-\/readable string describing the layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_abdea6f457047c53b078bd5b7e2a1a594}{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, xml\+Text\+Writer\+Ptr writer)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s metadata to an xml-\/node. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a63719c6f52778396efba2035397bb4b3}{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s weights and biases to a binary stream. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a3508b58e6b9a3907e2445d7cbe5f1213}{nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Reads the layer\textquotesingle{}s weights and biases from a binary stream. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a49ba186923fdee0c389da949b74e8c5b}{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Prepares the layer for training and allocates needed resources. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_af2e30b0b4784f5d06821793131065909}{nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Finishes training and deallocates training resources. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_aa5bbe9cc7231e2ccbcbeffcd14f0aac7}{nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s batch size for propagation. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_a00f3d43d5108c09fa124de71a822bf1d}{nlib\+\_\+layer\+\_\+conv\+\_\+free} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Frees the memory used by a Convolutional layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerConv_8c_aa78dd8411fbd12c9a384ca6b6e070e67}{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Initializes the layer\textquotesingle{}s weights and biases with random values in range \mbox{[}-\/1, 1\mbox{]}. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerConv_8c_a098403c65ac14b3fdb963c0a17419624}{nlib\+\_\+layer\+\_\+conv\+\_\+init} (const char $\ast$name, uint\+\_\+fast32\+\_\+t feature\+\_\+maps, uint\+\_\+fast32\+\_\+t receptive\+\_\+field, uint\+\_\+fast32\+\_\+t stride, uint\+\_\+fast32\+\_\+t activation\+\_\+id, \hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} reg\+\_\+method, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer)
+\begin{DoxyCompactList}\small\item\em Creates a new Convolutional layer running on the C\+PU. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerConv_8c_a333a5d5f731e700bec3cfb0f6366a0f7}{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml} (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new Convolutional layer running on the C\+PU according to an xml-\/node. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayerModuleMetaDef}{N\+Lib\+Layer\+Module\+Meta\+Def} $\ast$ \hyperlink{NLibLayerConv_8c_a9a36cae4d39ce5bb8721620f905a453e}{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def} ()
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Convolutional layer on the C\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+23/04/2016
+\end{DoxyDate}
+Currently, this layer does not support backpropagation. The layer is compatible with Fully\+Connected-\/, Convolutional-\/ and Pooling-\/layers in both directions, but must not be used together with layers using C\+U\+DA. A Convolutional layer can only be used as a hidden layer. 
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)}{nlib_layer_conv_backpropagate(NLibLayer *self, uint_fast32_t *indices)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{indices}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a13d9f0d955a081df94bde2f43dcfa649}{}\label{NLibLayerConv_8c_a13d9f0d955a081df94bde2f43dcfa649}
+
+
+Propagates the error backwards through the layer and updates its gradients. 
+
+The calculated gradients have to be applied with \+\_\+apply\+\_\+gradients(), later. This function will throw a critical error if called since backpropagation currently is not supported on C\+P\+U-\/\+Convolutional-\/layers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em indices} & Array containg mini\+\_\+batch\+\_\+size indices of the previously uploaded training data. Can be N\+U\+LL on non-\/output layers. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_can_backpropagate(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static bool nlib\+\_\+layer\+\_\+conv\+\_\+can\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a87fd6209373dd505bded6aa31acfb316}{}\label{NLibLayerConv_8c_a87fd6209373dd505bded6aa31acfb316}
+
+
+Returns whether the layer supports training via backpropagation. Currently, backpropagation is not implemented on C\+P\+U-\/\+Convolutional-\/layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if backpropagation is supported 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward@{nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward@{nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_convolve_forward(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+convolve\+\_\+forward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a5328480867b77e3a918d90bc26bc90c3}{}\label{NLibLayerConv_8c_a5328480867b77e3a918d90bc26bc90c3}
+
+
+Internal function to calculate the layer\textquotesingle{}s weighted/convolutions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_exit_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+exit\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_af2e30b0b4784f5d06821793131065909}{}\label{NLibLayerConv_8c_af2e30b0b4784f5d06821793131065909}
+
+
+Finishes training and deallocates training resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+feedforward@{nlib\+\_\+layer\+\_\+conv\+\_\+feedforward}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+feedforward@{nlib\+\_\+layer\+\_\+conv\+\_\+feedforward}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+feedforward(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_feedforward(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+feedforward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a537feb85800744bcf9ec60cfb037ec3a}{}\label{NLibLayerConv_8c_a537feb85800744bcf9ec60cfb037ec3a}
+
+
+Calculates the layer\textquotesingle{}s activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+free@{nlib\+\_\+layer\+\_\+conv\+\_\+free}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+free@{nlib\+\_\+layer\+\_\+conv\+\_\+free}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+free(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_free(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a00f3d43d5108c09fa124de71a822bf1d}{}\label{NLibLayerConv_8c_a00f3d43d5108c09fa124de71a822bf1d}
+
+
+Frees the memory used by a Convolutional layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_get_activations(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static gsl\+\_\+vector$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a07a66675dd5f864e1dc8fabb19935465}{}\label{NLibLayerConv_8c_a07a66675dd5f864e1dc8fabb19935465}
+
+
+Returns an internal pointer to the activation vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Internal pointer to the activation vector. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_get_activations_uniform(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static gsl\+\_\+vector$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+activations\+\_\+uniform (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a29773b6f0c8f15f327ab0f9bb7900726}{}\label{NLibLayerConv_8c_a29773b6f0c8f15f327ab0f9bb7900726}
+
+
+Returns a newly allocated gsl\+\_\+vector containing the activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Newly allocated gsl\+\_\+vector containing the layer\textquotesingle{}s activations. Should be freed with gsl\+\_\+vector\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_get_derivative_activations(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static gsl\+\_\+vector$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+derivative\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a4a6cb683acc9533def5beee78f74e919}{}\label{NLibLayerConv_8c_a4a6cb683acc9533def5beee78f74e919}
+
+
+Returns an internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. Currently does nothing useful since backpropagation is unsupported on C\+P\+U-\/\+Convolutional-\/layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_get_descriptive_string(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static char$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+descriptive\+\_\+string (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_af0991d23decf52901604c7ec70c62595}{}\label{NLibLayerConv_8c_af0991d23decf52901604c7ec70c62595}
+
+
+Generates a human-\/readable string describing the layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated string that should be freed with g\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params@{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$c, uint\+\_\+fast32\+\_\+t $\ast$h, uint\+\_\+fast32\+\_\+t $\ast$w)}{nlib_layer_conv_get_tensor_params(NLibLayer *self, uint_fast32_t *c, uint_fast32_t *h, uint_fast32_t *w)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+get\+\_\+tensor\+\_\+params (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{c, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{h, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{w}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_ab68acf9fc1e481db3382a204f3f40d40}{}\label{NLibLayerConv_8c_ab68acf9fc1e481db3382a204f3f40d40}
+
+
+Writes the layer\textquotesingle{}s dimensions to the pointers passed as parameters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em c} & Pointer to an uint\+\_\+fast32\+\_\+t to which the number of feature maps will be written. \\
+\hline
+{\em h} & Pointer to uint\+\_\+fast32\+\_\+t to which the height of each feature map in 2\+D-\/space will be written. \\
+\hline
+{\em w} & Pointer to uint\+\_\+fast32\+\_\+t to which the width of each feature map in 2\+D-\/space will be written. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+init@{nlib\+\_\+layer\+\_\+conv\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+init@{nlib\+\_\+layer\+\_\+conv\+\_\+init}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+init(const char $\ast$name, uint\+\_\+fast32\+\_\+t feature\+\_\+maps, uint\+\_\+fast32\+\_\+t receptive\+\_\+field, uint\+\_\+fast32\+\_\+t stride, uint\+\_\+fast32\+\_\+t activation\+\_\+id, N\+Lib\+Regularization\+Method reg\+\_\+method, N\+Lib\+Layer $\ast$prev\+\_\+layer)}{nlib_layer_conv_init(const char *name, uint_fast32_t feature_maps, uint_fast32_t receptive_field, uint_fast32_t stride, uint_fast32_t activation_id, NLibRegularizationMethod reg_method, NLibLayer *prev_layer)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+init (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name, }
+\item[{uint\+\_\+fast32\+\_\+t}]{feature\+\_\+maps, }
+\item[{uint\+\_\+fast32\+\_\+t}]{receptive\+\_\+field, }
+\item[{uint\+\_\+fast32\+\_\+t}]{stride, }
+\item[{uint\+\_\+fast32\+\_\+t}]{activation\+\_\+id, }
+\item[{{\bf N\+Lib\+Regularization\+Method}}]{reg\+\_\+method, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerConv_8c_a098403c65ac14b3fdb963c0a17419624}{}\label{NLibLayerConv_8c_a098403c65ac14b3fdb963c0a17419624}
+
+
+Creates a new Convolutional layer running on the C\+PU. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & String containing the new layer\textquotesingle{}s name. \\
+\hline
+{\em feature\+\_\+maps} & Number of feature maps. \\
+\hline
+{\em receptive\+\_\+field} & Size of each neuron\textquotesingle{}s receptive field. \\
+\hline
+{\em stride} & Stride \\
+\hline
+{\em activation\+\_\+id} & ID of the activation function returned by the Module\+Loader. \\
+\hline
+{\em reg\+\_\+method} & Regularization method (either N\+L\+I\+B\+\_\+\+R\+E\+G\+U\+L\+A\+R\+I\+Z\+A\+T\+I\+O\+N\+\_\+\+L2 or \+\_\+\+N\+O\+NE). \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated Convolutional layer that should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage, or N\+U\+LL if an error occurred. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_init_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a49ba186923fdee0c389da949b74e8c5b}{}\label{NLibLayerConv_8c_a49ba186923fdee0c389da949b74e8c5b}
+
+
+Prepares the layer for training and allocates needed resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values@{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values@{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_conv_init_values(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+init\+\_\+values (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_aa78dd8411fbd12c9a384ca6b6e070e67}{}\label{NLibLayerConv_8c_aa78dd8411fbd12c9a384ca6b6e070e67}
+
+
+Initializes the layer\textquotesingle{}s weights and biases with random values in range \mbox{[}-\/1, 1\mbox{]}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml(xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}{nlib_layer_conv_new_from_xml(xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerConv_8c_a333a5d5f731e700bec3cfb0f6366a0f7}{}\label{NLibLayerConv_8c_a333a5d5f731e700bec3cfb0f6366a0f7}
+
+
+Creates a new Convolutional layer running on the C\+PU according to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em doc} & Pointer to an xml-\/document. \\
+\hline
+{\em layer\+\_\+node} & Pointer to the xml-\/node in which the layer is defined. \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer}, or N\+U\+LL if an error occurred. The layer should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_conv_read_binary_from_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a3508b58e6b9a3907e2445d7cbe5f1213}{}\label{NLibLayerConv_8c_a3508b58e6b9a3907e2445d7cbe5f1213}
+
+
+Reads the layer\textquotesingle{}s weights and biases from a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the binary stream to read from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_layer_conv_set_batch_size(NLibLayer *self, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+set\+\_\+batch\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_aa5bbe9cc7231e2ccbcbeffcd14f0aac7}{}\label{NLibLayerConv_8c_aa5bbe9cc7231e2ccbcbeffcd14f0aac7}
+
+
+Sets the layer\textquotesingle{}s batch size for propagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em batch\+\_\+size} & A positive number. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_conv_write_binary_to_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_a63719c6f52778396efba2035397bb4b3}{}\label{NLibLayerConv_8c_a63719c6f52778396efba2035397bb4b3}
+
+
+Writes the layer\textquotesingle{}s weights and biases to a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the F\+I\+L\+E-\/stream. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml(\+N\+Lib\+Layer $\ast$self, xml\+Text\+Writer\+Ptr writer)}{nlib_layer_conv_write_xml(NLibLayer *self, xmlTextWriterPtr writer)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+conv\+\_\+write\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{xml\+Text\+Writer\+Ptr}]{writer}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerConv_8c_abdea6f457047c53b078bd5b7e2a1a594}{}\label{NLibLayerConv_8c_abdea6f457047c53b078bd5b7e2a1a594}
+
+
+Writes the layer\textquotesingle{}s metadata to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em writer} & Pointer to the xml\+Text\+Writer to use. A node for the layer must already have been created. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}!nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}}
+\index{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}!N\+Lib\+Layer\+Conv.\+c@{N\+Lib\+Layer\+Conv.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}{nlib_layer_module_get_meta_def()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Meta\+Def}$\ast$ nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerConv_8c_a9a36cae4d39ce5bb8721620f905a453e}{}\label{NLibLayerConv_8c_a9a36cae4d39ce5bb8721620f905a453e}

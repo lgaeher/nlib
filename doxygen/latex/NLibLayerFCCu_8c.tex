@@ -1,0 +1,664 @@
+\hypertarget{NLibLayerFCCu_8c}{}\section{src/modules/\+N\+Lib\+Layer\+F\+C\+Cu.c File Reference}
+\label{NLibLayerFCCu_8c}\index{src/modules/\+N\+Lib\+Layer\+F\+C\+Cu.\+c@{src/modules/\+N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+
+
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Fully\+Connected layer on the G\+PU.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{structNLibLayerFCCuSub}{N\+Lib\+Layer\+F\+C\+Cu\+Sub}
+\begin{DoxyCompactList}\small\item\em Data structure containing the specific data of a Fully\+Connected C\+U\+DA layer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \hyperlink{NLibLayerFCCu_8c_a59951a091d5e00c588304847e41e3554}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$weights\+\_\+host, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$biases\+\_\+host)
+\begin{DoxyCompactList}\small\item\em Copies the weight matrix and bias vector into device memory. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_aa3d601dc12fc25c49f54149dae6bacca}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$weights\+\_\+host, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$biases\+\_\+host)
+\begin{DoxyCompactList}\small\item\em Copies the weight matrix and bias vector from device memory into host memory. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_add43321923e5429522512b9c74026a07}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, gsl\+\_\+vector $\ast$v)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s activations. Should only be used for input layers. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a02bc128d8d71e95652fcca2bfdcb49a5}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Uploads an array of vectors used for training input or desired output to the layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a24624e0db60aa2a95c78a2ebf00c526e}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)
+\begin{DoxyCompactList}\small\item\em Inputs a previously uploaded training batch. Can only be used on input layers. \end{DoxyCompactList}\item 
+static bool \hyperlink{NLibLayerFCCu_8c_a25915add41d112faa98b18cfa023360f}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the layer supports training via backpropagation. \end{DoxyCompactList}\item 
+static D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{NLibLayerFCCu_8c_a2aa8d67bc26a5cb1426f5257e7475207}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns an internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a98f916e711d9b78126d566a49bb1ebe1}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$c, uint\+\_\+fast32\+\_\+t $\ast$h, uint\+\_\+fast32\+\_\+t $\ast$w)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s dimensions to the pointers passed as parameters. \end{DoxyCompactList}\item 
+static D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{NLibLayerFCCu_8c_a3c3d594acfab73bc02619a46a9eb7776}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns an internal pointer to the activation vector. \end{DoxyCompactList}\item 
+static gsl\+\_\+vector $\ast$ \hyperlink{NLibLayerFCCu_8c_a4c20ca39522171aef6534ee8aae02bf3}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns a newly allocated gsl\+\_\+vector containing the activations. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_afe29e857ac9eac74669a31c7d9c653d4}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$desired\+\_\+output)
+\begin{DoxyCompactList}\small\item\em Internal function that propagates the error backwards or calculates the output error if the layer at hand is the output layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a414265bb671e87bcfe8e292dcd21a387}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Applies the gradients calculated via backpropagation to weights and biases. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a605965f4219fe7f296bc505987caf037}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)
+\begin{DoxyCompactList}\small\item\em Propagates the error backwards through the layer and updates its gradients. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a6976dff18021637c38474ad3855f5205}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Internal function that calculates the layer\textquotesingle{}s weighted sums. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_adaddeb6482fd680f75c87ca9212a672d}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Calculate the layer\textquotesingle{}s activations. \end{DoxyCompactList}\item 
+static char $\ast$ \hyperlink{NLibLayerFCCu_8c_a5344aec8e26a5930a012d34f81f122a9}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Generates a human-\/readable string describing the layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a19effcce0bd7fb872d2a368fde6b9ead}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, xml\+Text\+Writer\+Ptr writer)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s metadata to an xml-\/node. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a295c12445965097955c230c23f06e78d}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s weights and biases to a binary stream. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_ad3ba27b37e7ac16c9b4f277de9d76920}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Reads the layer\textquotesingle{}s weights and biases from a binary stream. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_aef7fe6f894dfea30e7cd9e5a8c6d2220}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Prepares the layer for training and allocates needed resources. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_acfecd7bbfeae9f1ab2fbc01189108bf6}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Finishes training and deallocates training resources. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_abbc7265c68afd8a22d79aef2a9069ca5}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s batch size for propagation. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_a9652b89a5657098f97bae04ba10b9334}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Frees the memory used by the layer. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibLayerFCCu_8c_af191769e23a1c40f6595572ac3f4f611}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Initializes the layer\textquotesingle{}s weights and biases with random values in range \mbox{[}-\/1, 1\mbox{]}. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerFCCu_8c_ae2db03c562fa759183d643c5dda467d8}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init} (const char $\ast$name, uint\+\_\+fast32\+\_\+t width, uint\+\_\+fast32\+\_\+t height, uint\+\_\+fast32\+\_\+t activation\+\_\+id, uint\+\_\+fast32\+\_\+t cost\+\_\+id, \hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} reg\+\_\+method, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer)
+\begin{DoxyCompactList}\small\item\em Creates a new Fully\+Connected layer running on the G\+PU. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerFCCu_8c_ad85d6c84ca9460d7d9340ffad43499b9}{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml} (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new Fully\+Connected layer running on the G\+PU according to an xml-\/node. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayerModuleMetaDef}{N\+Lib\+Layer\+Module\+Meta\+Def} $\ast$ \hyperlink{NLibLayerFCCu_8c_a9a36cae4d39ce5bb8721620f905a453e}{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def} ()
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Fully\+Connected layer on the G\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+23/04/2016
+\end{DoxyDate}
+The layer is compatible with Fully\+Connected-\/, Convolutional-\/ and Pooling-\/layers in both directions, but must not be used together with layers not using C\+U\+DA. 
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_apply_gradients(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+apply\+\_\+gradients (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a414265bb671e87bcfe8e292dcd21a387}{}\label{NLibLayerFCCu_8c_a414265bb671e87bcfe8e292dcd21a387}
+
+
+Applies the gradients calculated via backpropagation to weights and biases. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)}{nlib_layer_fc_cu_backpropagate(NLibLayer *self, uint_fast32_t *indices)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{indices}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a605965f4219fe7f296bc505987caf037}{}\label{NLibLayerFCCu_8c_a605965f4219fe7f296bc505987caf037}
+
+
+Propagates the error backwards through the layer and updates its gradients. 
+
+The calculated gradients have to be applied with \+\_\+apply\+\_\+gradients(), later.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em indices} & Array containg mini\+\_\+batch\+\_\+size indices of the previously uploaded training data. Can be N\+U\+LL on non-\/output layers. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error(\+N\+Lib\+Layer $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$desired\+\_\+output)}{nlib_layer_fc_cu_calculate_error(NLibLayer *self, DATA_TYPE *desired_output)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+error (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{desired\+\_\+output}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_afe29e857ac9eac74669a31c7d9c653d4}{}\label{NLibLayerFCCu_8c_afe29e857ac9eac74669a31c7d9c653d4}
+
+
+Internal function that propagates the error backwards or calculates the output error if the layer at hand is the output layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em desired\+\_\+output} & Vector containing the desired output if the layer is the output layer, else N\+U\+LL is valid, too. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_calculate_weighted_sums(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+calculate\+\_\+weighted\+\_\+sums (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a6976dff18021637c38474ad3855f5205}{}\label{NLibLayerFCCu_8c_a6976dff18021637c38474ad3855f5205}
+
+
+Internal function that calculates the layer\textquotesingle{}s weighted sums. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_can_backpropagate(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static bool nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+can\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a25915add41d112faa98b18cfa023360f}{}\label{NLibLayerFCCu_8c_a25915add41d112faa98b18cfa023360f}
+
+
+Returns whether the layer supports training via backpropagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if backpropagation is supported 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device(\+N\+Lib\+Layer $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$weights\+\_\+host, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$biases\+\_\+host)}{nlib_layer_fc_cu_copy_from_device(NLibLayer *self, DATA_TYPE *weights_host, DATA_TYPE *biases_host)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+from\+\_\+device (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{weights\+\_\+host, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{biases\+\_\+host}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_aa3d601dc12fc25c49f54149dae6bacca}{}\label{NLibLayerFCCu_8c_aa3d601dc12fc25c49f54149dae6bacca}
+
+
+Copies the weight matrix and bias vector from device memory into host memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em weights\+\_\+host} & Pointer to target host memory for the weight matrix. The memory must already have been allocated. \\
+\hline
+{\em biases\+\_\+host} & Pointer to target host memory for the bias vector. The memory must already have been allocated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device(\+N\+Lib\+Layer $\ast$self, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$weights\+\_\+host, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$biases\+\_\+host)}{nlib_layer_fc_cu_copy_to_device(NLibLayer *self, DATA_TYPE *weights_host, DATA_TYPE *biases_host)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+copy\+\_\+to\+\_\+device (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{weights\+\_\+host, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{biases\+\_\+host}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a59951a091d5e00c588304847e41e3554}{}\label{NLibLayerFCCu_8c_a59951a091d5e00c588304847e41e3554}
+
+
+Copies the weight matrix and bias vector into device memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em weights\+\_\+host} & Pointer to the weight matrix in host memory. \\
+\hline
+{\em biases\+\_\+host} & Pointer to the bias vector in host memory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_exit_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+exit\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_acfecd7bbfeae9f1ab2fbc01189108bf6}{}\label{NLibLayerFCCu_8c_acfecd7bbfeae9f1ab2fbc01189108bf6}
+
+
+Finishes training and deallocates training resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_feedforward(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+feedforward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_adaddeb6482fd680f75c87ca9212a672d}{}\label{NLibLayerFCCu_8c_adaddeb6482fd680f75c87ca9212a672d}
+
+
+Calculate the layer\textquotesingle{}s activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_free(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a9652b89a5657098f97bae04ba10b9334}{}\label{NLibLayerFCCu_8c_a9652b89a5657098f97bae04ba10b9334}
+
+
+Frees the memory used by the layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_get_activations(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a3c3d594acfab73bc02619a46a9eb7776}{}\label{NLibLayerFCCu_8c_a3c3d594acfab73bc02619a46a9eb7776}
+
+
+Returns an internal pointer to the activation vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Internal pointer to the activation vector. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_get_activations_uniform(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static gsl\+\_\+vector$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+activations\+\_\+uniform (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a4c20ca39522171aef6534ee8aae02bf3}{}\label{NLibLayerFCCu_8c_a4c20ca39522171aef6534ee8aae02bf3}
+
+
+Returns a newly allocated gsl\+\_\+vector containing the activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Newly allocated gsl\+\_\+vector containing the layer\textquotesingle{}s activations. Should be freed with gsl\+\_\+vector\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_get_derivative_activations(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+derivative\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a2aa8d67bc26a5cb1426f5257e7475207}{}\label{NLibLayerFCCu_8c_a2aa8d67bc26a5cb1426f5257e7475207}
+
+
+Returns an internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Internal pointer to the vector containing the backpropagated partial derivatives with respect to the activations. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_get_descriptive_string(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static char$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+descriptive\+\_\+string (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a5344aec8e26a5930a012d34f81f122a9}{}\label{NLibLayerFCCu_8c_a5344aec8e26a5930a012d34f81f122a9}
+
+
+Generates a human-\/readable string describing the layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated string that should be freed with g\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$c, uint\+\_\+fast32\+\_\+t $\ast$h, uint\+\_\+fast32\+\_\+t $\ast$w)}{nlib_layer_fc_cu_get_tensor_params(NLibLayer *self, uint_fast32_t *c, uint_fast32_t *h, uint_fast32_t *w)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+get\+\_\+tensor\+\_\+params (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{c, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{h, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{w}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a98f916e711d9b78126d566a49bb1ebe1}{}\label{NLibLayerFCCu_8c_a98f916e711d9b78126d566a49bb1ebe1}
+
+
+Writes the layer\textquotesingle{}s dimensions to the pointers passed as parameters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em c} & Pointer to uint\+\_\+fast32\+\_\+t to which the number of feature maps will be written. \\
+\hline
+{\em h} & Pointer to uint\+\_\+fast32\+\_\+t to which the height of each feature map in 2\+D-\/space will be written. \\
+\hline
+{\em w} & Pointer to uint\+\_\+fast32\+\_\+t to which the width of each feature map in 2\+D-\/space will be written. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init(const char $\ast$name, uint\+\_\+fast32\+\_\+t width, uint\+\_\+fast32\+\_\+t height, uint\+\_\+fast32\+\_\+t activation\+\_\+id, uint\+\_\+fast32\+\_\+t cost\+\_\+id, N\+Lib\+Regularization\+Method reg\+\_\+method, N\+Lib\+Layer $\ast$prev\+\_\+layer)}{nlib_layer_fc_cu_init(const char *name, uint_fast32_t width, uint_fast32_t height, uint_fast32_t activation_id, uint_fast32_t cost_id, NLibRegularizationMethod reg_method, NLibLayer *prev_layer)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name, }
+\item[{uint\+\_\+fast32\+\_\+t}]{width, }
+\item[{uint\+\_\+fast32\+\_\+t}]{height, }
+\item[{uint\+\_\+fast32\+\_\+t}]{activation\+\_\+id, }
+\item[{uint\+\_\+fast32\+\_\+t}]{cost\+\_\+id, }
+\item[{{\bf N\+Lib\+Regularization\+Method}}]{reg\+\_\+method, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerFCCu_8c_ae2db03c562fa759183d643c5dda467d8}{}\label{NLibLayerFCCu_8c_ae2db03c562fa759183d643c5dda467d8}
+
+
+Creates a new Fully\+Connected layer running on the G\+PU. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & String containing the layer\textquotesingle{}s name. \\
+\hline
+{\em width} & Number of neurons in x-\/direction. \\
+\hline
+{\em height} & Number of neurons in y-\/direction. \\
+\hline
+{\em activation\+\_\+id} & The activation function\textquotesingle{}s ID returned by the Module\+Loader. Can be 0 for input layers. \\
+\hline
+{\em cost} & The cost function\textquotesingle{}s ID returned by the Module\+Loader. Can be 0 for non-\/output layers. \\
+\hline
+{\em reg\+\_\+method} & Regularization method (either N\+L\+I\+B\+\_\+\+R\+E\+G\+U\+L\+A\+R\+I\+Z\+A\+T\+I\+O\+N\+\_\+\+L2 or \+\_\+\+N\+O\+NE). \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the previous layer in the network. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a newly allocated Fully\+Connected layer. Must be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_init_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_aef7fe6f894dfea30e7cd9e5a8c6d2220}{}\label{NLibLayerFCCu_8c_aef7fe6f894dfea30e7cd9e5a8c6d2220}
+
+
+Prepares the layer for training and allocates needed resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_fc_cu_init_values(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+init\+\_\+values (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_af191769e23a1c40f6595572ac3f4f611}{}\label{NLibLayerFCCu_8c_af191769e23a1c40f6595572ac3f4f611}
+
+
+Initializes the layer\textquotesingle{}s weights and biases with random values in range \mbox{[}-\/1, 1\mbox{]}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)}{nlib_layer_fc_cu_input_training_batch(NLibLayer *self, uint_fast32_t *indices)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+input\+\_\+training\+\_\+batch (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{indices}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a24624e0db60aa2a95c78a2ebf00c526e}{}\label{NLibLayerFCCu_8c_a24624e0db60aa2a95c78a2ebf00c526e}
+
+
+Inputs a previously uploaded training batch. Can only be used on input layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em indices} & An array of at least mini\+\_\+batch\+\_\+size elements containing the indices of the datasets making up the batch. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml(xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}{nlib_layer_fc_cu_new_from_xml(xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerFCCu_8c_ad85d6c84ca9460d7d9340ffad43499b9}{}\label{NLibLayerFCCu_8c_ad85d6c84ca9460d7d9340ffad43499b9}
+
+
+Creates a new Fully\+Connected layer running on the G\+PU according to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em doc} & Pointer to an xml-\/document. \\
+\hline
+{\em layer\+\_\+node} & Pointer to the xml-\/node in which the layer is defined. \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer}, or N\+U\+LL if an error occurred. The layer should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_fc_cu_read_binary_from_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_ad3ba27b37e7ac16c9b4f277de9d76920}{}\label{NLibLayerFCCu_8c_ad3ba27b37e7ac16c9b4f277de9d76920}
+
+
+Reads the layer\textquotesingle{}s weights and biases from a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the binary stream to read from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations(\+N\+Lib\+Layer $\ast$self, gsl\+\_\+vector $\ast$v)}{nlib_layer_fc_cu_set_activations(NLibLayer *self, gsl_vector *v)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$}]{v}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_add43321923e5429522512b9c74026a07}{}\label{NLibLayerFCCu_8c_add43321923e5429522512b9c74026a07}
+
+
+Sets the layer\textquotesingle{}s activations. Should only be used for input layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em in} & Pointer to the activation vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_layer_fc_cu_set_batch_size(NLibLayer *self, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+set\+\_\+batch\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_abbc7265c68afd8a22d79aef2a9069ca5}{}\label{NLibLayerFCCu_8c_abbc7265c68afd8a22d79aef2a9069ca5}
+
+
+Sets the layer\textquotesingle{}s batch size for propagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em batch\+\_\+size} & A positive number. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data(\+N\+Lib\+Layer $\ast$self, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t n)}{nlib_layer_fc_cu_upload_training_io_data(NLibLayer *self, gsl_vector **data, uint_fast32_t n)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+upload\+\_\+training\+\_\+io\+\_\+data (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{data, }
+\item[{uint\+\_\+fast32\+\_\+t}]{n}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a02bc128d8d71e95652fcca2bfdcb49a5}{}\label{NLibLayerFCCu_8c_a02bc128d8d71e95652fcca2bfdcb49a5}
+
+
+Uploads an array of vectors used for training input or desired output to the layer. 
+
+Can only be used on input/output layers. 
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer} which has to be an input layer or an output layer. \\
+\hline
+{\em data} & An array of vectors with n elements. The vectors will be copied internally. \\
+\hline
+{\em n} & Number of elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_fc_cu_write_binary_to_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a295c12445965097955c230c23f06e78d}{}\label{NLibLayerFCCu_8c_a295c12445965097955c230c23f06e78d}
+
+
+Writes the layer\textquotesingle{}s weights and biases to a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the F\+I\+L\+E-\/stream. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml(\+N\+Lib\+Layer $\ast$self, xml\+Text\+Writer\+Ptr writer)}{nlib_layer_fc_cu_write_xml(NLibLayer *self, xmlTextWriterPtr writer)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+layer\+\_\+fc\+\_\+cu\+\_\+write\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{xml\+Text\+Writer\+Ptr}]{writer}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibLayerFCCu_8c_a19effcce0bd7fb872d2a368fde6b9ead}{}\label{NLibLayerFCCu_8c_a19effcce0bd7fb872d2a368fde6b9ead}
+
+
+Writes the layer\textquotesingle{}s metadata to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em writer} & Pointer to the xml\+Text\+Writer to use. A node for the layer must already have been created. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}!nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}}
+\index{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}!N\+Lib\+Layer\+F\+C\+Cu.\+c@{N\+Lib\+Layer\+F\+C\+Cu.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}{nlib_layer_module_get_meta_def()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Meta\+Def}$\ast$ nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerFCCu_8c_a9a36cae4d39ce5bb8721620f905a453e}{}\label{NLibLayerFCCu_8c_a9a36cae4d39ce5bb8721620f905a453e}

@@ -1,0 +1,218 @@
+\hypertarget{structNLibLayerFCCuSub}{}\section{N\+Lib\+Layer\+F\+C\+Cu\+Sub Struct Reference}
+\label{structNLibLayerFCCuSub}\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+
+
+Data structure containing the specific data of a Fully\+Connected C\+U\+DA layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+cudnn\+Handle\+\_\+t \hyperlink{structNLibLayerFCCuSub_aa9c0bc2d7dd68db05bb274e5d683d37d}{cudnn\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+D\+N\+N-\/handle \end{DoxyCompactList}\item 
+cublas\+Handle\+\_\+t \hyperlink{structNLibLayerFCCuSub_a6d34f5f865fa6e6217eda37979b7a948}{cublas\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+B\+L\+A\+S-\/handle \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_ae79ee125ecac5ba06179754d1cf57053}{weights\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to weight matrix in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_a4fca2651a731a561d441505996a8164d}{biases\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to bias vector in device memory \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerFCCuSub_aa1a4541b63482052570257a75f2fb02b}{tensor\+\_\+desc\+\_\+dst}
+\begin{DoxyCompactList}\small\item\em cu\+D\+N\+N-\/tensor descriptor for the layer\textquotesingle{}s output \end{DoxyCompactList}\item 
+cudnn\+Activation\+Descriptor\+\_\+t \hyperlink{structNLibLayerFCCuSub_ae43c5a78363e0f97ae25b847e186be86}{actv\+\_\+desc}
+\begin{DoxyCompactList}\small\item\em cu\+D\+N\+N-\/activation descriptor \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_aebb6f93ec3f8e8aee43594604b87538a}{activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to activation vector in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_a78acfddfa3bdae1fa9ccfc3786075893}{activations\+\_\+host}
+\begin{DoxyCompactList}\small\item\em pointer to activation vector in host memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_a4153dac89829f3edd8d87dca24834f0c}{weighted\+\_\+sums\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to weighted sums vector in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_a90dd8d4c43c5754ded0814ebd767307b}{error\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to the backpropagated error vector in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_afeace2eedef4331b32727f1f51145cd6}{gradient\+\_\+weights\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to the weight gradient matrix in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_a62a6de57e28ac03d6a9023878293ddb0}{gradient\+\_\+biases\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to the bias gradient vector in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_ae803687e43ef1f0559ebd0a4be0395fd}{derivative\+\_\+activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to the backpropagted vector containing the partial derivative with respect to the input activations \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerFCCuSub_ac8a43af5971566e972f1931e7308d163}{io\+\_\+vectors\+\_\+device}
+\begin{DoxyCompactList}\small\item\em If the layer is used as an input/output layer, this array will contain input/desired output vectors sequentially. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCCuSub_afd97ce1ad7a54d1ab4bcabcaf86954f7}{io\+\_\+vector\+\_\+num}
+\begin{DoxyCompactList}\small\item\em The number of currently used training samples. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCCuSub_afa6d456ecc823024f493ceb61608c98a}{activation\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_abfab60d0efd1056258c768f5c871103b}{N\+Lib\+Activation\+Module\+Func\+Cuda} \hyperlink{structNLibLayerFCCuSub_ad80ca9ff092ec2f37c613a78d2ffd05e}{activation\+\_\+func}
+\item 
+\hyperlink{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}{N\+Lib\+Activation\+Module\+Derivative\+Cuda} \hyperlink{structNLibLayerFCCuSub_aa4edeb884b440e3722e10157e3c6cd4e}{activation\+\_\+derivative}
+\item 
+bool \hyperlink{structNLibLayerFCCuSub_af6ce01e80425bc2ba82220c44c21506b}{override\+\_\+activation\+\_\+func}
+\item 
+bool \hyperlink{structNLibLayerFCCuSub_a67ca72e30f13edb1ea8b3c5d0ec996b2}{uses\+\_\+softmax}
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCCuSub_ab22d6eed704f9f327476f32417989a08}{cost\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_a2a5f239bdff79a8c94644ab68b8b1346}{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda} \hyperlink{structNLibLayerFCCuSub_a5295aa46e23c4a2970c6906faa12cef1}{output\+\_\+error\+\_\+func}
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCCuSub_aaee349605da535818b3b1408ba447194}{width}
+\begin{DoxyCompactList}\small\item\em width of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCCuSub_afd74a5d257908543164d5008af7360e6}{height}
+\begin{DoxyCompactList}\small\item\em height of each feature map \end{DoxyCompactList}\item 
+\hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} \hyperlink{structNLibLayerFCCuSub_ae1696022cb96ac44f844e5923929f608}{regularization\+\_\+method}
+\begin{DoxyCompactList}\small\item\em regularization method \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure containing the specific data of a Fully\+Connected C\+U\+DA layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!activation\+\_\+derivative@{activation\+\_\+derivative}}
+\index{activation\+\_\+derivative@{activation\+\_\+derivative}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+derivative}{activation_derivative}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative\+Cuda} N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::activation\+\_\+derivative}\hypertarget{structNLibLayerFCCuSub_aa4edeb884b440e3722e10157e3c6cd4e}{}\label{structNLibLayerFCCuSub_aa4edeb884b440e3722e10157e3c6cd4e}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!activation\+\_\+func@{activation\+\_\+func}}
+\index{activation\+\_\+func@{activation\+\_\+func}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+func}{activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func\+Cuda} N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::activation\+\_\+func}\hypertarget{structNLibLayerFCCuSub_ad80ca9ff092ec2f37c613a78d2ffd05e}{}\label{structNLibLayerFCCuSub_ad80ca9ff092ec2f37c613a78d2ffd05e}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!activation\+\_\+id@{activation\+\_\+id}}
+\index{activation\+\_\+id@{activation\+\_\+id}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+id}{activation_id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::activation\+\_\+id}\hypertarget{structNLibLayerFCCuSub_afa6d456ecc823024f493ceb61608c98a}{}\label{structNLibLayerFCCuSub_afa6d456ecc823024f493ceb61608c98a}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!activations\+\_\+device@{activations\+\_\+device}}
+\index{activations\+\_\+device@{activations\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+device}{activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::activations\+\_\+device}\hypertarget{structNLibLayerFCCuSub_aebb6f93ec3f8e8aee43594604b87538a}{}\label{structNLibLayerFCCuSub_aebb6f93ec3f8e8aee43594604b87538a}
+
+
+pointer to activation vector in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!activations\+\_\+host@{activations\+\_\+host}}
+\index{activations\+\_\+host@{activations\+\_\+host}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+host}{activations_host}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::activations\+\_\+host}\hypertarget{structNLibLayerFCCuSub_a78acfddfa3bdae1fa9ccfc3786075893}{}\label{structNLibLayerFCCuSub_a78acfddfa3bdae1fa9ccfc3786075893}
+
+
+pointer to activation vector in host memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!actv\+\_\+desc@{actv\+\_\+desc}}
+\index{actv\+\_\+desc@{actv\+\_\+desc}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{actv\+\_\+desc}{actv_desc}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Activation\+Descriptor\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::actv\+\_\+desc}\hypertarget{structNLibLayerFCCuSub_ae43c5a78363e0f97ae25b847e186be86}{}\label{structNLibLayerFCCuSub_ae43c5a78363e0f97ae25b847e186be86}
+
+
+cu\+D\+N\+N-\/activation descriptor 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!biases\+\_\+device@{biases\+\_\+device}}
+\index{biases\+\_\+device@{biases\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{biases\+\_\+device}{biases_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::biases\+\_\+device}\hypertarget{structNLibLayerFCCuSub_a4fca2651a731a561d441505996a8164d}{}\label{structNLibLayerFCCuSub_a4fca2651a731a561d441505996a8164d}
+
+
+pointer to bias vector in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!cost\+\_\+id@{cost\+\_\+id}}
+\index{cost\+\_\+id@{cost\+\_\+id}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cost\+\_\+id}{cost_id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::cost\+\_\+id}\hypertarget{structNLibLayerFCCuSub_ab22d6eed704f9f327476f32417989a08}{}\label{structNLibLayerFCCuSub_ab22d6eed704f9f327476f32417989a08}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!cublas\+\_\+handle@{cublas\+\_\+handle}}
+\index{cublas\+\_\+handle@{cublas\+\_\+handle}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cublas\+\_\+handle}{cublas_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cublas\+Handle\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::cublas\+\_\+handle}\hypertarget{structNLibLayerFCCuSub_a6d34f5f865fa6e6217eda37979b7a948}{}\label{structNLibLayerFCCuSub_a6d34f5f865fa6e6217eda37979b7a948}
+
+
+cu\+B\+L\+A\+S-\/handle 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!cudnn\+\_\+handle@{cudnn\+\_\+handle}}
+\index{cudnn\+\_\+handle@{cudnn\+\_\+handle}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cudnn\+\_\+handle}{cudnn_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Handle\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::cudnn\+\_\+handle}\hypertarget{structNLibLayerFCCuSub_aa9c0bc2d7dd68db05bb274e5d683d37d}{}\label{structNLibLayerFCCuSub_aa9c0bc2d7dd68db05bb274e5d683d37d}
+
+
+cu\+D\+N\+N-\/handle 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}}
+\index{derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations\+\_\+device}{derivative_activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::derivative\+\_\+activations\+\_\+device}\hypertarget{structNLibLayerFCCuSub_ae803687e43ef1f0559ebd0a4be0395fd}{}\label{structNLibLayerFCCuSub_ae803687e43ef1f0559ebd0a4be0395fd}
+
+
+pointer to the backpropagted vector containing the partial derivative with respect to the input activations 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!error\+\_\+device@{error\+\_\+device}}
+\index{error\+\_\+device@{error\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{error\+\_\+device}{error_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::error\+\_\+device}\hypertarget{structNLibLayerFCCuSub_a90dd8d4c43c5754ded0814ebd767307b}{}\label{structNLibLayerFCCuSub_a90dd8d4c43c5754ded0814ebd767307b}
+
+
+pointer to the backpropagated error vector in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!gradient\+\_\+biases\+\_\+device@{gradient\+\_\+biases\+\_\+device}}
+\index{gradient\+\_\+biases\+\_\+device@{gradient\+\_\+biases\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+biases\+\_\+device}{gradient_biases_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::gradient\+\_\+biases\+\_\+device}\hypertarget{structNLibLayerFCCuSub_a62a6de57e28ac03d6a9023878293ddb0}{}\label{structNLibLayerFCCuSub_a62a6de57e28ac03d6a9023878293ddb0}
+
+
+pointer to the bias gradient vector in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!gradient\+\_\+weights\+\_\+device@{gradient\+\_\+weights\+\_\+device}}
+\index{gradient\+\_\+weights\+\_\+device@{gradient\+\_\+weights\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+weights\+\_\+device}{gradient_weights_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::gradient\+\_\+weights\+\_\+device}\hypertarget{structNLibLayerFCCuSub_afeace2eedef4331b32727f1f51145cd6}{}\label{structNLibLayerFCCuSub_afeace2eedef4331b32727f1f51145cd6}
+
+
+pointer to the weight gradient matrix in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::height}\hypertarget{structNLibLayerFCCuSub_afd74a5d257908543164d5008af7360e6}{}\label{structNLibLayerFCCuSub_afd74a5d257908543164d5008af7360e6}
+
+
+height of each feature map 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!io\+\_\+vector\+\_\+num@{io\+\_\+vector\+\_\+num}}
+\index{io\+\_\+vector\+\_\+num@{io\+\_\+vector\+\_\+num}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{io\+\_\+vector\+\_\+num}{io_vector_num}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::io\+\_\+vector\+\_\+num}\hypertarget{structNLibLayerFCCuSub_afd97ce1ad7a54d1ab4bcabcaf86954f7}{}\label{structNLibLayerFCCuSub_afd97ce1ad7a54d1ab4bcabcaf86954f7}
+
+
+The number of currently used training samples. 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!io\+\_\+vectors\+\_\+device@{io\+\_\+vectors\+\_\+device}}
+\index{io\+\_\+vectors\+\_\+device@{io\+\_\+vectors\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{io\+\_\+vectors\+\_\+device}{io_vectors_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::io\+\_\+vectors\+\_\+device}\hypertarget{structNLibLayerFCCuSub_ac8a43af5971566e972f1931e7308d163}{}\label{structNLibLayerFCCuSub_ac8a43af5971566e972f1931e7308d163}
+
+
+If the layer is used as an input/output layer, this array will contain input/desired output vectors sequentially. 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!output\+\_\+error\+\_\+func@{output\+\_\+error\+\_\+func}}
+\index{output\+\_\+error\+\_\+func@{output\+\_\+error\+\_\+func}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{output\+\_\+error\+\_\+func}{output_error_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Module\+Output\+Error\+Cuda} N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::output\+\_\+error\+\_\+func}\hypertarget{structNLibLayerFCCuSub_a5295aa46e23c4a2970c6906faa12cef1}{}\label{structNLibLayerFCCuSub_a5295aa46e23c4a2970c6906faa12cef1}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!override\+\_\+activation\+\_\+func@{override\+\_\+activation\+\_\+func}}
+\index{override\+\_\+activation\+\_\+func@{override\+\_\+activation\+\_\+func}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{override\+\_\+activation\+\_\+func}{override_activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::override\+\_\+activation\+\_\+func}\hypertarget{structNLibLayerFCCuSub_af6ce01e80425bc2ba82220c44c21506b}{}\label{structNLibLayerFCCuSub_af6ce01e80425bc2ba82220c44c21506b}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!regularization\+\_\+method@{regularization\+\_\+method}}
+\index{regularization\+\_\+method@{regularization\+\_\+method}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{regularization\+\_\+method}{regularization_method}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Regularization\+Method} N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::regularization\+\_\+method}\hypertarget{structNLibLayerFCCuSub_ae1696022cb96ac44f844e5923929f608}{}\label{structNLibLayerFCCuSub_ae1696022cb96ac44f844e5923929f608}
+
+
+regularization method 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}}
+\index{tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+dst}{tensor_desc_dst}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+dst}\hypertarget{structNLibLayerFCCuSub_aa1a4541b63482052570257a75f2fb02b}{}\label{structNLibLayerFCCuSub_aa1a4541b63482052570257a75f2fb02b}
+
+
+cu\+D\+N\+N-\/tensor descriptor for the layer\textquotesingle{}s output 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!uses\+\_\+softmax@{uses\+\_\+softmax}}
+\index{uses\+\_\+softmax@{uses\+\_\+softmax}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{uses\+\_\+softmax}{uses_softmax}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::uses\+\_\+softmax}\hypertarget{structNLibLayerFCCuSub_a67ca72e30f13edb1ea8b3c5d0ec996b2}{}\label{structNLibLayerFCCuSub_a67ca72e30f13edb1ea8b3c5d0ec996b2}
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!weighted\+\_\+sums\+\_\+device@{weighted\+\_\+sums\+\_\+device}}
+\index{weighted\+\_\+sums\+\_\+device@{weighted\+\_\+sums\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{weighted\+\_\+sums\+\_\+device}{weighted_sums_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::weighted\+\_\+sums\+\_\+device}\hypertarget{structNLibLayerFCCuSub_a4153dac89829f3edd8d87dca24834f0c}{}\label{structNLibLayerFCCuSub_a4153dac89829f3edd8d87dca24834f0c}
+
+
+pointer to weighted sums vector in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!weights\+\_\+device@{weights\+\_\+device}}
+\index{weights\+\_\+device@{weights\+\_\+device}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{weights\+\_\+device}{weights_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::weights\+\_\+device}\hypertarget{structNLibLayerFCCuSub_ae79ee125ecac5ba06179754d1cf57053}{}\label{structNLibLayerFCCuSub_ae79ee125ecac5ba06179754d1cf57053}
+
+
+pointer to weight matrix in device memory 
+
+\index{N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+F\+C\+Cu\+Sub@{N\+Lib\+Layer\+F\+C\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Cu\+Sub\+::width}\hypertarget{structNLibLayerFCCuSub_aaee349605da535818b3b1408ba447194}{}\label{structNLibLayerFCCuSub_aaee349605da535818b3b1408ba447194}
+
+
+width of each feature map 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerFCCu_8c}{N\+Lib\+Layer\+F\+C\+Cu.\+c}\end{DoxyCompactItemize}

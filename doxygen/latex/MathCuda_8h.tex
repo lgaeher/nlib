@@ -1,0 +1,54 @@
+\hypertarget{MathCuda_8h}{}\section{include/\+Math\+Cuda.h File Reference}
+\label{MathCuda_8h}\index{include/\+Math\+Cuda.\+h@{include/\+Math\+Cuda.\+h}}
+
+
+This file provides several mathematical operations using C\+U\+DA.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{MathCuda_8h_aa8dc1e5868bca4f79d44c204a3e2ef51}{vector\+\_\+hadamard\+\_\+product\+\_\+cuda} (D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$a, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$b, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$out, uint\+\_\+fast32\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Function to compute a vector\textquotesingle{}s Hadamard-\/product with another vector using C\+U\+DA. In-\/place operation is allowed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+This file provides several mathematical operations using C\+U\+DA. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+03/06/2016 
+\end{DoxyDate}
+
+
+\subsection{Function Documentation}
+\index{Math\+Cuda.\+h@{Math\+Cuda.\+h}!vector\+\_\+hadamard\+\_\+product\+\_\+cuda@{vector\+\_\+hadamard\+\_\+product\+\_\+cuda}}
+\index{vector\+\_\+hadamard\+\_\+product\+\_\+cuda@{vector\+\_\+hadamard\+\_\+product\+\_\+cuda}!Math\+Cuda.\+h@{Math\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{vector\+\_\+hadamard\+\_\+product\+\_\+cuda(\+D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$a, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$b, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$out, uint\+\_\+fast32\+\_\+t n)}{vector_hadamard_product_cuda(DATA_TYPE *a, DATA_TYPE *b, DATA_TYPE *out, uint_fast32_t n)}}]{\setlength{\rightskip}{0pt plus 5cm}void vector\+\_\+hadamard\+\_\+product\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{a, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{b, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{n}
+\end{DoxyParamCaption}
+)}\hypertarget{MathCuda_8h_aa8dc1e5868bca4f79d44c204a3e2ef51}{}\label{MathCuda_8h_aa8dc1e5868bca4f79d44c204a3e2ef51}
+
+
+Function to compute a vector\textquotesingle{}s Hadamard-\/product with another vector using C\+U\+DA. In-\/place operation is allowed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Pointer to the first vector in device memory. \\
+\hline
+{\em b} & Pointer to the second vector in device memory. \\
+\hline
+{\em out} & Pointer to the output vector in device memory. \\
+\hline
+{\em n} & Total number of elements of the vectors. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

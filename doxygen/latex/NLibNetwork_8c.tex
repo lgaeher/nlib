@@ -1,0 +1,690 @@
+\hypertarget{NLibNetwork_8c}{}\section{src/\+N\+Lib\+Network.c File Reference}
+\label{NLibNetwork_8c}\index{src/\+N\+Lib\+Network.\+c@{src/\+N\+Lib\+Network.\+c}}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibNetwork_8c_a9d5c0764999f2f2c4166741985f183b5}{nlib\+\_\+network\+\_\+init\+\_\+training} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Enables training mode for all of the network\textquotesingle{}s layers and allocates training resources. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}{nlib\+\_\+network\+\_\+exit\+\_\+training} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Ends training mode for all of the network\textquotesingle{}s layers and deallocates training resources. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_aaf52a86dca414cef97fb1c2386381173}{nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the batch-\/propagation size for all of the network\textquotesingle{}s layers. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_acc1ac5b60fb9a64f8e45c607b89c9e18}{nlib\+\_\+network\+\_\+set\+\_\+momentum} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, double momentum)
+\begin{DoxyCompactList}\small\item\em Sets the momentum for all of the network\textquotesingle{}s layers. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a29ce50841471ffc062565dd782c520b4}{nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, double regularization\+\_\+param)
+\begin{DoxyCompactList}\small\item\em Sets the regularization parameter for all of the network\textquotesingle{}s layers. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibNetwork_8c_a90e132fb3ad78f56e8432b37318dea76}{nlib\+\_\+network\+\_\+can\+\_\+backpropagate} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Return whether the network in its current configuration supports training via backpropagation. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibNetwork_8c_a66b593bdb1b621a0074d5726c8be135e}{nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the network is using C\+U\+DA to accelerate computations. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibNetwork_8c_a2a4454099d053d122abd15683562d279}{nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the network\textquotesingle{}s number of layers. \end{DoxyCompactList}\item 
+const char $\ast$ \hyperlink{NLibNetwork_8c_a97723af75b3e3473f6e28332fb7de0c3}{nlib\+\_\+network\+\_\+get\+\_\+name} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the network\textquotesingle{}s name as a newly allocated string. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a18de1fe14325db822ec493b818b9ec02}{nlib\+\_\+network\+\_\+set\+\_\+name} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, const char $\ast$name)
+\begin{DoxyCompactList}\small\item\em Sets the network\textquotesingle{}s name. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibNetwork_8c_a6f5835891f19f62facc38e5496220765}{nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, double learning\+\_\+rate)
+\begin{DoxyCompactList}\small\item\em Sets the learning\+\_\+rate for all of the network\textquotesingle{}s layers. \end{DoxyCompactList}\item 
+\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$ \hyperlink{NLibNetwork_8c_a226b5e6e27e6ebe343603e4a45d30e1c}{nlib\+\_\+network\+\_\+new} (const char $\ast$name, bool use\+\_\+cuda)
+\begin{DoxyCompactList}\small\item\em Initializes a new \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \end{DoxyCompactList}\item 
+static \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibNetwork_8c_a4745c29d2456967948f641cc80fce0cd}{nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$net, xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Internal function. Creates a new \hyperlink{structNLibLayer}{N\+Lib\+Layer} with the help of a xml-\/node defining the layer. \end{DoxyCompactList}\item 
+\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$ \hyperlink{NLibNetwork_8c_af08b6d668d0691bfcca0267b8ba3d554}{nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file} (const char $\ast$filename, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new \hyperlink{structNLibNetwork}{N\+Lib\+Network} defined by an xml-\/file. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}{nlib\+\_\+network\+\_\+free} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Frees an \hyperlink{structNLibNetwork}{N\+Lib\+Network}, including all layers the network holds a reference to. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a423554479342b05f919921031e539744}{nlib\+\_\+network\+\_\+append\+\_\+layer} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$layer)
+\begin{DoxyCompactList}\small\item\em Appends a new \hyperlink{structNLibLayer}{N\+Lib\+Layer} to the network which will act as the output layer from then on. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_af24335a36030d1ab1111c82017d658c4}{nlib\+\_\+network\+\_\+feedforward} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, gsl\+\_\+vector $\ast$in\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Forward-\/propagates an input through the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibNetwork_8c_a51a9c8b48323dc2ce2633d31ab812eb7}{nlib\+\_\+network\+\_\+gradient\+\_\+descent} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$dataset, uint\+\_\+fast32\+\_\+t $\ast$indices, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Trains an \hyperlink{structNLibNetwork}{N\+Lib\+Network} using gradient descent. The learning rate must already have been set and training must have been initialized. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a26175a548b94a607cc14f7e4ca7891d1}{nlib\+\_\+network\+\_\+sgd} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train the network. \end{DoxyCompactList}\item 
+double \hyperlink{NLibNetwork_8c_a67560e94b81a3e15b6987abba66e8b8c}{nlib\+\_\+network\+\_\+validate} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$validation\+\_\+set)
+\begin{DoxyCompactList}\small\item\em Validates the classification accuracy of the network with a test dataset. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_a2c3b5ea284074c1cf87e0e02cfc0490b}{nlib\+\_\+network\+\_\+sgd\+\_\+validation} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$validation, bool validate\+\_\+training)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train the network and validates test accuracy after every epoch (which then is output to stdout). \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_adbf45677e13a3c0996296e31df4abd91}{nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$validation, bool validate\+\_\+training, \hyperlink{NLibNetwork_8h_a1116441ef72526553fa69ac8fa07d43c}{N\+Lib\+Network\+Callback\+Func} callback\+\_\+func, void $\ast$user\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train the network and validates test accuracy after every epoch. A callback function will be notified with the results. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibNetwork_8c_afd1ac6e6f5ed3802dd82db7bc4a11531}{nlib\+\_\+network\+\_\+get\+\_\+classification} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the current classification of the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. This only works with batch\+\_\+size set to 1. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibNetwork_8c_ab2d04e53d91614bcea3ea4489ab3c9f9}{nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, const char $\ast$filename, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Writes the metadata of an \hyperlink{structNLibNetwork}{N\+Lib\+Network} to an xml-\/file. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetwork_8c_ac24787a3f81ba15d24d9daf9fdc95874}{nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file} (\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$self, const char $\ast$filename, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Saves an \hyperlink{structNLibNetwork}{N\+Lib\+Network} to a pair of xml-\/ and net-\/files. \end{DoxyCompactList}\item 
+\hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$ \hyperlink{NLibNetwork_8c_a7e264dc42e1194c2c960dcdc4236b016}{nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file} (const char $\ast$filename, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates an \hyperlink{structNLibNetwork}{N\+Lib\+Network} from a pair of xml-\/ and net-\/files. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+append\+\_\+layer@{nlib\+\_\+network\+\_\+append\+\_\+layer}}
+\index{nlib\+\_\+network\+\_\+append\+\_\+layer@{nlib\+\_\+network\+\_\+append\+\_\+layer}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+append\+\_\+layer(\+N\+Lib\+Network $\ast$self, N\+Lib\+Layer $\ast$layer)}{nlib_network_append_layer(NLibNetwork *self, NLibLayer *layer)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+append\+\_\+layer (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{layer}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a423554479342b05f919921031e539744}{}\label{NLibNetwork_8c_a423554479342b05f919921031e539744}
+
+
+Appends a new \hyperlink{structNLibLayer}{N\+Lib\+Layer} to the network which will act as the output layer from then on. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em layer} & pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer} which shall get appended. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+can\+\_\+backpropagate@{nlib\+\_\+network\+\_\+can\+\_\+backpropagate}}
+\index{nlib\+\_\+network\+\_\+can\+\_\+backpropagate@{nlib\+\_\+network\+\_\+can\+\_\+backpropagate}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+can\+\_\+backpropagate(\+N\+Lib\+Network $\ast$self)}{nlib_network_can_backpropagate(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+network\+\_\+can\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a90e132fb3ad78f56e8432b37318dea76}{}\label{NLibNetwork_8c_a90e132fb3ad78f56e8432b37318dea76}
+
+
+Return whether the network in its current configuration supports training via backpropagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if backpropagation is supported, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+exit\+\_\+training@{nlib\+\_\+network\+\_\+exit\+\_\+training}}
+\index{nlib\+\_\+network\+\_\+exit\+\_\+training@{nlib\+\_\+network\+\_\+exit\+\_\+training}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+exit\+\_\+training(\+N\+Lib\+Network $\ast$self)}{nlib_network_exit_training(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+exit\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}{}\label{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}
+
+
+Ends training mode for all of the network\textquotesingle{}s layers and deallocates training resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+feedforward@{nlib\+\_\+network\+\_\+feedforward}}
+\index{nlib\+\_\+network\+\_\+feedforward@{nlib\+\_\+network\+\_\+feedforward}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+feedforward(\+N\+Lib\+Network $\ast$self, gsl\+\_\+vector $\ast$in\+\_\+data)}{nlib_network_feedforward(NLibNetwork *self, gsl_vector *in_data)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+feedforward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$}]{in\+\_\+data}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_af24335a36030d1ab1111c82017d658c4}{}\label{NLibNetwork_8c_af24335a36030d1ab1111c82017d658c4}
+
+
+Forward-\/propagates an input through the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em in\+\_\+data} & A pointer to the gsl\+\_\+vector containing the input data. Dimensions should match the dimensions of the input layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+free@{nlib\+\_\+network\+\_\+free}}
+\index{nlib\+\_\+network\+\_\+free@{nlib\+\_\+network\+\_\+free}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+free(\+N\+Lib\+Network $\ast$self)}{nlib_network_free(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}{}\label{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}
+
+
+Frees an \hyperlink{structNLibNetwork}{N\+Lib\+Network}, including all layers the network holds a reference to. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+get\+\_\+classification@{nlib\+\_\+network\+\_\+get\+\_\+classification}}
+\index{nlib\+\_\+network\+\_\+get\+\_\+classification@{nlib\+\_\+network\+\_\+get\+\_\+classification}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+get\+\_\+classification(\+N\+Lib\+Network $\ast$self)}{nlib_network_get_classification(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+network\+\_\+get\+\_\+classification (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_afd1ac6e6f5ed3802dd82db7bc4a11531}{}\label{NLibNetwork_8c_afd1ac6e6f5ed3802dd82db7bc4a11531}
+
+
+Returns the current classification of the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. This only works with batch\+\_\+size set to 1. 
+
+Returns the current classification of the \hyperlink{structNLibNetwork}{N\+Lib\+Network}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0-\/based classification which represents the index of the output neuron with the highest activation 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count@{nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count}}
+\index{nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count@{nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count(\+N\+Lib\+Network $\ast$self)}{nlib_network_get_layer_count(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+network\+\_\+get\+\_\+layer\+\_\+count (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a2a4454099d053d122abd15683562d279}{}\label{NLibNetwork_8c_a2a4454099d053d122abd15683562d279}
+
+
+Returns the network\textquotesingle{}s number of layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the network\textquotesingle{}s number of layers as an uint\+\_\+fast32\+\_\+t 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+get\+\_\+name@{nlib\+\_\+network\+\_\+get\+\_\+name}}
+\index{nlib\+\_\+network\+\_\+get\+\_\+name@{nlib\+\_\+network\+\_\+get\+\_\+name}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+get\+\_\+name(\+N\+Lib\+Network $\ast$self)}{nlib_network_get_name(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ nlib\+\_\+network\+\_\+get\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a97723af75b3e3473f6e28332fb7de0c3}{}\label{NLibNetwork_8c_a97723af75b3e3473f6e28332fb7de0c3}
+
+
+Returns the network\textquotesingle{}s name as a newly allocated string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An internal string containing the network\textquotesingle{}s name. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda@{nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda}}
+\index{nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda@{nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda(\+N\+Lib\+Network $\ast$self)}{nlib_network_get_use_cuda(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+network\+\_\+get\+\_\+use\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a66b593bdb1b621a0074d5726c8be135e}{}\label{NLibNetwork_8c_a66b593bdb1b621a0074d5726c8be135e}
+
+
+Returns whether the network is using C\+U\+DA to accelerate computations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if C\+U\+DA is supported, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+gradient\+\_\+descent@{nlib\+\_\+network\+\_\+gradient\+\_\+descent}}
+\index{nlib\+\_\+network\+\_\+gradient\+\_\+descent@{nlib\+\_\+network\+\_\+gradient\+\_\+descent}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+gradient\+\_\+descent(\+N\+Lib\+Network $\ast$self, N\+Lib\+Dataset $\ast$dataset, uint\+\_\+fast32\+\_\+t $\ast$indices, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_gradient_descent(NLibNetwork *self, NLibDataset *dataset, uint_fast32_t *indices, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+network\+\_\+gradient\+\_\+descent (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{dataset, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{indices, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibNetwork_8c_a51a9c8b48323dc2ce2633d31ab812eb7}{}\label{NLibNetwork_8c_a51a9c8b48323dc2ce2633d31ab812eb7}
+
+
+Trains an \hyperlink{structNLibNetwork}{N\+Lib\+Network} using gradient descent. The learning rate must already have been set and training must have been initialized. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em dataset} & Pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the training data. \\
+\hline
+{\em indices} & An array containing batch\+\_\+size indices of the training data to use. \\
+\hline
+{\em batch\+\_\+size} & batch size \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+init\+\_\+training@{nlib\+\_\+network\+\_\+init\+\_\+training}}
+\index{nlib\+\_\+network\+\_\+init\+\_\+training@{nlib\+\_\+network\+\_\+init\+\_\+training}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+init\+\_\+training(\+N\+Lib\+Network $\ast$self)}{nlib_network_init_training(NLibNetwork *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+init\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a9d5c0764999f2f2c4166741985f183b5}{}\label{NLibNetwork_8c_a9d5c0764999f2f2c4166741985f183b5}
+
+
+Enables training mode for all of the network\textquotesingle{}s layers and allocates training resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file}}
+\index{nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file(const char $\ast$filename, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)}{nlib_network_load_from_file(const char *filename, bool use_cuda, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Network}$\ast$ nlib\+\_\+network\+\_\+load\+\_\+from\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{filename, }
+\item[{bool}]{use\+\_\+cuda, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a7e264dc42e1194c2c960dcdc4236b016}{}\label{NLibNetwork_8c_a7e264dc42e1194c2c960dcdc4236b016}
+
+
+Creates an \hyperlink{structNLibNetwork}{N\+Lib\+Network} from a pair of xml-\/ and net-\/files. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & path to target files without a file ending, the appropriate file endings will be added automatically \\
+\hline
+{\em use\+\_\+cuda} & true if the network shall use C\+U\+DA. Only used if compiled with U\+S\+E\+\_\+\+C\+U\+D\+NN. \\
+\hline
+{\em error} & pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+a newly created \hyperlink{structNLibNetwork}{N\+Lib\+Network} which should be freed with \hyperlink{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}{nlib\+\_\+network\+\_\+free()} after usage 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+new@{nlib\+\_\+network\+\_\+new}}
+\index{nlib\+\_\+network\+\_\+new@{nlib\+\_\+network\+\_\+new}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+new(const char $\ast$name, bool use\+\_\+cuda)}{nlib_network_new(const char *name, bool use_cuda)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Network}$\ast$ nlib\+\_\+network\+\_\+new (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name, }
+\item[{bool}]{use\+\_\+cuda}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a226b5e6e27e6ebe343603e4a45d30e1c}{}\label{NLibNetwork_8c_a226b5e6e27e6ebe343603e4a45d30e1c}
+
+
+Initializes a new \hyperlink{structNLibNetwork}{N\+Lib\+Network}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the network. Will be copied internally. \\
+\hline
+{\em use\+\_\+cuda} & true, if C\+U\+DA shall be used. Only valid if compiled with U\+S\+E\+\_\+\+C\+U\+D\+NN defined. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated N\+L\+Ib\+Network that should be freed with \hyperlink{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}{nlib\+\_\+network\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file}}
+\index{nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file(const char $\ast$filename, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)}{nlib_network_new_from_file(const char *filename, bool use_cuda, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Network}$\ast$ nlib\+\_\+network\+\_\+new\+\_\+from\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{filename, }
+\item[{bool}]{use\+\_\+cuda, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_af08b6d668d0691bfcca0267b8ba3d554}{}\label{NLibNetwork_8c_af08b6d668d0691bfcca0267b8ba3d554}
+
+
+Creates a new \hyperlink{structNLibNetwork}{N\+Lib\+Network} defined by an xml-\/file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & path to the xml-\/file defining the network \\
+\hline
+{\em use\+\_\+cuda} & true if C\+U\+DA shall be used \\
+\hline
+{\em error} & a pointer to a G\+Error initialized with N\+U\+LL, or N\+U\+LL \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+a pointer to a newly allocated \hyperlink{structNLibNetwork}{N\+Lib\+Network} which should be freed with \hyperlink{NLibNetwork_8c_aadb5894f602cef51fa14746824ebf23f}{nlib\+\_\+network\+\_\+free()} after usage, or N\+U\+LL if an error occurred 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file@{nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file}}
+\index{nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file@{nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file(\+N\+Lib\+Network $\ast$self, const char $\ast$filename, G\+Error $\ast$$\ast$error)}{nlib_network_save_to_file(NLibNetwork *self, const char *filename, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+save\+\_\+to\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{const char $\ast$}]{filename, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_ac24787a3f81ba15d24d9daf9fdc95874}{}\label{NLibNetwork_8c_ac24787a3f81ba15d24d9daf9fdc95874}
+
+
+Saves an \hyperlink{structNLibNetwork}{N\+Lib\+Network} to a pair of xml-\/ and net-\/files. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em filename} & path to target files without a file ending, the appropriate file endings will be added automatically \\
+\hline
+{\em error} & pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size}}
+\index{nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size(\+N\+Lib\+Network $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_set_batch_size(NLibNetwork *self, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+set\+\_\+batch\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_aaf52a86dca414cef97fb1c2386381173}{}\label{NLibNetwork_8c_aaf52a86dca414cef97fb1c2386381173}
+
+
+Sets the batch-\/propagation size for all of the network\textquotesingle{}s layers. 
+
+This function should not be called too often since it will resize nearly all of the layers\textquotesingle{} data.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em batch\+\_\+size} & Batch size ($>$ 0). All subsequent calls to functions setting the input of the network will expect input vectors with batch\+\_\+size $\ast$ in\+\_\+neuron\+\_\+number. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate@{nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate}}
+\index{nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate@{nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate(\+N\+Lib\+Network $\ast$self, double learning\+\_\+rate)}{nlib_network_set_learning_rate(NLibNetwork *self, double learning_rate)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+network\+\_\+set\+\_\+learning\+\_\+rate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{double}]{learning\+\_\+rate}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{NLibNetwork_8c_a6f5835891f19f62facc38e5496220765}{}\label{NLibNetwork_8c_a6f5835891f19f62facc38e5496220765}
+
+
+Sets the learning\+\_\+rate for all of the network\textquotesingle{}s layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+set\+\_\+momentum@{nlib\+\_\+network\+\_\+set\+\_\+momentum}}
+\index{nlib\+\_\+network\+\_\+set\+\_\+momentum@{nlib\+\_\+network\+\_\+set\+\_\+momentum}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+set\+\_\+momentum(\+N\+Lib\+Network $\ast$self, double momentum)}{nlib_network_set_momentum(NLibNetwork *self, double momentum)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+set\+\_\+momentum (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{double}]{momentum}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_acc1ac5b60fb9a64f8e45c607b89c9e18}{}\label{NLibNetwork_8c_acc1ac5b60fb9a64f8e45c607b89c9e18}
+
+
+Sets the momentum for all of the network\textquotesingle{}s layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em momentum} & Momentum \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+set\+\_\+name@{nlib\+\_\+network\+\_\+set\+\_\+name}}
+\index{nlib\+\_\+network\+\_\+set\+\_\+name@{nlib\+\_\+network\+\_\+set\+\_\+name}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+set\+\_\+name(\+N\+Lib\+Network $\ast$self, const char $\ast$name)}{nlib_network_set_name(NLibNetwork *self, const char *name)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+set\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{const char $\ast$}]{name}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a18de1fe14325db822ec493b818b9ec02}{}\label{NLibNetwork_8c_a18de1fe14325db822ec493b818b9ec02}
+
+
+Sets the network\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em name} & String containing the network\textquotesingle{}s name. The string is copied internally, so it can be freed after setting the name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param@{nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param}}
+\index{nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param@{nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param(\+N\+Lib\+Network $\ast$self, double regularization\+\_\+param)}{nlib_network_set_regularization_param(NLibNetwork *self, double regularization_param)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+set\+\_\+regularization\+\_\+param (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{double}]{regularization\+\_\+param}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetwork_8c_a29ce50841471ffc062565dd782c520b4}{}\label{NLibNetwork_8c_a29ce50841471ffc062565dd782c520b4}
+
+
+Sets the regularization parameter for all of the network\textquotesingle{}s layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em regularization\+\_\+param} & The regularization parameter for the layers (the meaning is specific to the chosen regularization). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+sgd@{nlib\+\_\+network\+\_\+sgd}}
+\index{nlib\+\_\+network\+\_\+sgd@{nlib\+\_\+network\+\_\+sgd}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+sgd(\+N\+Lib\+Network $\ast$self, N\+Lib\+Dataset $\ast$dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_sgd(NLibNetwork *self, NLibDataset *dataset, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+sgd (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{dataset, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a26175a548b94a607cc14f7e4ca7891d1}{}\label{NLibNetwork_8c_a26175a548b94a607cc14f7e4ca7891d1}
+
+
+Uses stochastic gradient descent to train the network. 
+
+This will implicitly set the network\textquotesingle{}s batch propagation size and switch to training mode. After training, the network will stay in training mode. If the memory for training resources is needed for something else, training mode can be quit manually using \hyperlink{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}{nlib\+\_\+network\+\_\+exit\+\_\+training()}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+{\em dataset} & pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset} used for supervised learning \\
+\hline
+{\em learning\+\_\+rate} & learning rate \\
+\hline
+{\em epochs} & number of epochs \\
+\hline
+{\em batch\+\_\+size} & mini batch size used to approximate the gradient \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+sgd\+\_\+validation@{nlib\+\_\+network\+\_\+sgd\+\_\+validation}}
+\index{nlib\+\_\+network\+\_\+sgd\+\_\+validation@{nlib\+\_\+network\+\_\+sgd\+\_\+validation}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+sgd\+\_\+validation(\+N\+Lib\+Network $\ast$self, N\+Lib\+Dataset $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, N\+Lib\+Dataset $\ast$validation, bool validate\+\_\+training)}{nlib_network_sgd_validation(NLibNetwork *self, NLibDataset *training, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size, NLibDataset *validation, bool validate_training)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+sgd\+\_\+validation (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{training, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{validation, }
+\item[{bool}]{validate\+\_\+training}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a2c3b5ea284074c1cf87e0e02cfc0490b}{}\label{NLibNetwork_8c_a2c3b5ea284074c1cf87e0e02cfc0490b}
+
+
+Uses stochastic gradient descent to train the network and validates test accuracy after every epoch (which then is output to stdout). 
+
+This will implicitly set the network\textquotesingle{}s batch propagation size and switch to training mode. After training, the network will stay in training mode. If the memory for training resources is needed for something else, training mode can be quit manually using \hyperlink{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}{nlib\+\_\+network\+\_\+exit\+\_\+training()}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+{\em training} & pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} used for training \\
+\hline
+{\em learning\+\_\+rate} & learning rate \\
+\hline
+{\em epochs} & number of epochs \\
+\hline
+{\em batch\+\_\+size} & mini batch size used to approximate the gradient \\
+\hline
+{\em validation} & pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} used for testing the accuracy \\
+\hline
+{\em validate\+\_\+training} & true if accuracy should be tested on training dataset in addition to the test dataset \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback@{nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback}}
+\index{nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback@{nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback(\+N\+Lib\+Network $\ast$self, N\+Lib\+Dataset $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, N\+Lib\+Dataset $\ast$validation, bool validate\+\_\+training, N\+Lib\+Network\+Callback\+Func callback\+\_\+func, void $\ast$user\+\_\+data)}{nlib_network_sgd_validation_callback(NLibNetwork *self, NLibDataset *training, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size, NLibDataset *validation, bool validate_training, NLibNetworkCallbackFunc callback_func, void *user_data)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+sgd\+\_\+validation\+\_\+callback (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{training, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{validation, }
+\item[{bool}]{validate\+\_\+training, }
+\item[{{\bf N\+Lib\+Network\+Callback\+Func}}]{callback\+\_\+func, }
+\item[{void $\ast$}]{user\+\_\+data}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_adbf45677e13a3c0996296e31df4abd91}{}\label{NLibNetwork_8c_adbf45677e13a3c0996296e31df4abd91}
+
+
+Uses stochastic gradient descent to train the network and validates test accuracy after every epoch. A callback function will be notified with the results. 
+
+This will implicitly set the network\textquotesingle{}s batch propagation size and switch to training mode. After training, the network will stay in training mode. If the memory for training resources is needed for something else, training mode can be quit manually using \hyperlink{NLibNetwork_8c_a1f6c12a4b90a79fdd2dfa4dbb9d382c6}{nlib\+\_\+network\+\_\+exit\+\_\+training()}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+{\em training} & pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} used for training \\
+\hline
+{\em learning\+\_\+rate} & learning rate \\
+\hline
+{\em epochs} & number of epochs \\
+\hline
+{\em batch\+\_\+size} & mini batch size used to approximate the gradient \\
+\hline
+{\em validation} & pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} used for testing the accuracy \\
+\hline
+{\em validate\+\_\+training} & true if accuracy should be tested on training dataset in addition to the test dataset \\
+\hline
+{\em callback\+\_\+func} & Pointer to an N\+Lib\+Network\+Callback\+Func which will be notified after each epoch. If the function returns \textquotesingle{}true\textquotesingle{}, training will go on, otherwise training is canceled. \\
+\hline
+{\em user\+\_\+data} & pointer to user data which will be passed to the callback function \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+validate@{nlib\+\_\+network\+\_\+validate}}
+\index{nlib\+\_\+network\+\_\+validate@{nlib\+\_\+network\+\_\+validate}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+validate(\+N\+Lib\+Network $\ast$self, N\+Lib\+Dataset $\ast$validation\+\_\+set)}{nlib_network_validate(NLibNetwork *self, NLibDataset *validation_set)}}]{\setlength{\rightskip}{0pt plus 5cm}double nlib\+\_\+network\+\_\+validate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{validation\+\_\+set}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetwork_8c_a67560e94b81a3e15b6987abba66e8b8c}{}\label{NLibNetwork_8c_a67560e94b81a3e15b6987abba66e8b8c}
+
+
+Validates the classification accuracy of the network with a test dataset. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & a pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+{\em validation\+\_\+set} & pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the test data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+classification accuracy of the network in range \mbox{[}0.\+0, 100.\+0\mbox{]} 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file@{nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file}}
+\index{nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file@{nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file(\+N\+Lib\+Network $\ast$self, const char $\ast$filename, G\+Error $\ast$$\ast$error)}{nlib_network_write_definition_file(NLibNetwork *self, const char *filename, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+network\+\_\+write\+\_\+definition\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{self, }
+\item[{const char $\ast$}]{filename, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibNetwork_8c_ab2d04e53d91614bcea3ea4489ab3c9f9}{}\label{NLibNetwork_8c_ab2d04e53d91614bcea3ea4489ab3c9f9}
+
+
+Writes the metadata of an \hyperlink{structNLibNetwork}{N\+Lib\+Network} to an xml-\/file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} \\
+\hline
+{\em filename} & path to the xml-\/file which the network definition shall be written to \\
+\hline
+{\em error} & pointer to a G\+Error initialized with N\+U\+LL, or N\+U\+LL \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}!nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer@{nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer}}
+\index{nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer@{nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer}!N\+Lib\+Network.\+c@{N\+Lib\+Network.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer(\+N\+Lib\+Network $\ast$net, xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}{nlib_network_xml_parse_layer(NLibNetwork *net, xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}static {\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+network\+\_\+xml\+\_\+parse\+\_\+layer (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network} $\ast$}]{net, }
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibNetwork_8c_a4745c29d2456967948f641cc80fce0cd}{}\label{NLibNetwork_8c_a4745c29d2456967948f641cc80fce0cd}
+
+
+Internal function. Creates a new \hyperlink{structNLibLayer}{N\+Lib\+Layer} with the help of a xml-\/node defining the layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em net} & pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+{\em doc} & a pointer to the already parsed xml\+Doc \\
+\hline
+{\em layer\+\_\+node} & a pointer to the xml\+Node defining the layer \\
+\hline
+{\em prev\+\_\+layer} & a pointer to the previous layer \\
+\hline
+{\em error} & a pointer to a G\+Error initialized with N\+U\+LL, or N\+U\+LL \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+a newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer} on success, N\+U\+LL otherwise 
+\end{DoxyReturn}

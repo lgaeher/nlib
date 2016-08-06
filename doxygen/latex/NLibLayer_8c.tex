@@ -1,0 +1,768 @@
+\hypertarget{NLibLayer_8c}{}\section{src/\+N\+Lib\+Layer.c File Reference}
+\label{NLibLayer_8c}\index{src/\+N\+Lib\+Layer.\+c@{src/\+N\+Lib\+Layer.\+c}}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibLayer_8c_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Frees the memory used by an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a7669862d1b71667d3f8b855b1097b0f4}{nlib\+\_\+layer\+\_\+write\+\_\+xml} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, xml\+Text\+Writer\+Ptr writer)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s hyperparamaters to an xml-\/stream. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a3471893c762c484a49f509da9892c30f}{nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Writes the layer\textquotesingle{}s weights and biases to a binary stream. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_acc022bebe6d6c609c186d52289a80581}{nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, F\+I\+LE $\ast$stream)
+\begin{DoxyCompactList}\small\item\em Reads the layer\textquotesingle{}s weights and biases from a binary stream. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_af2f5d71052b220151149191dcbc41a9c}{nlib\+\_\+layer\+\_\+feedforward} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Calculates the layer\textquotesingle{}s activations. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a40f00e369d6764e48702f8ccb2d1fa1e}{nlib\+\_\+layer\+\_\+set\+\_\+activations} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, gsl\+\_\+vector $\ast$activations)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s activations. Currently only supported for Fully\+Connected layers. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ gsl\+\_\+vector $\ast$ \hyperlink{NLibLayer_8c_a6bdc27a4a8f55a29ce09ae315ad4bf30}{nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the layer\textquotesingle{}s activations as a newly allocated gsl\+\_\+vector. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a5c026672f5245806f2a20f49d9ad4670}{nlib\+\_\+layer\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$desired\+\_\+out\+\_\+idx)
+\begin{DoxyCompactList}\small\item\em Backpropagates the error through the layer and calculates the gradients with respect to the layer\textquotesingle{}s weights and biases. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ char $\ast$ \hyperlink{NLibLayer_8c_a75bfc3ed79c6f07f2592a414d3f5ef04}{nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Generates a string that describes the layer and is human-\/readable. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_ad397338a2632639f9f620e362c54f629}{nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$next)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s reference to its next layer. Automatically updates the layer\textquotesingle{}s position in the network. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_aedf3c4563a870417ef3c0a0905ab4db1}{nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev)
+\begin{DoxyCompactList}\small\item\em Sets he layer\textquotesingle{}s reference to its previous layer. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibLayer_8c_afccf94db60299d55ab3f1c3442a680d6}{nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the layer\textquotesingle{}s total number of neurons. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibLayer_8c_a8c266e7283acdc3508926e61c9f6ceaf}{nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the number of the layer\textquotesingle{}s sublayers/feature maps/name it. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibLayer_8c_a9a2d23658e58c2e2faf39acaa26776a8}{nlib\+\_\+layer\+\_\+get\+\_\+type} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the type of the layer. \end{DoxyCompactList}\item 
+\hyperlink{NLibLayer_8h_a1d3f6a7b58ca9991c5db4388287622ce}{N\+Lib\+Layer\+Position} \hyperlink{NLibLayer_8c_a1307200d4304e3c22cb2ccd11834e619}{nlib\+\_\+layer\+\_\+get\+\_\+position} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the layer\textquotesingle{}s position in the neural network. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibLayer_8c_a579f0bf14f6d2edbb871663f68c4afc4}{nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the layers is using C\+U\+DA to accelerate its computations. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ const char $\ast$ \hyperlink{NLibLayer_8c_a93884724c615f58659db6b0fa0622f7a}{nlib\+\_\+layer\+\_\+get\+\_\+name} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the layer\textquotesingle{}s name. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibLayer_8c_a79b8f42124ad9d1711da7bf18f25a850}{nlib\+\_\+layer\+\_\+can\+\_\+backpropagate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the layer supports training via backpropagation. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_af2964707927e6785ff28d81dc27c4e9f}{on\+\_\+nlib\+\_\+layer\+\_\+error} (char $\ast$message)
+\begin{DoxyCompactList}\small\item\em Function that will be called if an error occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_acc52d29df1d9cd91241231dfe91d640d}{on\+\_\+nlib\+\_\+layer\+\_\+warn} (char $\ast$message)
+\begin{DoxyCompactList}\small\item\em Function that will be called if a potential error (warning) occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler. Warnings can get suppressed. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_ad373cc41b2cbb9938f1b2fa9e6e60121}{on\+\_\+nlib\+\_\+layer\+\_\+critical} (char $\ast$message)
+\begin{DoxyCompactList}\small\item\em Function that will be called if a critical error occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler an then terminates the process. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a9f6b863089884d4df30b80f40ceaf5ea}{nlib\+\_\+layer\+\_\+init\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Prepares the layer for training and allocates needed resources. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a80f57cb358ced63f3491a8f8d173a5cf}{nlib\+\_\+layer\+\_\+exit\+\_\+training} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Finishes training and deallocates training resources. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibLayer_8c_ac3898560d3c1242b7ff8e932dd7b2c66}{nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the layer currently is in training mode. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_ac637f635be0e715d137773b9502b06ab}{nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the batch-\/propagation size. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a32980d726eccabd44ed6376dcdabb711}{nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t training\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the number of training elements the layer will be trained with during the next training process. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a8ffff70bc22d74b3e2b5693e4fb1d241}{nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, double learning\+\_\+rate)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s learning rate. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a3f29ccf76e617b68f14798acc60205a2}{nlib\+\_\+layer\+\_\+set\+\_\+momentum} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, double momentum)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s momentum. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_adf1715ef208a15037ac677dcb0d6ebea}{nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, double regularization\+\_\+param)
+\begin{DoxyCompactList}\small\item\em Sets the layer\textquotesingle{}s regularization parameter. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_ac29b867f31b52b94b1a3755066c86152}{nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Uploads an array of vectors used for training input or desired output to the layer. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLayer_8c_a6e3dacfb619f723c47b0a74347fe2a13}{nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch} (\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)
+\begin{DoxyCompactList}\small\item\em Inputs a previously uploaded training batch. Can only be used on input layers. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayer_8c_a9f1708465d4643d5ba10057671eefed8}{nlib\+\_\+layer\+\_\+init} ()
+\begin{DoxyCompactList}\small\item\em Returns a newly allocated instance of the abstract N\+Lib\+Layer-\/class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+backpropagate}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$desired\+\_\+out\+\_\+idx)}{nlib_layer_backpropagate(NLibLayer *self, uint_fast32_t *desired_out_idx)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{desired\+\_\+out\+\_\+idx}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a5c026672f5245806f2a20f49d9ad4670}{}\label{NLibLayer_8c_a5c026672f5245806f2a20f49d9ad4670}
+
+
+Backpropagates the error through the layer and calculates the gradients with respect to the layer\textquotesingle{}s weights and biases. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em desired\+\_\+out\+\_\+idx} & Array containg mini\+\_\+batch\+\_\+size indices of the previously uploaded training data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+can\+\_\+backpropagate}}
+\index{nlib\+\_\+layer\+\_\+can\+\_\+backpropagate@{nlib\+\_\+layer\+\_\+can\+\_\+backpropagate}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+can\+\_\+backpropagate(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_can_backpropagate(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+layer\+\_\+can\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a79b8f42124ad9d1711da7bf18f25a850}{}\label{NLibLayer_8c_a79b8f42124ad9d1711da7bf18f25a850}
+
+
+Returns whether the layer supports training via backpropagation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if backpropagation is supported, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+exit\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+exit\+\_\+training@{nlib\+\_\+layer\+\_\+exit\+\_\+training}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+exit\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_exit_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+exit\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a80f57cb358ced63f3491a8f8d173a5cf}{}\label{NLibLayer_8c_a80f57cb358ced63f3491a8f8d173a5cf}
+
+
+Finishes training and deallocates training resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+feedforward@{nlib\+\_\+layer\+\_\+feedforward}}
+\index{nlib\+\_\+layer\+\_\+feedforward@{nlib\+\_\+layer\+\_\+feedforward}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+feedforward(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_feedforward(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+feedforward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_af2f5d71052b220151149191dcbc41a9c}{}\label{NLibLayer_8c_af2f5d71052b220151149191dcbc41a9c}
+
+
+Calculates the layer\textquotesingle{}s activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void
+\end{DoxyReturn}
+Calculates the layer\textquotesingle{}s activations.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+free@{nlib\+\_\+layer\+\_\+free}}
+\index{nlib\+\_\+layer\+\_\+free@{nlib\+\_\+layer\+\_\+free}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+free(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_free(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ac486392c30cf34e4a60edb1c68e63ebf}{}\label{NLibLayer_8c_ac486392c30cf34e4a60edb1c68e63ebf}
+
+
+Frees the memory used by an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform@{nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_activations_uniform(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ gsl\+\_\+vector$\ast$ nlib\+\_\+layer\+\_\+get\+\_\+activations\+\_\+uniform (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a6bdc27a4a8f55a29ce09ae315ad4bf30}{}\label{NLibLayer_8c_a6bdc27a4a8f55a29ce09ae315ad4bf30}
+
+
+Returns the layer\textquotesingle{}s activations as a newly allocated gsl\+\_\+vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Newly allocated vector conatining the layer\textquotesingle{}s activations. Should be freed with gsl\+\_\+vector\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string@{nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_descriptive_string(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ char$\ast$ nlib\+\_\+layer\+\_\+get\+\_\+descriptive\+\_\+string (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a75bfc3ed79c6f07f2592a414d3f5ef04}{}\label{NLibLayer_8c_a75bfc3ed79c6f07f2592a414d3f5ef04}
+
+
+Generates a string that describes the layer and is human-\/readable. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Human-\/readable string describing the layer. Should be freed with g\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+name@{nlib\+\_\+layer\+\_\+get\+\_\+name}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+name@{nlib\+\_\+layer\+\_\+get\+\_\+name}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+name(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_name(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ const char$\ast$ nlib\+\_\+layer\+\_\+get\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a93884724c615f58659db6b0fa0622f7a}{}\label{NLibLayer_8c_a93884724c615f58659db6b0fa0622f7a}
+
+
+Returns the layer\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An internal string containing the layer\textquotesingle{}s name. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count@{nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count@{nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_neuron_count(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+layer\+\_\+get\+\_\+neuron\+\_\+count (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_afccf94db60299d55ab3f1c3442a680d6}{}\label{NLibLayer_8c_afccf94db60299d55ab3f1c3442a680d6}
+
+
+Returns the layer\textquotesingle{}s total number of neurons. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The layer\textquotesingle{}s number of neurons as an unsigned int.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The layer\textquotesingle{}s number of neurons as an uint\+\_\+fast32\+\_\+t. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+position@{nlib\+\_\+layer\+\_\+get\+\_\+position}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+position@{nlib\+\_\+layer\+\_\+get\+\_\+position}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+position(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_position(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Position} nlib\+\_\+layer\+\_\+get\+\_\+position (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a1307200d4304e3c22cb2ccd11834e619}{}\label{NLibLayer_8c_a1307200d4304e3c22cb2ccd11834e619}
+
+
+Returns the layer\textquotesingle{}s position in the neural network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The layer\textquotesingle{}s position in the network (either N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+S\+\_\+\+IN, \+\_\+\+P\+O\+S\+\_\+\+O\+UT or \+\_\+\+P\+O\+S\+\_\+\+H\+I\+D\+D\+EN) 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count@{nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count@{nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_sublayer_count(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+layer\+\_\+get\+\_\+sublayer\+\_\+count (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a8c266e7283acdc3508926e61c9f6ceaf}{}\label{NLibLayer_8c_a8c266e7283acdc3508926e61c9f6ceaf}
+
+
+Returns the number of the layer\textquotesingle{}s sublayers/feature maps/name it. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of the layer\textquotesingle{}s feature maps as an unsigned int.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of the layer\textquotesingle{}s feature maps as an uint\+\_\+fast32\+\_\+t. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+type@{nlib\+\_\+layer\+\_\+get\+\_\+type}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+type@{nlib\+\_\+layer\+\_\+get\+\_\+type}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+type(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_type(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+layer\+\_\+get\+\_\+type (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a9a2d23658e58c2e2faf39acaa26776a8}{}\label{NLibLayer_8c_a9a2d23658e58c2e2faf39acaa26776a8}
+
+
+Returns the type of the layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The layer\textquotesingle{}s type (N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+FC, N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+C\+O\+N\+V\+\_\+\+CU, etc) 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda@{nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda}}
+\index{nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda@{nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_get_uses_cuda(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+layer\+\_\+get\+\_\+uses\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a579f0bf14f6d2edbb871663f68c4afc4}{}\label{NLibLayer_8c_a579f0bf14f6d2edbb871663f68c4afc4}
+
+
+Returns whether the layers is using C\+U\+DA to accelerate its computations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the layer uses C\+U\+DA, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+init@{nlib\+\_\+layer\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+init@{nlib\+\_\+layer\+\_\+init}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+init()}{nlib_layer_init()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+init (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayer_8c_a9f1708465d4643d5ba10057671eefed8}{}\label{NLibLayer_8c_a9f1708465d4643d5ba10057671eefed8}
+
+
+Returns a newly allocated instance of the abstract N\+Lib\+Layer-\/class. 
+
+\begin{DoxyReturn}{Returns}
+A newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer} that can be morphed into a concrete implementation. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+init\+\_\+training}}
+\index{nlib\+\_\+layer\+\_\+init\+\_\+training@{nlib\+\_\+layer\+\_\+init\+\_\+training}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+init\+\_\+training(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_init_training(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+init\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a9f6b863089884d4df30b80f40ceaf5ea}{}\label{NLibLayer_8c_a9f6b863089884d4df30b80f40ceaf5ea}
+
+
+Prepares the layer for training and allocates needed resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void
+\end{DoxyReturn}
+The layer automatically enters batch-\/propagation mode and should only be used for batch-\/propagation until exit\+\_\+training() is called.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch@{nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch}}
+\index{nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch@{nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t $\ast$indices)}{nlib_layer_input_training_batch(NLibLayer *self, uint_fast32_t *indices)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+input\+\_\+training\+\_\+batch (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{indices}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a6e3dacfb619f723c47b0a74347fe2a13}{}\label{NLibLayer_8c_a6e3dacfb619f723c47b0a74347fe2a13}
+
+
+Inputs a previously uploaded training batch. Can only be used on input layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em indices} & An array of at least mini\+\_\+batch\+\_\+size elements containing the indices of the datasets making up the batch. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode@{nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode}}
+\index{nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode@{nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode(\+N\+Lib\+Layer $\ast$self)}{nlib_layer_is_in_training_mode(NLibLayer *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+layer\+\_\+is\+\_\+in\+\_\+training\+\_\+mode (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ac3898560d3c1242b7ff8e932dd7b2c66}{}\label{NLibLayer_8c_ac3898560d3c1242b7ff8e932dd7b2c66}
+
+
+Returns whether the layer currently is in training mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if training is enabled, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream@{nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_read_binary_from_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+read\+\_\+binary\+\_\+from\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_acc022bebe6d6c609c186d52289a80581}{}\label{NLibLayer_8c_acc022bebe6d6c609c186d52289a80581}
+
+
+Reads the layer\textquotesingle{}s weights and biases from a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the binary stream to read from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+activations@{nlib\+\_\+layer\+\_\+set\+\_\+activations}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+activations@{nlib\+\_\+layer\+\_\+set\+\_\+activations}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+activations(\+N\+Lib\+Layer $\ast$self, gsl\+\_\+vector $\ast$activations)}{nlib_layer_set_activations(NLibLayer *self, gsl_vector *activations)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$}]{activations}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a40f00e369d6764e48702f8ccb2d1fa1e}{}\label{NLibLayer_8c_a40f00e369d6764e48702f8ccb2d1fa1e}
+
+
+Sets the layer\textquotesingle{}s activations. Currently only supported for Fully\+Connected layers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em activations} & gsl\+\_\+vector containing the activations. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void
+\end{DoxyReturn}
+Sets the layer\textquotesingle{}s activations. Currently only supported for Fully\+Connected layers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em activations} & gsl\+\_\+vector containing the activations. The size should match neuron\+\_\+count $\ast$ batch\+\_\+size. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_layer_set_batch_size(NLibLayer *self, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+batch\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ac637f635be0e715d137773b9502b06ab}{}\label{NLibLayer_8c_ac637f635be0e715d137773b9502b06ab}
+
+
+Sets the batch-\/propagation size. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em batch\+\_\+size} & Size of every batch. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate@{nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate@{nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate(\+N\+Lib\+Layer $\ast$self, double learning\+\_\+rate)}{nlib_layer_set_learning_rate(NLibLayer *self, double learning_rate)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+learning\+\_\+rate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{double}]{learning\+\_\+rate}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a8ffff70bc22d74b3e2b5693e4fb1d241}{}\label{NLibLayer_8c_a8ffff70bc22d74b3e2b5693e4fb1d241}
+
+
+Sets the layer\textquotesingle{}s learning rate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate for training. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+momentum@{nlib\+\_\+layer\+\_\+set\+\_\+momentum}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+momentum@{nlib\+\_\+layer\+\_\+set\+\_\+momentum}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+momentum(\+N\+Lib\+Layer $\ast$self, double momentum)}{nlib_layer_set_momentum(NLibLayer *self, double momentum)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+momentum (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{double}]{momentum}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a3f29ccf76e617b68f14798acc60205a2}{}\label{NLibLayer_8c_a3f29ccf76e617b68f14798acc60205a2}
+
+
+Sets the layer\textquotesingle{}s momentum. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em momentum} & Momentum for training. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer@{nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer@{nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer(\+N\+Lib\+Layer $\ast$self, N\+Lib\+Layer $\ast$next)}{nlib_layer_set_next_layer(NLibLayer *self, NLibLayer *next)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+next\+\_\+layer (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{next}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ad397338a2632639f9f620e362c54f629}{}\label{NLibLayer_8c_ad397338a2632639f9f620e362c54f629}
+
+
+Sets the layer\textquotesingle{}s reference to its next layer. Automatically updates the layer\textquotesingle{}s position in the network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em next} & Pointer to the layer\textquotesingle{}s new next layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer@{nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer@{nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer(\+N\+Lib\+Layer $\ast$self, N\+Lib\+Layer $\ast$prev)}{nlib_layer_set_prev_layer(NLibLayer *self, NLibLayer *prev)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+prev\+\_\+layer (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_aedf3c4563a870417ef3c0a0905ab4db1}{}\label{NLibLayer_8c_aedf3c4563a870417ef3c0a0905ab4db1}
+
+
+Sets he layer\textquotesingle{}s reference to its previous layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em prev} & Pointer to the layer\textquotesingle{}s new previous layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param@{nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param@{nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param(\+N\+Lib\+Layer $\ast$self, double regularization\+\_\+param)}{nlib_layer_set_regularization_param(NLibLayer *self, double regularization_param)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+regularization\+\_\+param (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{double}]{regularization\+\_\+param}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_adf1715ef208a15037ac677dcb0d6ebea}{}\label{NLibLayer_8c_adf1715ef208a15037ac677dcb0d6ebea}
+
+
+Sets the layer\textquotesingle{}s regularization parameter. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em regularization\+\_\+param} & The regularization parameter for the layer (the meaning is specific to the chosen regularization). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size@{nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size}}
+\index{nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size@{nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size(\+N\+Lib\+Layer $\ast$self, uint\+\_\+fast32\+\_\+t training\+\_\+size)}{nlib_layer_set_training_size(NLibLayer *self, uint_fast32_t training_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+set\+\_\+training\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{training\+\_\+size}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a32980d726eccabd44ed6376dcdabb711}{}\label{NLibLayer_8c_a32980d726eccabd44ed6376dcdabb711}
+
+
+Sets the number of training elements the layer will be trained with during the next training process. 
+
+Normally, this function does not have to be called manually since it is automatically invoked by upload\+\_\+training\+\_\+io\+\_\+data() and propagated further to all linked layers. This information is needed for L2-\/regularization. 
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em training\+\_\+size} & Number of training elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data@{nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data}}
+\index{nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data@{nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data(\+N\+Lib\+Layer $\ast$self, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t n)}{nlib_layer_upload_training_io_data(NLibLayer *self, gsl_vector **data, uint_fast32_t n)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+upload\+\_\+training\+\_\+io\+\_\+data (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{data, }
+\item[{uint\+\_\+fast32\+\_\+t}]{n}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ac29b867f31b52b94b1a3755066c86152}{}\label{NLibLayer_8c_ac29b867f31b52b94b1a3755066c86152}
+
+
+Uploads an array of vectors used for training input or desired output to the layer. 
+
+Can only be used on input/output layers. When used on input layers, this will automatically set the training\+\_\+size of all linked layers to n. 
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer} which has to be an input layer or an output layer. \\
+\hline
+{\em data} & An array of vectors with n elements. \\
+\hline
+{\em n} & Number of elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}}
+\index{nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream@{nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream(\+N\+Lib\+Layer $\ast$self, F\+I\+L\+E $\ast$stream)}{nlib_layer_write_binary_to_stream(NLibLayer *self, FILE *stream)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+write\+\_\+binary\+\_\+to\+\_\+stream (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{F\+I\+LE $\ast$}]{stream}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a3471893c762c484a49f509da9892c30f}{}\label{NLibLayer_8c_a3471893c762c484a49f509da9892c30f}
+
+
+Writes the layer\textquotesingle{}s weights and biases to a binary stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em stream} & Pointer to the F\+I\+L\+E-\/stream. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!nlib\+\_\+layer\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+write\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+write\+\_\+xml@{nlib\+\_\+layer\+\_\+write\+\_\+xml}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+write\+\_\+xml(\+N\+Lib\+Layer $\ast$self, xml\+Text\+Writer\+Ptr writer)}{nlib_layer_write_xml(NLibLayer *self, xmlTextWriterPtr writer)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+layer\+\_\+write\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{self, }
+\item[{xml\+Text\+Writer\+Ptr}]{writer}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_a7669862d1b71667d3f8b855b1097b0f4}{}\label{NLibLayer_8c_a7669862d1b71667d3f8b855b1097b0f4}
+
+
+Writes the layer\textquotesingle{}s hyperparamaters to an xml-\/stream. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibLayer}{N\+Lib\+Layer}. \\
+\hline
+{\em writer} & Pointer to the xml\+Writer used for writing the xml-\/stream. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!on\+\_\+nlib\+\_\+layer\+\_\+critical@{on\+\_\+nlib\+\_\+layer\+\_\+critical}}
+\index{on\+\_\+nlib\+\_\+layer\+\_\+critical@{on\+\_\+nlib\+\_\+layer\+\_\+critical}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{on\+\_\+nlib\+\_\+layer\+\_\+critical(char $\ast$message)}{on_nlib_layer_critical(char *message)}}]{\setlength{\rightskip}{0pt plus 5cm}void on\+\_\+nlib\+\_\+layer\+\_\+critical (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{message}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_ad373cc41b2cbb9938f1b2fa9e6e60121}{}\label{NLibLayer_8c_ad373cc41b2cbb9938f1b2fa9e6e60121}
+
+
+Function that will be called if a critical error occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler an then terminates the process. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & String that describes the error having been allocated with g\+\_\+malloc(). Will be automatically freed with g\+\_\+free() by the error handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!on\+\_\+nlib\+\_\+layer\+\_\+error@{on\+\_\+nlib\+\_\+layer\+\_\+error}}
+\index{on\+\_\+nlib\+\_\+layer\+\_\+error@{on\+\_\+nlib\+\_\+layer\+\_\+error}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{on\+\_\+nlib\+\_\+layer\+\_\+error(char $\ast$message)}{on_nlib_layer_error(char *message)}}]{\setlength{\rightskip}{0pt plus 5cm}void on\+\_\+nlib\+\_\+layer\+\_\+error (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{message}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_af2964707927e6785ff28d81dc27c4e9f}{}\label{NLibLayer_8c_af2964707927e6785ff28d81dc27c4e9f}
+
+
+Function that will be called if an error occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & String that describes the error having been allocated with g\+\_\+malloc(). Will be automatically freed with g\+\_\+free() by the error handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}!on\+\_\+nlib\+\_\+layer\+\_\+warn@{on\+\_\+nlib\+\_\+layer\+\_\+warn}}
+\index{on\+\_\+nlib\+\_\+layer\+\_\+warn@{on\+\_\+nlib\+\_\+layer\+\_\+warn}!N\+Lib\+Layer.\+c@{N\+Lib\+Layer.\+c}}
+\subsubsection[{\texorpdfstring{on\+\_\+nlib\+\_\+layer\+\_\+warn(char $\ast$message)}{on_nlib_layer_warn(char *message)}}]{\setlength{\rightskip}{0pt plus 5cm}void on\+\_\+nlib\+\_\+layer\+\_\+warn (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{message}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibLayer_8c_acc52d29df1d9cd91241231dfe91d640d}{}\label{NLibLayer_8c_acc52d29df1d9cd91241231dfe91d640d}
+
+
+Function that will be called if a potential error (warning) occurs in the layer. Calls the default N\+Lib-\/\+Error-\/\+Handler. Warnings can get suppressed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em message} & String that describes the error having been allocated with g\+\_\+malloc(). Will be automatically freed with g\+\_\+free() by the error handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

@@ -1,0 +1,9 @@
+var searchData=
+[
+  ['name',['name',['../structNLibLayerPrivate.html#a32504567e50ca9527efb9d538125a2f3',1,'NLibLayerPrivate::name()'],['../structNLibLayerModuleMetaDef.html#a450bf10f8485bd6b11adabaab3b5e044',1,'NLibLayerModuleMetaDef::name()'],['../structNLibActivationModuleMetaDef.html#a2802e649addced325c5d4d83457821b5',1,'NLibActivationModuleMetaDef::name()'],['../structNLibCostModuleMetaDef.html#a4ed1da554f13ea28b99f7d4d0b617f7f',1,'NLibCostModuleMetaDef::name()'],['../structNLibNetworkPrivate.html#abdc5ce6b33aaa58469b89bb8ddde0298',1,'NLibNetworkPrivate::name()'],['../structNLibLayerModuleMetaStore.html#ae8a919c4919ae81b8b703b184296a24f',1,'NLibLayerModuleMetaStore::name()'],['../structNLibActivationModuleMetaStore.html#a3fca25d6359a4d740ce64ba716039181',1,'NLibActivationModuleMetaStore::name()'],['../structNLibCostModuleMetaStore.html#a3c4c9ab82e9ce971cb632c9db1f4ad7f',1,'NLibCostModuleMetaStore::name()']]],
+  ['net_5fpaths',['net_paths',['../structNLibNetworkCommitteePrivate.html#a7036160b1e6a3744b21a3153a927f236',1,'NLibNetworkCommitteePrivate']]],
+  ['networks',['networks',['../structNLibNetworkCommittee.html#ac35023e7227d959af1fb1564446e8062',1,'NLibNetworkCommittee']]],
+  ['neuron_5fcount',['neuron_count',['../structNLibLayerPrivate.html#afd47a1bec103c76f8cc623838f677329',1,'NLibLayerPrivate']]],
+  ['next_5flayer',['next_layer',['../structNLibLayer.html#a528a193b7a1d7ddfaf177d898e0770b4',1,'NLibLayer']]],
+  ['nocuda',['nocuda',['../unionNLibActivationModuleFunc.html#a72eddcec5b431453b0e91c05e91515c5',1,'NLibActivationModuleFunc::nocuda()'],['../unionNLibActivationModuleDerivative.html#a91888438d01b5d4c1d0df1d1c804c4f0',1,'NLibActivationModuleDerivative::nocuda()'],['../unionNLibCostModuleOutputError.html#aff3b272a93a279624b312a679587c744',1,'NLibCostModuleOutputError::nocuda()']]]
+];

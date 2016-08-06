@@ -1,0 +1,93 @@
+\hypertarget{NLibLayerConv_8h}{}\section{include/\+N\+Lib\+Layer\+Conv.h File Reference}
+\label{NLibLayerConv_8h}\index{include/\+N\+Lib\+Layer\+Conv.\+h@{include/\+N\+Lib\+Layer\+Conv.\+h}}
+
+
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Convolutional layer on the C\+PU.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerConv_8h_a875eb4669b1234d3a4f9d47778f2cee2}{nlib\+\_\+layer\+\_\+conv\+\_\+init} (char $\ast$name, int feature\+\_\+maps, int receptive\+\_\+field, int stride, \hyperlink{NLibActivationFunction_8h_a5cf81da8102c4a4552a9346bd569cadc}{N\+Lib\+Activation\+Function\+Type} activation, \hyperlink{NLibLayer_8h_a089645d817bc893b87b35693f28dfed9}{N\+Lib\+Regularization\+Method} reg\+\_\+method, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer)
+\begin{DoxyCompactList}\small\item\em Creates a new Convolutional layer running on the C\+PU. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerConv_8h_a333a5d5f731e700bec3cfb0f6366a0f7}{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml} (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new Convolutional layer running on the C\+PU according to an xml-\/node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Convolutional layer on the C\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+23/04/2016
+\end{DoxyDate}
+Currently, this layer does not support backpropagation. The layer is compatible with Fully\+Connected-\/, Convolutional-\/ and Pooling-\/layers in both directions, but must not be used together with layers using C\+U\+DA. A Convolutional layer can only be used as a hidden layer. 
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer\+Conv.\+h@{N\+Lib\+Layer\+Conv.\+h}!nlib\+\_\+layer\+\_\+conv\+\_\+init@{nlib\+\_\+layer\+\_\+conv\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+init@{nlib\+\_\+layer\+\_\+conv\+\_\+init}!N\+Lib\+Layer\+Conv.\+h@{N\+Lib\+Layer\+Conv.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+init(char $\ast$name, int feature\+\_\+maps, int receptive\+\_\+field, int stride, N\+Lib\+Activation\+Function\+Type activation, N\+Lib\+Regularization\+Method reg\+\_\+method, N\+Lib\+Layer $\ast$prev\+\_\+layer)}{nlib_layer_conv_init(char *name, int feature_maps, int receptive_field, int stride, NLibActivationFunctionType activation, NLibRegularizationMethod reg_method, NLibLayer *prev_layer)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+init (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{name, }
+\item[{int}]{feature\+\_\+maps, }
+\item[{int}]{receptive\+\_\+field, }
+\item[{int}]{stride, }
+\item[{{\bf N\+Lib\+Activation\+Function\+Type}}]{activation, }
+\item[{{\bf N\+Lib\+Regularization\+Method}}]{reg\+\_\+method, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerConv_8h_a875eb4669b1234d3a4f9d47778f2cee2}{}\label{NLibLayerConv_8h_a875eb4669b1234d3a4f9d47778f2cee2}
+
+
+Creates a new Convolutional layer running on the C\+PU. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & String containing the new layer\textquotesingle{}s name. \\
+\hline
+{\em feature\+\_\+maps} & Number of feature maps. \\
+\hline
+{\em receptive\+\_\+field} & Size of each neuron\textquotesingle{}s receptive field. \\
+\hline
+{\em stride} & Stride \\
+\hline
+{\em activation} & ID of the activation function (N\+L\+I\+B\+\_\+\+A\+C\+T\+I\+V\+A\+T\+I\+O\+N\+\_\+...). \\
+\hline
+{\em reg\+\_\+method} & Regularization method (either N\+L\+I\+B\+\_\+\+R\+E\+G\+U\+L\+A\+R\+I\+Z\+A\+T\+I\+O\+N\+\_\+\+L2 or \+\_\+\+N\+O\+NE). \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated Convolutional layer that should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage, or N\+U\+LL if an error occurred. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Conv.\+h@{N\+Lib\+Layer\+Conv.\+h}!nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml}!N\+Lib\+Layer\+Conv.\+h@{N\+Lib\+Layer\+Conv.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml(xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}{nlib_layer_conv_new_from_xml(xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+conv\+\_\+new\+\_\+from\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerConv_8h_a333a5d5f731e700bec3cfb0f6366a0f7}{}\label{NLibLayerConv_8h_a333a5d5f731e700bec3cfb0f6366a0f7}
+
+
+Creates a new Convolutional layer running on the C\+PU according to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em doc} & Pointer to an xml-\/document. \\
+\hline
+{\em layer\+\_\+node} & Pointer to the xml-\/node in which the layer is defined. \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer}, or N\+U\+LL if an error occurred. The layer should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}

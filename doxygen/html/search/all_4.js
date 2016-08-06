@@ -1,0 +1,8 @@
+var searchData=
+[
+  ['derivative',['derivative',['../structNLibActivationModuleMetaDef.html#a556ba517628194744067ea349c2728d1',1,'NLibActivationModuleMetaDef::derivative()'],['../structNLibActivationModuleMetaStore.html#af435252d4f70d703a278049358f5c3cd',1,'NLibActivationModuleMetaStore::derivative()']]],
+  ['derivative_5factivations',['derivative_activations',['../structNLibLayerConvSub.html#a563cd0c15f937abc5aca6c861dad7383',1,'NLibLayerConvSub::derivative_activations()'],['../structNLibLayerFCSub.html#ad72bc3f17637f787c65e044f0b17d7f3',1,'NLibLayerFCSub::derivative_activations()'],['../structNLibLayerPoolSub.html#a59255d638ec0261813d60bda21fc4cd4',1,'NLibLayerPoolSub::derivative_activations()']]],
+  ['derivative_5factivations_5fdevice',['derivative_activations_device',['../structNLibLayerConvCuSub.html#a477799d6aa1c2b109c4115cdc5b88526',1,'NLibLayerConvCuSub::derivative_activations_device()'],['../structNLibLayerFCCuSub.html#ae803687e43ef1f0559ebd0a4be0395fd',1,'NLibLayerFCCuSub::derivative_activations_device()'],['../structNLibLayerPoolCuSub.html#ac56c032c78c1cc333e85bb5e5622ec13',1,'NLibLayerPoolCuSub::derivative_activations_device()']]],
+  ['desired_5foutput',['desired_output',['../structNLibDataset.html#a64edb63507103bfa4d5d6be0da557077',1,'NLibDataset']]],
+  ['dlhandle',['dlhandle',['../structNLibLayerModuleMetaStore.html#a16c64d3250dc255d8b1bf345ef20a6b1',1,'NLibLayerModuleMetaStore::dlhandle()'],['../structNLibActivationModuleMetaStore.html#a8fccce5da6c4277c129389dbf83f3351',1,'NLibActivationModuleMetaStore::dlhandle()'],['../structNLibCostModuleMetaStore.html#ad08111357f52dfd8558ce6015814e956',1,'NLibCostModuleMetaStore::dlhandle()']]]
+];

@@ -1,0 +1,653 @@
+\hypertarget{NLibNetworkCommittee_8h}{}\section{include/\+N\+Lib\+Network\+Committee.h File Reference}
+\label{NLibNetworkCommittee_8h}\index{include/\+N\+Lib\+Network\+Committee.\+h@{include/\+N\+Lib\+Network\+Committee.\+h}}
+
+
+An \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} provides functions to unify the outputs of various networks (\char`\"{}members\char`\"{} of the committee) to achieve a better classification accuracy.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}
+\begin{DoxyCompactList}\small\item\em Data structure of an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23}{N\+Lib\+Network\+Committee\+Algo} \{ \hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a32e79adad757b1d811a51a531156926b}{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG} = 1, 
+\hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23ac3120263410d2e3a3657220888f3c04b}{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM}, 
+\hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a121d57a8d4f94fd105ea679252ba1e2e}{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE}
+ \}\begin{DoxyCompactList}\small\item\em An enum defining the various algorithms that can be used by an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}
+\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibNetworkCommittee_8h_aec40170a384ed324c1c4f81a26a0f4e3}{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Sets the batch size used for all of the committee\textquotesingle{}s networks. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a3a339b82bbfce19314879ee0f3d57c81}{nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Enables training mode for all of the committee\textquotesingle{}s networks. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a6314dc7274888f265ab5b46d96393b5d}{nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Disables training mode for all of the committee\textquotesingle{}s networks. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$ \hyperlink{NLibNetworkCommittee_8h_a2c106f4deb0e1e69d5cb27e2322bd668}{nlib\+\_\+network\+\_\+committee\+\_\+new} (\hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23}{N\+Lib\+Network\+Committee\+Algo} algo)
+\begin{DoxyCompactList}\small\item\em Initializes a new \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a32d69ff984c69b24f31d9b3ab2139aa9}{nlib\+\_\+network\+\_\+committee\+\_\+free} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, bool destroy\+\_\+networks)
+\begin{DoxyCompactList}\small\item\em Frees an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibNetworkCommittee_8h_a4c9c7fedb22b6c605eed3faeebbaaaac}{nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns whether the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} supports training via backpropagation in its current configuration. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibNetworkCommittee_8h_a5b1bb350349f6071a95b8f00c46ec4ee}{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$combination\+\_\+net)
+\begin{DoxyCompactList}\small\item\em Sets the combination network the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} shall use if the C\+O\+M\+B\+I\+N\+E-\/algorithm is used. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$ \hyperlink{NLibNetworkCommittee_8h_a9db30b908789099ef6e4d2b5874c8fc6}{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the combination network being used. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a7a9cdb5b1021a5875f882b03ffea82a4}{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$training\+\_\+dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Trains the combination network via stochastic gradient descent if the C\+O\+M\+B\+I\+NE algorithm is in use. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_ac5ee87b7463d7773c683c948772643b8}{nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$net)
+\begin{DoxyCompactList}\small\item\em Adds a new member to an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibNetwork}{N\+Lib\+Network} $\ast$ \hyperlink{NLibNetworkCommittee_8h_abf668248a8c64d243bfb870bebbfccb1}{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, uint\+\_\+fast32\+\_\+t n)
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the nth network of the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_aa2b3f530fdc54c28ad35e7b6bbbe78ab}{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23}{N\+Lib\+Network\+Committee\+Algo} algo)
+\begin{DoxyCompactList}\small\item\em Sets the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}\textquotesingle{}s output algorithm. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_ae508e699c7edeff085016e4d30ace117}{nlib\+\_\+network\+\_\+committee\+\_\+feedforward} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, gsl\+\_\+vector $\ast$in\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Forward-\/propagates an input vector through the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \end{DoxyCompactList}\item 
+int\+\_\+fast64\+\_\+t \hyperlink{NLibNetworkCommittee_8h_a26ce3b063afc01106e3f9b39bc46c7ea}{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Determines the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}\textquotesingle{}s total output for the last input. \end{DoxyCompactList}\item 
+double \hyperlink{NLibNetworkCommittee_8h_ac263101be730b427b9094fa1f22bd90f}{nlib\+\_\+network\+\_\+committee\+\_\+validate} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$data)
+\begin{DoxyCompactList}\small\item\em Determines the committee\textquotesingle{}s classification accuracy on an \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ gsl\+\_\+vector $\ast$ \hyperlink{NLibNetworkCommittee_8h_a05ded749c246e1cdae37ab544749bed6}{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns a newly allocated gsl\+\_\+vector$\ast$ containing the committee\textquotesingle{}s output. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$ \hyperlink{NLibNetworkCommittee_8h_a1f9914c401c0e2fa2646ed21544a15da}{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file} (char $\ast$path\+\_\+to\+\_\+file, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Loads an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} from a file. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_ad7f3a660f1396220933778b8f3f0bfad}{nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Saves all of the committee\textquotesingle{}s members to the file the were loaded from. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a53e60432c206d7a6f44d0f6a2a88e64c}{nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, gsl\+\_\+vector $\ast$$\ast$in, gsl\+\_\+vector $\ast$$\ast$desired\+\_\+out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, double learning\+\_\+rate)
+\begin{DoxyCompactList}\small\item\em Uses gradient descent to train all the committee\textquotesingle{}s networks. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_a205b3f9a86fc4d460b770d0b215808ae}{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$validation, bool validate\+\_\+training)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train all members of the committee and validates progress with a test dataset (which will be output to stdout). \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_ae73613a13925c258c462998e43f0eb75}{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$validation, bool validate\+\_\+training, \hyperlink{NLibNetwork_8h_a1116441ef72526553fa69ac8fa07d43c}{N\+Lib\+Network\+Callback\+Func} callback\+\_\+func, void $\ast$user\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train all members of the committee and validates progress with a test dataset. After each epoch a callback function will get notified. \end{DoxyCompactList}\item 
+void \hyperlink{NLibNetworkCommittee_8h_abc3f8f66e84951e8d92a5f63be96b8bc}{nlib\+\_\+network\+\_\+committee\+\_\+sgd} (\hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} $\ast$self, \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Uses stochastic gradient descent to train the committee\textquotesingle{}s networks. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+An \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} provides functions to unify the outputs of various networks (\char`\"{}members\char`\"{} of the committee) to achieve a better classification accuracy. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12/05/2016
+\end{DoxyDate}
+Currently, there are three different algorithms available\+: N\+UM\+: The members of the committee vote. A\+VG\+: In addition to N\+UM, the confidence of the members is taken into consideration. C\+O\+M\+B\+I\+NE\+: The member\textquotesingle{}s outputs serve as an input to another so-\/called \char`\"{}combination network\char`\"{} which then determines the final result. 
+
+\subsection{Enumeration Type Documentation}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!N\+Lib\+Network\+Committee\+Algo@{N\+Lib\+Network\+Committee\+Algo}}
+\index{N\+Lib\+Network\+Committee\+Algo@{N\+Lib\+Network\+Committee\+Algo}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Network\+Committee\+Algo}{NLibNetworkCommitteeAlgo}}]{\setlength{\rightskip}{0pt plus 5cm}enum {\bf N\+Lib\+Network\+Committee\+Algo}}\hypertarget{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23}{}\label{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23}
+
+
+An enum defining the various algorithms that can be used by an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+\begin{Desc}
+\item[Enumerator]\par
+\begin{description}
+\index{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG}}\item[{\em 
+N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG\hypertarget{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a32e79adad757b1d811a51a531156926b}{}\label{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a32e79adad757b1d811a51a531156926b}
+}]The output probabilities for the different classes will be averaged across all members. \index{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM}}\item[{\em 
+N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+N\+UM\hypertarget{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23ac3120263410d2e3a3657220888f3c04b}{}\label{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23ac3120263410d2e3a3657220888f3c04b}
+}]The members vote, the different confidence of the networks is ignored. Falls back to A\+VG if no clear result can be determined. \index{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE@{N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE}}\item[{\em 
+N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+C\+O\+M\+B\+I\+NE\hypertarget{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a121d57a8d4f94fd105ea679252ba1e2e}{}\label{NLibNetworkCommittee_8h_ac4124ced92a7d3ec51d4f916fe113d23a121d57a8d4f94fd105ea679252ba1e2e}
+}]The member\textquotesingle{}s outputs serve as an input to another so-\/called \char`\"{}combination network\char`\"{} which then determines the final result. \end{description}
+\end{Desc}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network@{nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network@{nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Network $\ast$net)}{nlib_network_committee_append_network(NLibNetworkCommittee *self, NLibNetwork *net)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+append\+\_\+network (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Network} $\ast$}]{net}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_ac5ee87b7463d7773c683c948772643b8}{}\label{NLibNetworkCommittee_8h_ac5ee87b7463d7773c683c948772643b8}
+
+
+Adds a new member to an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em net} & A pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate@{nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate@{nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_can_backpropagate(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+network\+\_\+committee\+\_\+can\+\_\+backpropagate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibNetworkCommittee_8h_a4c9c7fedb22b6c605eed3faeebbaaaac}{}\label{NLibNetworkCommittee_8h_a4c9c7fedb22b6c605eed3faeebbaaaac}
+
+
+Returns whether the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} supports training via backpropagation in its current configuration. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if backpropagation is supported, false otherwise. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training@{nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training@{nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_exit_training(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+exit\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a6314dc7274888f265ab5b46d96393b5d}{}\label{NLibNetworkCommittee_8h_a6314dc7274888f265ab5b46d96393b5d}
+
+
+Disables training mode for all of the committee\textquotesingle{}s networks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+feedforward@{nlib\+\_\+network\+\_\+committee\+\_\+feedforward}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+feedforward@{nlib\+\_\+network\+\_\+committee\+\_\+feedforward}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+feedforward(\+N\+Lib\+Network\+Committee $\ast$self, gsl\+\_\+vector $\ast$in\+\_\+data)}{nlib_network_committee_feedforward(NLibNetworkCommittee *self, gsl_vector *in_data)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+feedforward (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$}]{in\+\_\+data}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_ae508e699c7edeff085016e4d30ace117}{}\label{NLibNetworkCommittee_8h_ae508e699c7edeff085016e4d30ace117}
+
+
+Forward-\/propagates an input vector through the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em in\+\_\+data} & A pointer to a gsl\+\_\+vector containing the input data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+free@{nlib\+\_\+network\+\_\+committee\+\_\+free}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+free@{nlib\+\_\+network\+\_\+committee\+\_\+free}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+free(\+N\+Lib\+Network\+Committee $\ast$self, bool destroy\+\_\+networks)}{nlib_network_committee_free(NLibNetworkCommittee *self, bool destroy_networks)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{bool}]{destroy\+\_\+networks}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a32d69ff984c69b24f31d9b3ab2139aa9}{}\label{NLibNetworkCommittee_8h_a32d69ff984c69b24f31d9b3ab2139aa9}
+
+
+Frees an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em destroy\+\_\+networks} & true if all networks the committee hold a reference to (including the combination network, if existent) shall be freed, too. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_get_classification(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}int\+\_\+fast64\+\_\+t nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+classification (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a26ce3b063afc01106e3f9b39bc46c7ea}{}\label{NLibNetworkCommittee_8h_a26ce3b063afc01106e3f9b39bc46c7ea}
+
+
+Determines the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}\textquotesingle{}s total output for the last input. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0-\/based index of the output neuron with the highest activation after applying the selected algorithm; or -\/1 if a error occurred.
+\end{DoxyReturn}
+Determines the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}\textquotesingle{}s total output for the last input.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0-\/based index of the output neuron with the highest activation after applying the selected algorithm; or -\/1 if a error occurred. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_get_combination_net(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Network}$\ast$ nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+combination\+\_\+net (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a9db30b908789099ef6e4d2b5874c8fc6}{}\label{NLibNetworkCommittee_8h_a9db30b908789099ef6e4d2b5874c8fc6}
+
+
+Returns a pointer to the combination network being used. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the combination network being currently used, or N\+U\+LL if the algorithm is not set to C\+O\+M\+B\+I\+NE or no network is set. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth(\+N\+Lib\+Network\+Committee $\ast$self, uint\+\_\+fast32\+\_\+t n)}{nlib_network_committee_get_nth(NLibNetworkCommittee *self, uint_fast32_t n)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Network}$\ast$ nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+nth (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{n}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_abf668248a8c64d243bfb870bebbfccb1}{}\label{NLibNetworkCommittee_8h_abf668248a8c64d243bfb870bebbfccb1}
+
+
+Returns a pointer to the nth network of the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the N\+Libnetwork\+Committee. \\
+\hline
+{\em n} & 0-\/based index of the network to return. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the nth member of the committee. The network must not be freed or altered in any other unexpected way. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector@{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_get_output_vector(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ gsl\+\_\+vector$\ast$ nlib\+\_\+network\+\_\+committee\+\_\+get\+\_\+output\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a05ded749c246e1cdae37ab544749bed6}{}\label{NLibNetworkCommittee_8h_a05ded749c246e1cdae37ab544749bed6}
+
+
+Returns a newly allocated gsl\+\_\+vector$\ast$ containing the committee\textquotesingle{}s output. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a newly allocated gsl\+\_\+vector containing the committee\textquotesingle{}s output. Should be freed with gsl\+\_\+vector\+\_\+free() after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent@{nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent@{nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent(\+N\+Lib\+Network\+Committee $\ast$self, gsl\+\_\+vector $\ast$$\ast$in, gsl\+\_\+vector $\ast$$\ast$desired\+\_\+out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, double learning\+\_\+rate)}{nlib_network_committee_gradient_descent(NLibNetworkCommittee *self, gsl_vector **in, gsl_vector **desired_out, uint_fast32_t batch_size, double learning_rate)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+gradient\+\_\+descent (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{desired\+\_\+out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{double}]{learning\+\_\+rate}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a53e60432c206d7a6f44d0f6a2a88e64c}{}\label{NLibNetworkCommittee_8h_a53e60432c206d7a6f44d0f6a2a88e64c}
+
+
+Uses gradient descent to train all the committee\textquotesingle{}s networks. 
+
+This is a comfort function. You can also train all the networks individually.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em in} & An array of gsl\+\_\+vectors containing at least batch\+\_\+size elements that will be used for input. \\
+\hline
+{\em desired\+\_\+out} & An array of gsl\+\_\+vectors containing at least batch\+\_\+size elements that will be used for desired output. \\
+\hline
+{\em batch\+\_\+size} & Batch size. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training@{nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training@{nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training(\+N\+Lib\+Network\+Committee $\ast$self)}{nlib_network_committee_init_training(NLibNetworkCommittee *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+init\+\_\+training (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a3a339b82bbfce19314879ee0f3d57c81}{}\label{NLibNetworkCommittee_8h_a3a339b82bbfce19314879ee0f3d57c81}
+
+
+Enables training mode for all of the committee\textquotesingle{}s networks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file@{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file(char $\ast$path\+\_\+to\+\_\+file, bool use\+\_\+cuda, G\+Error $\ast$$\ast$error)}{nlib_network_committee_load_from_file(char *path_to_file, bool use_cuda, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Network\+Committee}$\ast$ nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{path\+\_\+to\+\_\+file, }
+\item[{bool}]{use\+\_\+cuda, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a1f9914c401c0e2fa2646ed21544a15da}{}\label{NLibNetworkCommittee_8h_a1f9914c401c0e2fa2646ed21544a15da}
+
+
+Loads an \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} from a file. 
+
+File format\+: Line 1\+: algorithm to use (either \char`\"{}average\char`\"{}, \char`\"{}num\char`\"{} or \char`\"{}combine\char`\"{}) Line 2\+: number of networks n The following n lines have to contain the relative paths to the members of the committee. If the algorithm is set to \char`\"{}combine\char`\"{}, the first network has to be the combination network. 
+\begin{DoxyParams}{Parameters}
+{\em path\+\_\+to\+\_\+file} & File path to the definition file. \\
+\hline
+{\em use\+\_\+cuda} & true if the networks shall use C\+U\+DA. \\
+\hline
+{\em error} & A pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} which should be freed with \hyperlink{NLibNetworkCommittee_8h_a32d69ff984c69b24f31d9b3ab2139aa9}{nlib\+\_\+network\+\_\+committee\+\_\+free()} after usage, or N\+U\+LL if an error occurred. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+new@{nlib\+\_\+network\+\_\+committee\+\_\+new}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+new@{nlib\+\_\+network\+\_\+committee\+\_\+new}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+new(\+N\+Lib\+Network\+Committee\+Algo algo)}{nlib_network_committee_new(NLibNetworkCommitteeAlgo algo)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Network\+Committee}$\ast$ nlib\+\_\+network\+\_\+committee\+\_\+new (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee\+Algo}}]{algo}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a2c106f4deb0e1e69d5cb27e2322bd668}{}\label{NLibNetworkCommittee_8h_a2c106f4deb0e1e69d5cb27e2322bd668}
+
+
+Initializes a new \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em algo} & The algorithm the committee shall use. Either N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG, \+\_\+\+N\+UM or \+\_\+\+C\+O\+M\+B\+I\+NE. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} which should be freed with \hyperlink{NLibNetworkCommittee_8h_a32d69ff984c69b24f31d9b3ab2139aa9}{nlib\+\_\+network\+\_\+committee\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks@{nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks@{nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks(\+N\+Lib\+Network\+Committee $\ast$self, G\+Error $\ast$$\ast$error)}{nlib_network_committee_save_networks(NLibNetworkCommittee *self, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+save\+\_\+networks (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_ad7f3a660f1396220933778b8f3f0bfad}{}\label{NLibNetworkCommittee_8h_ad7f3a660f1396220933778b8f3f0bfad}
+
+
+Saves all of the committee\textquotesingle{}s members to the file the were loaded from. 
+
+Only the networks loaded with \hyperlink{NLibNetworkCommittee_8h_a1f9914c401c0e2fa2646ed21544a15da}{nlib\+\_\+network\+\_\+committee\+\_\+load\+\_\+from\+\_\+file()} will be saved. If the C\+O\+M\+B\+I\+N\+E-\/algorithm is used, the combination network will N\+OT be saved.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em error} & A pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Network\+Committee\+Algo algo)}{nlib_network_committee_set_algorithm(NLibNetworkCommittee *self, NLibNetworkCommitteeAlgo algo)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+algorithm (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Network\+Committee\+Algo}}]{algo}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_aa2b3f530fdc54c28ad35e7b6bbbe78ab}{}\label{NLibNetworkCommittee_8h_aa2b3f530fdc54c28ad35e7b6bbbe78ab}
+
+
+Sets the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}\textquotesingle{}s output algorithm. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em algo} & The algorithm which shall be used. Either N\+L\+I\+B\+\_\+\+N\+E\+T\+W\+O\+R\+K\+\_\+\+C\+O\+M\+M\+I\+T\+T\+E\+E\+\_\+\+A\+VG, \+\_\+\+N\+UM or \+\_\+\+C\+O\+M\+B\+I\+NE. If the C\+O\+M\+B\+I\+N\+E-\/algorithm will be used, a combination network will have to be set. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size(\+N\+Lib\+Network\+Committee $\ast$self, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_committee_set_batch_size(NLibNetworkCommittee *self, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+batch\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_aec40170a384ed324c1c4f81a26a0f4e3}{}\label{NLibNetworkCommittee_8h_aec40170a384ed324c1c4f81a26a0f4e3}
+
+
+Sets the batch size used for all of the committee\textquotesingle{}s networks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em batch\+\_\+size} & The batch size used for forward/backward propagation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net@{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Network $\ast$combination\+\_\+net)}{nlib_network_committee_set_combination_net(NLibNetworkCommittee *self, NLibNetwork *combination_net)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+network\+\_\+committee\+\_\+set\+\_\+combination\+\_\+net (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Network} $\ast$}]{combination\+\_\+net}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a5b1bb350349f6071a95b8f00c46ec4ee}{}\label{NLibNetworkCommittee_8h_a5b1bb350349f6071a95b8f00c46ec4ee}
+
+
+Sets the combination network the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee} shall use if the C\+O\+M\+B\+I\+N\+E-\/algorithm is used. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em combination\+\_\+net} & A pointer to the \hyperlink{structNLibNetwork}{N\+Lib\+Network} which shall be used for combination. The number of input neurons has to match the sum of all output neurons of the committee\textquotesingle{}s memebers. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the operation was successful, false if an error occurred, for example if the algorithm is not set to C\+O\+M\+B\+I\+NE or if the number of input neurons does not match. 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+sgd@{nlib\+\_\+network\+\_\+committee\+\_\+sgd}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+sgd@{nlib\+\_\+network\+\_\+committee\+\_\+sgd}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+sgd(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Dataset $\ast$dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_committee_sgd(NLibNetworkCommittee *self, NLibDataset *dataset, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+sgd (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{dataset, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_abc3f8f66e84951e8d92a5f63be96b8bc}{}\label{NLibNetworkCommittee_8h_abc3f8f66e84951e8d92a5f63be96b8bc}
+
+
+Uses stochastic gradient descent to train the committee\textquotesingle{}s networks. 
+
+This is a comfort function. You can also train all the networks individually. It cannot be guaranteed that the members will get trained with the same training data in the same order, so learning speeds might differ.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the N\+L\+Ib\+Network\+Committee. \\
+\hline
+{\em training} & A pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the training data. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate \\
+\hline
+{\em epochs} & Number of epochs \\
+\hline
+{\em batch\+\_\+size} & Mini-\/batch size used for stochastic gradient descent. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Dataset $\ast$training\+\_\+dataset, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size)}{nlib_network_committee_sgd_combination_network(NLibNetworkCommittee *self, NLibDataset *training_dataset, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+combination\+\_\+network (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{training\+\_\+dataset, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a7a9cdb5b1021a5875f882b03ffea82a4}{}\label{NLibNetworkCommittee_8h_a7a9cdb5b1021a5875f882b03ffea82a4}
+
+
+Trains the combination network via stochastic gradient descent if the C\+O\+M\+B\+I\+NE algorithm is in use. 
+
+After training the combination network, the committee\textquotesingle{}s members should not be changed/trained/etc anymore.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em training\+\_\+dataset} & A pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the training data. \\
+\hline
+{\em learrning\+\_\+rate} & learning rate \\
+\hline
+{\em epochs} & The number of epochs the network shall be trained. \\
+\hline
+{\em batch\+\_\+size} & mini-\/batch-\/size for stochastic gradient descent \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Dataset $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, N\+Lib\+Dataset $\ast$validation, bool validate\+\_\+training)}{nlib_network_committee_sgd_validation(NLibNetworkCommittee *self, NLibDataset *training, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size, NLibDataset *validation, bool validate_training)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{training, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{validation, }
+\item[{bool}]{validate\+\_\+training}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_a205b3f9a86fc4d460b770d0b215808ae}{}\label{NLibNetworkCommittee_8h_a205b3f9a86fc4d460b770d0b215808ae}
+
+
+Uses stochastic gradient descent to train all members of the committee and validates progress with a test dataset (which will be output to stdout). 
+
+This is a comfort function. You can also train all the networks individually. It cannot be guaranteed that the members will get trained with the same training data in the same order, so learning speeds might differ.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em training} & A pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the training data. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate \\
+\hline
+{\em epochs} & Number of epochs \\
+\hline
+{\em batch\+\_\+size} & Mini-\/batch size used for stochastic gradient descent. \\
+\hline
+{\em validation} & Validation dataset used to test the accuracy after each epoch. \\
+\hline
+{\em validate\+\_\+training} & true if the accuracy shall be calculated on the training dataset in addition to the test dataset. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback@{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Dataset $\ast$training, double learning\+\_\+rate, uint\+\_\+fast32\+\_\+t epochs, uint\+\_\+fast32\+\_\+t batch\+\_\+size, N\+Lib\+Dataset $\ast$validation, bool validate\+\_\+training, N\+Lib\+Network\+Callback\+Func callback\+\_\+func, void $\ast$user\+\_\+data)}{nlib_network_committee_sgd_validation_callback(NLibNetworkCommittee *self, NLibDataset *training, double learning_rate, uint_fast32_t epochs, uint_fast32_t batch_size, NLibDataset *validation, bool validate_training, NLibNetworkCallbackFunc callback_func, void *user_data)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+network\+\_\+committee\+\_\+sgd\+\_\+validation\+\_\+callback (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{training, }
+\item[{double}]{learning\+\_\+rate, }
+\item[{uint\+\_\+fast32\+\_\+t}]{epochs, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{validation, }
+\item[{bool}]{validate\+\_\+training, }
+\item[{{\bf N\+Lib\+Network\+Callback\+Func}}]{callback\+\_\+func, }
+\item[{void $\ast$}]{user\+\_\+data}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_ae73613a13925c258c462998e43f0eb75}{}\label{NLibNetworkCommittee_8h_ae73613a13925c258c462998e43f0eb75}
+
+
+Uses stochastic gradient descent to train all members of the committee and validates progress with a test dataset. After each epoch a callback function will get notified. 
+
+This is a comfort function. You can also train all the networks individually. It cannot be guaranteed that the members will get trained with the same training data in the same order, so learning speeds might differ.
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the N\+L\+Ib\+Network\+Committee. \\
+\hline
+{\em training} & A pointer to an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} containing the training data. \\
+\hline
+{\em learning\+\_\+rate} & Learning rate \\
+\hline
+{\em epochs} & Number of epochs \\
+\hline
+{\em batch\+\_\+size} & Mini-\/batch size used for stochastic gradient descent. \\
+\hline
+{\em validation} & Validation dataset used to test the accuracy after each epoch. \\
+\hline
+{\em validate\+\_\+training} & true if the accuracy shall be calculated on the training dataset in addition to the test dataset. \\
+\hline
+{\em callback\+\_\+func} & A pointer to an N\+Lib\+Network\+Callback\+Func that should get notified by the individual networks after each epoch. \\
+\hline
+{\em user\+\_\+data} & Pointer to user data that will be passed on to the callback function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}!nlib\+\_\+network\+\_\+committee\+\_\+validate@{nlib\+\_\+network\+\_\+committee\+\_\+validate}}
+\index{nlib\+\_\+network\+\_\+committee\+\_\+validate@{nlib\+\_\+network\+\_\+committee\+\_\+validate}!N\+Lib\+Network\+Committee.\+h@{N\+Lib\+Network\+Committee.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+network\+\_\+committee\+\_\+validate(\+N\+Lib\+Network\+Committee $\ast$self, N\+Lib\+Dataset $\ast$data)}{nlib_network_committee_validate(NLibNetworkCommittee *self, NLibDataset *data)}}]{\setlength{\rightskip}{0pt plus 5cm}double nlib\+\_\+network\+\_\+committee\+\_\+validate (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Network\+Committee} $\ast$}]{self, }
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{data}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibNetworkCommittee_8h_ac263101be730b427b9094fa1f22bd90f}{}\label{NLibNetworkCommittee_8h_ac263101be730b427b9094fa1f22bd90f}
+
+
+Determines the committee\textquotesingle{}s classification accuracy on an \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibNetworkCommittee}{N\+Lib\+Network\+Committee}. \\
+\hline
+{\em data} & A pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset} with which the accuracy will be measured. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Classification accuracy of the committee in range \mbox{[}0.\+0, 100.\+0\mbox{]}, or 0.\+0 if an error occurred. 
+\end{DoxyReturn}

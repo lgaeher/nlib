@@ -1,0 +1,62 @@
+\hypertarget{NLibCostFunction_8h}{}\section{include/\+N\+Lib\+Cost\+Function.h File Reference}
+\label{NLibCostFunction_8h}\index{include/\+N\+Lib\+Cost\+Function.\+h@{include/\+N\+Lib\+Cost\+Function.\+h}}
+
+
+Abstract class that provides an interface for cost functions.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{structNLibCostFunction}{N\+Lib\+Cost\+Function}
+\begin{DoxyCompactList}\small\item\em Data structure for cost functions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef unsigned short \hyperlink{NLibCostFunction_8h_af33bc84b39d428e847eeb507c87f8abd}{N\+Lib\+Cost\+Function\+Type}
+\begin{DoxyCompactList}\small\item\em Type definition for cost function types. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \hyperlink{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7ad3e858462b09281ca151e3f536b3f7bb}{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC} = 1, 
+\hyperlink{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7a328ea826aabd863bd582b7687eb83954}{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY}
+ \}\begin{DoxyCompactList}\small\item\em Enum that defines cost function types. \end{DoxyCompactList}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Abstract class that provides an interface for cost functions. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+05/04/2016
+\end{DoxyDate}
+Currently, only C\+P\+U-\/implementations are supported via this class. 
+
+\subsection{Typedef Documentation}
+\index{N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}!N\+Lib\+Cost\+Function\+Type@{N\+Lib\+Cost\+Function\+Type}}
+\index{N\+Lib\+Cost\+Function\+Type@{N\+Lib\+Cost\+Function\+Type}!N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Cost\+Function\+Type}{NLibCostFunctionType}}]{\setlength{\rightskip}{0pt plus 5cm}typedef unsigned short {\bf N\+Lib\+Cost\+Function\+Type}}\hypertarget{NLibCostFunction_8h_af33bc84b39d428e847eeb507c87f8abd}{}\label{NLibCostFunction_8h_af33bc84b39d428e847eeb507c87f8abd}
+
+
+Type definition for cost function types. 
+
+
+
+\subsection{Enumeration Type Documentation}
+\subsubsection[{\texorpdfstring{anonymous enum}{anonymous enum}}]{\setlength{\rightskip}{0pt plus 5cm}anonymous enum}\hypertarget{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7}{}\label{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7}
+
+
+Enum that defines cost function types. 
+
+\begin{Desc}
+\item[Enumerator]\par
+\begin{description}
+\index{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC@{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC}!N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}}\index{N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}!N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC@{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC}}\item[{\em 
+N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+Q\+U\+A\+D\+R\+A\+T\+IC\hypertarget{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7ad3e858462b09281ca151e3f536b3f7bb}{}\label{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7ad3e858462b09281ca151e3f536b3f7bb}
+}]Quadratic Cost (Mean Squared Error, M\+SE) \index{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY@{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY}!N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}}\index{N\+Lib\+Cost\+Function.\+h@{N\+Lib\+Cost\+Function.\+h}!N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY@{N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY}}\item[{\em 
+N\+L\+I\+B\+\_\+\+C\+O\+S\+T\+\_\+\+C\+R\+O\+S\+S\+\_\+\+E\+N\+T\+R\+O\+PY\hypertarget{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7a328ea826aabd863bd582b7687eb83954}{}\label{NLibCostFunction_8h_adf764cbdea00d65edcd07bb9953ad2b7a328ea826aabd863bd582b7687eb83954}
+}]Cross\+Entropy Cost. \end{description}
+\end{Desc}

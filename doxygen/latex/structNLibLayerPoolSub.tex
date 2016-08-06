@@ -1,0 +1,84 @@
+\hypertarget{structNLibLayerPoolSub}{}\section{N\+Lib\+Layer\+Pool\+Sub Struct Reference}
+\label{structNLibLayerPoolSub}\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+
+
+Data structure containing the specific data of a Pooling layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerPoolSub_a833802079075701a75a58ac19ca7d67a}{activations}
+\begin{DoxyCompactList}\small\item\em Pointer to the activation vector. \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerPoolSub_a59255d638ec0261813d60bda21fc4cd4}{derivative\+\_\+activations}
+\begin{DoxyCompactList}\small\item\em vector containing the backpropagated derivative with respect to the incoming activations \end{DoxyCompactList}\item 
+\hyperlink{NLibLayerPooling_8c_ab92f7a85a5f179d7bf7077968ea29965}{N\+Lib\+Layer\+Pooling\+Type} \hyperlink{structNLibLayerPoolSub_a806fc451ea6d8553adc46ad75a6d88a7}{pooling\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Pooling algorithm. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolSub_a13298ebce0c46be4fd967a9110a39040}{width}
+\begin{DoxyCompactList}\small\item\em width of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolSub_af0a90361f899b6a001f266ee616d45d5}{height}
+\begin{DoxyCompactList}\small\item\em height of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolSub_a0e3fd76dbd65110b1e1ea30348ab2951}{stride}
+\begin{DoxyCompactList}\small\item\em stride \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolSub_a1cc93fd485beba3a7e64a03eae12c360}{receptive\+\_\+field}
+\begin{DoxyCompactList}\small\item\em receptive field in x-\/ and y-\/direction \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure containing the specific data of a Pooling layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!activations@{activations}}
+\index{activations@{activations}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{activations}{activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Pool\+Sub\+::activations}\hypertarget{structNLibLayerPoolSub_a833802079075701a75a58ac19ca7d67a}{}\label{structNLibLayerPoolSub_a833802079075701a75a58ac19ca7d67a}
+
+
+Pointer to the activation vector. 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!derivative\+\_\+activations@{derivative\+\_\+activations}}
+\index{derivative\+\_\+activations@{derivative\+\_\+activations}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations}{derivative_activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Pool\+Sub\+::derivative\+\_\+activations}\hypertarget{structNLibLayerPoolSub_a59255d638ec0261813d60bda21fc4cd4}{}\label{structNLibLayerPoolSub_a59255d638ec0261813d60bda21fc4cd4}
+
+
+vector containing the backpropagated derivative with respect to the incoming activations 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Sub\+::height}\hypertarget{structNLibLayerPoolSub_af0a90361f899b6a001f266ee616d45d5}{}\label{structNLibLayerPoolSub_af0a90361f899b6a001f266ee616d45d5}
+
+
+height of each feature map 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!pooling\+\_\+type@{pooling\+\_\+type}}
+\index{pooling\+\_\+type@{pooling\+\_\+type}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{pooling\+\_\+type}{pooling_type}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Pooling\+Type} N\+Lib\+Layer\+Pool\+Sub\+::pooling\+\_\+type}\hypertarget{structNLibLayerPoolSub_a806fc451ea6d8553adc46ad75a6d88a7}{}\label{structNLibLayerPoolSub_a806fc451ea6d8553adc46ad75a6d88a7}
+
+
+Pooling algorithm. 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!receptive\+\_\+field@{receptive\+\_\+field}}
+\index{receptive\+\_\+field@{receptive\+\_\+field}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{receptive\+\_\+field}{receptive_field}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Sub\+::receptive\+\_\+field}\hypertarget{structNLibLayerPoolSub_a1cc93fd485beba3a7e64a03eae12c360}{}\label{structNLibLayerPoolSub_a1cc93fd485beba3a7e64a03eae12c360}
+
+
+receptive field in x-\/ and y-\/direction 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!stride@{stride}}
+\index{stride@{stride}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{stride}{stride}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Sub\+::stride}\hypertarget{structNLibLayerPoolSub_a0e3fd76dbd65110b1e1ea30348ab2951}{}\label{structNLibLayerPoolSub_a0e3fd76dbd65110b1e1ea30348ab2951}
+
+
+stride 
+
+\index{N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+Pool\+Sub@{N\+Lib\+Layer\+Pool\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Sub\+::width}\hypertarget{structNLibLayerPoolSub_a13298ebce0c46be4fd967a9110a39040}{}\label{structNLibLayerPoolSub_a13298ebce0c46be4fd967a9110a39040}
+
+
+width of each feature map 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerPooling_8c}{N\+Lib\+Layer\+Pooling.\+c}\end{DoxyCompactItemize}

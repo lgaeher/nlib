@@ -1,0 +1,138 @@
+\hypertarget{structNLibLayerPoolCuSub}{}\section{N\+Lib\+Layer\+Pool\+Cu\+Sub Struct Reference}
+\label{structNLibLayerPoolCuSub}\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+
+
+Data structure containing the specific data of a Pooling C\+U\+DA layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+cudnn\+Handle\+\_\+t \hyperlink{structNLibLayerPoolCuSub_ad41a5c1e51308160b001fabdc21a8d4f}{cudnn\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+D\+N\+N-\/handle \end{DoxyCompactList}\item 
+cublas\+Handle\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a94f71ea1f872e576e15733079540332f}{cublas\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+B\+L\+A\+S-\/handle \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a083a85ec9c633f77b589d77cd73cca36}{tensor\+\_\+desc\+\_\+src}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s input \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a1193983aa460836630b28fec9c3de183}{tensor\+\_\+desc\+\_\+dst}
+\begin{DoxyCompactList}\small\item\em u\+D\+NN tensor descriptor for the layer\textquotesingle{}s output \end{DoxyCompactList}\item 
+cudnn\+Pooling\+Descriptor\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a101e0ed5985c5445f4c3f0a81e8c0f7b}{pool\+\_\+desc}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN pooling descriptor \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerPoolCuSub_a5dbd46f2cad0eb7f5619070dd2718504}{activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em pointer to the activation vector in device memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerPoolCuSub_a3a5db9d87f0997a406a9d698a28d3ef7}{activations\+\_\+host}
+\begin{DoxyCompactList}\small\item\em pointer to the activation vector in host memory \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerPoolCuSub_ac56c032c78c1cc333e85bb5e5622ec13}{derivative\+\_\+activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em vector containing the backpropagated partial derivatives with respect to the input activations \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolCuSub_aaa7b18e6adb7b06020e0d589665a0d06}{width}
+\begin{DoxyCompactList}\small\item\em width of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolCuSub_afd4559773014f336fc13a29f85c2978b}{height}
+\begin{DoxyCompactList}\small\item\em height of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a0cf1baa73992d437497edf3b25fab978}{stride}
+\begin{DoxyCompactList}\small\item\em stride \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a6c2f5cd734f6b9a0ccb0bd497d115a00}{receptive\+\_\+field}
+\begin{DoxyCompactList}\small\item\em size of the receptive field in x-\/ and y-\/direction \end{DoxyCompactList}\item 
+cudnn\+Pooling\+Mode\+\_\+t \hyperlink{structNLibLayerPoolCuSub_a3af191076ea432df1c566c77cf979391}{pooling\+\_\+mode}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN pooling mode \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure containing the specific data of a Pooling C\+U\+DA layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!activations\+\_\+device@{activations\+\_\+device}}
+\index{activations\+\_\+device@{activations\+\_\+device}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+device}{activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Pool\+Cu\+Sub\+::activations\+\_\+device}\hypertarget{structNLibLayerPoolCuSub_a5dbd46f2cad0eb7f5619070dd2718504}{}\label{structNLibLayerPoolCuSub_a5dbd46f2cad0eb7f5619070dd2718504}
+
+
+pointer to the activation vector in device memory 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!activations\+\_\+host@{activations\+\_\+host}}
+\index{activations\+\_\+host@{activations\+\_\+host}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+host}{activations_host}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Pool\+Cu\+Sub\+::activations\+\_\+host}\hypertarget{structNLibLayerPoolCuSub_a3a5db9d87f0997a406a9d698a28d3ef7}{}\label{structNLibLayerPoolCuSub_a3a5db9d87f0997a406a9d698a28d3ef7}
+
+
+pointer to the activation vector in host memory 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!cublas\+\_\+handle@{cublas\+\_\+handle}}
+\index{cublas\+\_\+handle@{cublas\+\_\+handle}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cublas\+\_\+handle}{cublas_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cublas\+Handle\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::cublas\+\_\+handle}\hypertarget{structNLibLayerPoolCuSub_a94f71ea1f872e576e15733079540332f}{}\label{structNLibLayerPoolCuSub_a94f71ea1f872e576e15733079540332f}
+
+
+cu\+B\+L\+A\+S-\/handle 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!cudnn\+\_\+handle@{cudnn\+\_\+handle}}
+\index{cudnn\+\_\+handle@{cudnn\+\_\+handle}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cudnn\+\_\+handle}{cudnn_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Handle\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::cudnn\+\_\+handle}\hypertarget{structNLibLayerPoolCuSub_ad41a5c1e51308160b001fabdc21a8d4f}{}\label{structNLibLayerPoolCuSub_ad41a5c1e51308160b001fabdc21a8d4f}
+
+
+cu\+D\+N\+N-\/handle 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}}
+\index{derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations\+\_\+device}{derivative_activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Pool\+Cu\+Sub\+::derivative\+\_\+activations\+\_\+device}\hypertarget{structNLibLayerPoolCuSub_ac56c032c78c1cc333e85bb5e5622ec13}{}\label{structNLibLayerPoolCuSub_ac56c032c78c1cc333e85bb5e5622ec13}
+
+
+vector containing the backpropagated partial derivatives with respect to the input activations 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::height}\hypertarget{structNLibLayerPoolCuSub_afd4559773014f336fc13a29f85c2978b}{}\label{structNLibLayerPoolCuSub_afd4559773014f336fc13a29f85c2978b}
+
+
+height of each feature map 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!pool\+\_\+desc@{pool\+\_\+desc}}
+\index{pool\+\_\+desc@{pool\+\_\+desc}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{pool\+\_\+desc}{pool_desc}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Pooling\+Descriptor\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::pool\+\_\+desc}\hypertarget{structNLibLayerPoolCuSub_a101e0ed5985c5445f4c3f0a81e8c0f7b}{}\label{structNLibLayerPoolCuSub_a101e0ed5985c5445f4c3f0a81e8c0f7b}
+
+
+cu\+D\+NN pooling descriptor 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!pooling\+\_\+mode@{pooling\+\_\+mode}}
+\index{pooling\+\_\+mode@{pooling\+\_\+mode}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{pooling\+\_\+mode}{pooling_mode}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Pooling\+Mode\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::pooling\+\_\+mode}\hypertarget{structNLibLayerPoolCuSub_a3af191076ea432df1c566c77cf979391}{}\label{structNLibLayerPoolCuSub_a3af191076ea432df1c566c77cf979391}
+
+
+cu\+D\+NN pooling mode 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!receptive\+\_\+field@{receptive\+\_\+field}}
+\index{receptive\+\_\+field@{receptive\+\_\+field}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{receptive\+\_\+field}{receptive_field}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::receptive\+\_\+field}\hypertarget{structNLibLayerPoolCuSub_a6c2f5cd734f6b9a0ccb0bd497d115a00}{}\label{structNLibLayerPoolCuSub_a6c2f5cd734f6b9a0ccb0bd497d115a00}
+
+
+size of the receptive field in x-\/ and y-\/direction 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!stride@{stride}}
+\index{stride@{stride}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{stride}{stride}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::stride}\hypertarget{structNLibLayerPoolCuSub_a0cf1baa73992d437497edf3b25fab978}{}\label{structNLibLayerPoolCuSub_a0cf1baa73992d437497edf3b25fab978}
+
+
+stride 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}}
+\index{tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+dst}{tensor_desc_dst}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+dst}\hypertarget{structNLibLayerPoolCuSub_a1193983aa460836630b28fec9c3de183}{}\label{structNLibLayerPoolCuSub_a1193983aa460836630b28fec9c3de183}
+
+
+u\+D\+NN tensor descriptor for the layer\textquotesingle{}s output 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!tensor\+\_\+desc\+\_\+src@{tensor\+\_\+desc\+\_\+src}}
+\index{tensor\+\_\+desc\+\_\+src@{tensor\+\_\+desc\+\_\+src}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+src}{tensor_desc_src}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+src}\hypertarget{structNLibLayerPoolCuSub_a083a85ec9c633f77b589d77cd73cca36}{}\label{structNLibLayerPoolCuSub_a083a85ec9c633f77b589d77cd73cca36}
+
+
+cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s input 
+
+\index{N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+Pool\+Cu\+Sub@{N\+Lib\+Layer\+Pool\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Pool\+Cu\+Sub\+::width}\hypertarget{structNLibLayerPoolCuSub_aaa7b18e6adb7b06020e0d589665a0d06}{}\label{structNLibLayerPoolCuSub_aaa7b18e6adb7b06020e0d589665a0d06}
+
+
+width of each feature map 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerPoolingCu_8c}{N\+Lib\+Layer\+Pooling\+Cu.\+c}\end{DoxyCompactItemize}

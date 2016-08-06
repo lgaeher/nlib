@@ -1,0 +1,104 @@
+\hypertarget{NLibSoftmaxActivation_8c}{}\section{src/modules/\+N\+Lib\+Softmax\+Activation.c File Reference}
+\label{NLibSoftmaxActivation_8c}\index{src/modules/\+N\+Lib\+Softmax\+Activation.\+c@{src/modules/\+N\+Lib\+Softmax\+Activation.\+c}}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \hyperlink{NLibSoftmaxActivation_8c_a04807481776400dfeff79b6a2606bf0b}{exp\+\_\+vector} (gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out)
+\begin{DoxyCompactList}\small\item\em Applies the e-\/function elementwise to a vector. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibSoftmaxActivation_8c_a1212b5d7d6a2cc0fe026198f97ebab1e}{nlib\+\_\+activation\+\_\+softmax\+\_\+vector} (gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Applies the Softmax-\/function elementwise to a vector. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibSoftmaxActivation_8c_a0ef7a43e4c858c27325a5dbd38a88670}{nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector} (gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Applies the Softmax-\/function\textquotesingle{}s first derivative elementwise to a vector. \end{DoxyCompactList}\item 
+\hyperlink{structNLibActivationModuleMetaDef}{N\+Lib\+Activation\+Module\+Meta\+Def} $\ast$ \hyperlink{NLibSoftmaxActivation_8c_ac2f95af7728d0a7c553978df84a7212e}{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def} ()
+\end{DoxyCompactItemize}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}!exp\+\_\+vector@{exp\+\_\+vector}}
+\index{exp\+\_\+vector@{exp\+\_\+vector}!N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{exp\+\_\+vector(gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out)}{exp_vector(gsl_vector *in, gsl_vector *out)}}]{\setlength{\rightskip}{0pt plus 5cm}static void exp\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{out}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibSoftmaxActivation_8c_a04807481776400dfeff79b6a2606bf0b}{}\label{NLibSoftmaxActivation_8c_a04807481776400dfeff79b6a2606bf0b}
+
+
+Applies the e-\/function elementwise to a vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & input vector \\
+\hline
+{\em out} & output vector \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}!nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}}
+\index{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}!N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}{nlib_activation_module_get_meta_def()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Meta\+Def}$\ast$ nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibSoftmaxActivation_8c_ac2f95af7728d0a7c553978df84a7212e}{}\label{NLibSoftmaxActivation_8c_ac2f95af7728d0a7c553978df84a7212e}
+\index{N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}!nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector@{nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector}}
+\index{nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector@{nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector}!N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector(gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)}{nlib_activation_softmax_derivative_vector(gsl_vector *in, gsl_vector *activations, gsl_vector *out, uint_fast32_t batch_size, uint_fast32_t neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+activation\+\_\+softmax\+\_\+derivative\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{activations, }
+\item[{gsl\+\_\+vector $\ast$}]{out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{uint\+\_\+fast32\+\_\+t}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibSoftmaxActivation_8c_a0ef7a43e4c858c27325a5dbd38a88670}{}\label{NLibSoftmaxActivation_8c_a0ef7a43e4c858c27325a5dbd38a88670}
+
+
+Applies the Softmax-\/function\textquotesingle{}s first derivative elementwise to a vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em activations} & The activation vector, or N\+U\+LL. This must contain the Softmax function applied to in if different from N\+U\+LL. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}!nlib\+\_\+activation\+\_\+softmax\+\_\+vector@{nlib\+\_\+activation\+\_\+softmax\+\_\+vector}}
+\index{nlib\+\_\+activation\+\_\+softmax\+\_\+vector@{nlib\+\_\+activation\+\_\+softmax\+\_\+vector}!N\+Lib\+Softmax\+Activation.\+c@{N\+Lib\+Softmax\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+softmax\+\_\+vector(gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)}{nlib_activation_softmax_vector(gsl_vector *in, gsl_vector *out, uint_fast32_t batch_size, uint_fast32_t neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+activation\+\_\+softmax\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{uint\+\_\+fast32\+\_\+t}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibSoftmaxActivation_8c_a1212b5d7d6a2cc0fe026198f97ebab1e}{}\label{NLibSoftmaxActivation_8c_a1212b5d7d6a2cc0fe026198f97ebab1e}
+
+
+Applies the Softmax-\/function elementwise to a vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

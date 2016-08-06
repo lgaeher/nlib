@@ -1,0 +1,105 @@
+\hypertarget{IDXInterface_8h}{}\section{include/\+I\+D\+X\+Interface.h File Reference}
+\label{IDXInterface_8h}\index{include/\+I\+D\+X\+Interface.\+h@{include/\+I\+D\+X\+Interface.\+h}}
+
+
+Provides an interface to read and write from I\+D\+X-\/files (i.\+e. M\+N\+I\+S\+T-\/database).  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \hyperlink{IDXInterface_8h_ac1dad1a40509f83a580a054216eadcf5}{write\+\_\+idx\+\_\+file} (const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast8\+\_\+t $\ast$labels, uint\+\_\+fast32\+\_\+t number, uint\+\_\+fast32\+\_\+t vwidth, uint\+\_\+fast32\+\_\+t vheight)
+\begin{DoxyCompactList}\small\item\em Writes an array of gsl\+\_\+vectors with an array of labels to a pair of I\+D\+X-\/files (i.\+e. M\+N\+I\+ST database). \end{DoxyCompactList}\item 
+bool \hyperlink{IDXInterface_8h_a2709c495c9402fcecde23105f60f671e}{read\+\_\+idx\+\_\+file} (const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, uint\+\_\+fast8\+\_\+t $\ast$label\+\_\+number, uint\+\_\+fast32\+\_\+t $\ast$number, gsl\+\_\+vector $\ast$$\ast$$\ast$data, uint\+\_\+fast8\+\_\+t $\ast$$\ast$labels, uint\+\_\+fast32\+\_\+t $\ast$vwidth, uint\+\_\+fast32\+\_\+t $\ast$vheight)
+\begin{DoxyCompactList}\small\item\em Reads images and labels from a pair of files (i.\+e. M\+N\+I\+ST database). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Provides an interface to read and write from I\+D\+X-\/files (i.\+e. M\+N\+I\+S\+T-\/database). 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+29/03/2016
+\end{DoxyDate}
+Grayscale images can be processed as vectors. Each image has a label in range \mbox{[}0, 255\mbox{]}. Currently, unsigned byte matrices are supported for image files and single unsigned bytes are supported for label files. 
+
+\subsection{Function Documentation}
+\index{I\+D\+X\+Interface.\+h@{I\+D\+X\+Interface.\+h}!read\+\_\+idx\+\_\+file@{read\+\_\+idx\+\_\+file}}
+\index{read\+\_\+idx\+\_\+file@{read\+\_\+idx\+\_\+file}!I\+D\+X\+Interface.\+h@{I\+D\+X\+Interface.\+h}}
+\subsubsection[{\texorpdfstring{read\+\_\+idx\+\_\+file(const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, uint\+\_\+fast8\+\_\+t $\ast$label\+\_\+number, uint\+\_\+fast32\+\_\+t $\ast$number, gsl\+\_\+vector $\ast$$\ast$$\ast$data, uint\+\_\+fast8\+\_\+t $\ast$$\ast$labels, uint\+\_\+fast32\+\_\+t $\ast$vwidth, uint\+\_\+fast32\+\_\+t $\ast$vheight)}{read_idx_file(const char *image_filename, const char *label_filename, uint_fast8_t *label_number, uint_fast32_t *number, gsl_vector ***data, uint_fast8_t **labels, uint_fast32_t *vwidth, uint_fast32_t *vheight)}}]{\setlength{\rightskip}{0pt plus 5cm}bool read\+\_\+idx\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{image\+\_\+filename, }
+\item[{const char $\ast$}]{label\+\_\+filename, }
+\item[{uint\+\_\+fast8\+\_\+t $\ast$}]{label\+\_\+number, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{number, }
+\item[{gsl\+\_\+vector $\ast$$\ast$$\ast$}]{data, }
+\item[{uint\+\_\+fast8\+\_\+t $\ast$$\ast$}]{labels, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{vwidth, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{vheight}
+\end{DoxyParamCaption}
+)}\hypertarget{IDXInterface_8h_a2709c495c9402fcecde23105f60f671e}{}\label{IDXInterface_8h_a2709c495c9402fcecde23105f60f671e}
+
+
+Reads images and labels from a pair of files (i.\+e. M\+N\+I\+ST database). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em image\+\_\+filename} & Image file path. \\
+\hline
+{\em label\+\_\+filename} & Label file path. \\
+\hline
+{\em label\+\_\+number} & Pointer to an uint\+\_\+fast8\+\_\+t which the number of labels will be written to. \\
+\hline
+{\em number} & Pointer to an uint\+\_\+fast32\+\_\+t which the total number of elements will be written to. \\
+\hline
+{\em data} & Pointer to an array containing pointers to gsl\+\_\+vectors which will contain the image data. The array and the gsl\+\_\+vectors will automatically get allocated. \\
+\hline
+{\em labels} & Pointer to an array containing the labels as uint\+\_\+fast8\+\_\+t. The array will get automatically allocated. \\
+\hline
+{\em vwidth} & Pointer to an uint\+\_\+fast32\+\_\+t which the width of each image will be written to. \\
+\hline
+{\em vheight} & Pointer to an uint\+\_\+fast32\+\_\+t which the height of each image will be written to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true on success, otherwise false. 
+\end{DoxyReturn}
+\index{I\+D\+X\+Interface.\+h@{I\+D\+X\+Interface.\+h}!write\+\_\+idx\+\_\+file@{write\+\_\+idx\+\_\+file}}
+\index{write\+\_\+idx\+\_\+file@{write\+\_\+idx\+\_\+file}!I\+D\+X\+Interface.\+h@{I\+D\+X\+Interface.\+h}}
+\subsubsection[{\texorpdfstring{write\+\_\+idx\+\_\+file(const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast8\+\_\+t $\ast$labels, uint\+\_\+fast32\+\_\+t number, uint\+\_\+fast32\+\_\+t vwidth, uint\+\_\+fast32\+\_\+t vheight)}{write_idx_file(const char *image_filename, const char *label_filename, gsl_vector **data, uint_fast8_t *labels, uint_fast32_t number, uint_fast32_t vwidth, uint_fast32_t vheight)}}]{\setlength{\rightskip}{0pt plus 5cm}bool write\+\_\+idx\+\_\+file (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{image\+\_\+filename, }
+\item[{const char $\ast$}]{label\+\_\+filename, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{data, }
+\item[{uint\+\_\+fast8\+\_\+t $\ast$}]{labels, }
+\item[{uint\+\_\+fast32\+\_\+t}]{number, }
+\item[{uint\+\_\+fast32\+\_\+t}]{vwidth, }
+\item[{uint\+\_\+fast32\+\_\+t}]{vheight}
+\end{DoxyParamCaption}
+)}\hypertarget{IDXInterface_8h_ac1dad1a40509f83a580a054216eadcf5}{}\label{IDXInterface_8h_ac1dad1a40509f83a580a054216eadcf5}
+
+
+Writes an array of gsl\+\_\+vectors with an array of labels to a pair of I\+D\+X-\/files (i.\+e. M\+N\+I\+ST database). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em image\+\_\+filename} & A null-\/terminated string describing the path to the image file. \\
+\hline
+{\em label\+\_\+filename} & A null-\/terminated string describing the path to the label file. \\
+\hline
+{\em data} & An array of gsl\+\_\+vectors that contain the images. \\
+\hline
+{\em labels} & An array of uint\+\_\+fast8\+\_\+t that serve as labels for the images. \\
+\hline
+{\em number} & Number of elements to write. \\
+\hline
+{\em vwidth} & Virtual width of each image. \\
+\hline
+{\em vheight} & Virtual height of each image. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true on success, false otherwise. 
+\end{DoxyReturn}

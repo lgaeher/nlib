@@ -1,0 +1,153 @@
+\hypertarget{structNLibLayerConvSub}{}\section{N\+Lib\+Layer\+Conv\+Sub Struct Reference}
+\label{structNLibLayerConvSub}\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+
+
+Private data structure containing the specific data of a convolutional layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+gsl\+\_\+matrix $\ast$ \hyperlink{structNLibLayerConvSub_a480d7201d3d6b3f32aeda0e212a0acba}{weights}
+\begin{DoxyCompactList}\small\item\em Weight matrix (convolution filter) \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_a01623c88370365b5d80df2b875844221}{biases}
+\begin{DoxyCompactList}\small\item\em Bias vector. \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_ac231c7a33015e7a04ced0cfa9685cf04}{convolutions}
+\begin{DoxyCompactList}\small\item\em Vector containing weighted sums (convolutions) \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_a348ec7122f02919fc5c3c9b52cf2bc11}{activations}
+\begin{DoxyCompactList}\small\item\em activation vector \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_af42aec237b7ed8968a28aaef99a644f2}{error}
+\begin{DoxyCompactList}\small\item\em Vector containing backpropagated error. \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_a563cd0c15f937abc5aca6c861dad7383}{derivative\+\_\+activations}
+\begin{DoxyCompactList}\small\item\em Vector containing backpropagated partial derivatives with respect to activations. \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerConvSub_a56659fb6b6757c4ee49a2d0513d98b05}{gradient\+\_\+biases}
+\begin{DoxyCompactList}\small\item\em Vector containing backpropagated bias gradient. \end{DoxyCompactList}\item 
+gsl\+\_\+matrix $\ast$ \hyperlink{structNLibLayerConvSub_abea6ece8f3cc0a78d1e5efad6817e255}{gradient\+\_\+weights}
+\begin{DoxyCompactList}\small\item\em Matrix containing backpropagated weight gradient. \end{DoxyCompactList}\item 
+size\+\_\+t \hyperlink{structNLibLayerConvSub_ab184bfe6995c6c4699e4a4f5c4837d11}{activation\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_afc26a1bab7d0e4a85450f033e20b88c8}{N\+Lib\+Activation\+Module\+Func\+No\+Cuda} \hyperlink{structNLibLayerConvSub_a109466114282bbae85647b3f663b25cc}{activation\+\_\+func}
+\item 
+\hyperlink{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda} \hyperlink{structNLibLayerConvSub_a3673998d7802f362af4ffb6293e842a7}{activation\+\_\+derivative}
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvSub_a9c14e896df13edae03ff04b974f8c155}{width}
+\begin{DoxyCompactList}\small\item\em width of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvSub_aaa587fff0d39b553fe3e043d654ca7f8}{height}
+\begin{DoxyCompactList}\small\item\em height of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvSub_a8532397dda6335d3c10ce1f495a239c9}{stride}
+\begin{DoxyCompactList}\small\item\em convolution stride \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvSub_a1086c22aac0fac6e2a67705ea04d8e46}{receptive\+\_\+field}
+\begin{DoxyCompactList}\small\item\em size of receptive field in x-\/ and y-\/direction \end{DoxyCompactList}\item 
+\hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} \hyperlink{structNLibLayerConvSub_a723738032077b4f2213a4d064af27f13}{regularization\+\_\+method}
+\begin{DoxyCompactList}\small\item\em regularization method \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Private data structure containing the specific data of a convolutional layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!activation\+\_\+derivative@{activation\+\_\+derivative}}
+\index{activation\+\_\+derivative@{activation\+\_\+derivative}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+derivative}{activation_derivative}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda} N\+Lib\+Layer\+Conv\+Sub\+::activation\+\_\+derivative}\hypertarget{structNLibLayerConvSub_a3673998d7802f362af4ffb6293e842a7}{}\label{structNLibLayerConvSub_a3673998d7802f362af4ffb6293e842a7}
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!activation\+\_\+func@{activation\+\_\+func}}
+\index{activation\+\_\+func@{activation\+\_\+func}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+func}{activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func\+No\+Cuda} N\+Lib\+Layer\+Conv\+Sub\+::activation\+\_\+func}\hypertarget{structNLibLayerConvSub_a109466114282bbae85647b3f663b25cc}{}\label{structNLibLayerConvSub_a109466114282bbae85647b3f663b25cc}
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!activation\+\_\+id@{activation\+\_\+id}}
+\index{activation\+\_\+id@{activation\+\_\+id}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+id}{activation_id}}]{\setlength{\rightskip}{0pt plus 5cm}size\+\_\+t N\+Lib\+Layer\+Conv\+Sub\+::activation\+\_\+id}\hypertarget{structNLibLayerConvSub_ab184bfe6995c6c4699e4a4f5c4837d11}{}\label{structNLibLayerConvSub_ab184bfe6995c6c4699e4a4f5c4837d11}
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!activations@{activations}}
+\index{activations@{activations}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{activations}{activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::activations}\hypertarget{structNLibLayerConvSub_a348ec7122f02919fc5c3c9b52cf2bc11}{}\label{structNLibLayerConvSub_a348ec7122f02919fc5c3c9b52cf2bc11}
+
+
+activation vector 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!biases@{biases}}
+\index{biases@{biases}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{biases}{biases}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::biases}\hypertarget{structNLibLayerConvSub_a01623c88370365b5d80df2b875844221}{}\label{structNLibLayerConvSub_a01623c88370365b5d80df2b875844221}
+
+
+Bias vector. 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!convolutions@{convolutions}}
+\index{convolutions@{convolutions}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{convolutions}{convolutions}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::convolutions}\hypertarget{structNLibLayerConvSub_ac231c7a33015e7a04ced0cfa9685cf04}{}\label{structNLibLayerConvSub_ac231c7a33015e7a04ced0cfa9685cf04}
+
+
+Vector containing weighted sums (convolutions) 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!derivative\+\_\+activations@{derivative\+\_\+activations}}
+\index{derivative\+\_\+activations@{derivative\+\_\+activations}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations}{derivative_activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::derivative\+\_\+activations}\hypertarget{structNLibLayerConvSub_a563cd0c15f937abc5aca6c861dad7383}{}\label{structNLibLayerConvSub_a563cd0c15f937abc5aca6c861dad7383}
+
+
+Vector containing backpropagated partial derivatives with respect to activations. 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!error@{error}}
+\index{error@{error}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{error}{error}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::error}\hypertarget{structNLibLayerConvSub_af42aec237b7ed8968a28aaef99a644f2}{}\label{structNLibLayerConvSub_af42aec237b7ed8968a28aaef99a644f2}
+
+
+Vector containing backpropagated error. 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!gradient\+\_\+biases@{gradient\+\_\+biases}}
+\index{gradient\+\_\+biases@{gradient\+\_\+biases}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+biases}{gradient_biases}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::gradient\+\_\+biases}\hypertarget{structNLibLayerConvSub_a56659fb6b6757c4ee49a2d0513d98b05}{}\label{structNLibLayerConvSub_a56659fb6b6757c4ee49a2d0513d98b05}
+
+
+Vector containing backpropagated bias gradient. 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!gradient\+\_\+weights@{gradient\+\_\+weights}}
+\index{gradient\+\_\+weights@{gradient\+\_\+weights}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+weights}{gradient_weights}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+matrix$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::gradient\+\_\+weights}\hypertarget{structNLibLayerConvSub_abea6ece8f3cc0a78d1e5efad6817e255}{}\label{structNLibLayerConvSub_abea6ece8f3cc0a78d1e5efad6817e255}
+
+
+Matrix containing backpropagated weight gradient. 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Sub\+::height}\hypertarget{structNLibLayerConvSub_aaa587fff0d39b553fe3e043d654ca7f8}{}\label{structNLibLayerConvSub_aaa587fff0d39b553fe3e043d654ca7f8}
+
+
+height of each feature map 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!receptive\+\_\+field@{receptive\+\_\+field}}
+\index{receptive\+\_\+field@{receptive\+\_\+field}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{receptive\+\_\+field}{receptive_field}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Sub\+::receptive\+\_\+field}\hypertarget{structNLibLayerConvSub_a1086c22aac0fac6e2a67705ea04d8e46}{}\label{structNLibLayerConvSub_a1086c22aac0fac6e2a67705ea04d8e46}
+
+
+size of receptive field in x-\/ and y-\/direction 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!regularization\+\_\+method@{regularization\+\_\+method}}
+\index{regularization\+\_\+method@{regularization\+\_\+method}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{regularization\+\_\+method}{regularization_method}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Regularization\+Method} N\+Lib\+Layer\+Conv\+Sub\+::regularization\+\_\+method}\hypertarget{structNLibLayerConvSub_a723738032077b4f2213a4d064af27f13}{}\label{structNLibLayerConvSub_a723738032077b4f2213a4d064af27f13}
+
+
+regularization method 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!stride@{stride}}
+\index{stride@{stride}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{stride}{stride}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Sub\+::stride}\hypertarget{structNLibLayerConvSub_a8532397dda6335d3c10ce1f495a239c9}{}\label{structNLibLayerConvSub_a8532397dda6335d3c10ce1f495a239c9}
+
+
+convolution stride 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!weights@{weights}}
+\index{weights@{weights}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{weights}{weights}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+matrix$\ast$ N\+Lib\+Layer\+Conv\+Sub\+::weights}\hypertarget{structNLibLayerConvSub_a480d7201d3d6b3f32aeda0e212a0acba}{}\label{structNLibLayerConvSub_a480d7201d3d6b3f32aeda0e212a0acba}
+
+
+Weight matrix (convolution filter) 
+
+\index{N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+Conv\+Sub@{N\+Lib\+Layer\+Conv\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Sub\+::width}\hypertarget{structNLibLayerConvSub_a9c14e896df13edae03ff04b974f8c155}{}\label{structNLibLayerConvSub_a9c14e896df13edae03ff04b974f8c155}
+
+
+width of each feature map 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerConv_8c}{N\+Lib\+Layer\+Conv.\+c}\end{DoxyCompactItemize}

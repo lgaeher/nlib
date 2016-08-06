@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<NLibNetwork name="LeNet5_reg">
+  <layer name="InputLayer" width="28" height="28" layer_type="FullyConnected" regularization="none"/>
+  <layer name="HiddenConv1" layer_type="Convolutional" feature_maps="6" stride="1" receptive_field="5" activation="Sigmoid" regularization="l2"/>
+  <layer name="Pooling1" layer_type="Pooling" stride="2" receptive_field="2" type="max"/>
+  <layer name="HiddenConv2" layer_type="Convolutional" feature_maps="16" stride="1" receptive_field="5" activation="Sigmoid" regularization="l2"/>
+  <layer name="Pooling2" layer_type="Pooling" stride="2" receptive_field="2" type="max"/>
+  <layer name="HiddenFC1" width="1" height="120" layer_type="FullyConnected" activation="Sigmoid" regularization="l2"/>
+  <layer name="HiddenFC2" width="1" height="84" layer_type="FullyConnected" activation="Sigmoid" regularization="l2"/>
+  <layer name="OutputLayer" width="1" height="10" layer_type="FullyConnected" activation="Softmax" cost="CrossEntropy" regularization="l2"/>
+</NLibNetwork>

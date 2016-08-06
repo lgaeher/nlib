@@ -1,0 +1,112 @@
+\hypertarget{NLibError_8h}{}\section{include/\+N\+Lib\+Error.h File Reference}
+\label{NLibError_8h}\index{include/\+N\+Lib\+Error.\+h@{include/\+N\+Lib\+Error.\+h}}
+
+
+File defining N\+Lib\textquotesingle{}s error-\/handling functions.  
+
+
+\subsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void($\ast$ \hyperlink{NLibError_8h_ac49d16a817eec67c688b2b3bb1c200c6}{N\+Lib\+Error\+Callback\+Func}) (char $\ast$error)
+\begin{DoxyCompactList}\small\item\em Type definition for N\+Lib\textquotesingle{}s error handlers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibError_8h_a6f5d22f77dd7a511c0b32bdf829f7510}{nlib\+\_\+set\+\_\+error\+\_\+handler} (\hyperlink{NLibError_8h_ac49d16a817eec67c688b2b3bb1c200c6}{N\+Lib\+Error\+Callback\+Func} handler)
+\begin{DoxyCompactList}\small\item\em Sets N\+Lib\textquotesingle{}s error handler. \end{DoxyCompactList}\item 
+void \hyperlink{NLibError_8h_af264a832dd1afd4c0f11533dd7608221}{nlib\+\_\+on\+\_\+error} (char $\ast$error\+\_\+str)
+\begin{DoxyCompactList}\small\item\em Function called by the N\+Lib-\/classes if an error occurred. Calls the appropriate error handler. \end{DoxyCompactList}\item 
+void \hyperlink{NLibError_8h_a3eae3d0ae2ec4889ed547bd2e81709a9}{nlib\+\_\+default\+\_\+error\+\_\+handler} (char $\ast$error\+\_\+str)
+\begin{DoxyCompactList}\small\item\em N\+Lib\textquotesingle{}s default error handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+File defining N\+Lib\textquotesingle{}s error-\/handling functions. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+15/05/2016
+\end{DoxyDate}
+You can set own functions that will be called if an error occurred. The standard error-\/handler will output the error message to stderr and then continue the program. 
+
+\subsection{Typedef Documentation}
+\index{N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}!N\+Lib\+Error\+Callback\+Func@{N\+Lib\+Error\+Callback\+Func}}
+\index{N\+Lib\+Error\+Callback\+Func@{N\+Lib\+Error\+Callback\+Func}!N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Error\+Callback\+Func}{NLibErrorCallbackFunc}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Error\+Callback\+Func) (char $\ast$error)}\hypertarget{NLibError_8h_ac49d16a817eec67c688b2b3bb1c200c6}{}\label{NLibError_8h_ac49d16a817eec67c688b2b3bb1c200c6}
+
+
+Type definition for N\+Lib\textquotesingle{}s error handlers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em error} & A string describing the error. Has to be freed with g\+\_\+free() by the handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}!nlib\+\_\+default\+\_\+error\+\_\+handler@{nlib\+\_\+default\+\_\+error\+\_\+handler}}
+\index{nlib\+\_\+default\+\_\+error\+\_\+handler@{nlib\+\_\+default\+\_\+error\+\_\+handler}!N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+default\+\_\+error\+\_\+handler(char $\ast$error\+\_\+str)}{nlib_default_error_handler(char *error_str)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+default\+\_\+error\+\_\+handler (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{error\+\_\+str}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibError_8h_a3eae3d0ae2ec4889ed547bd2e81709a9}{}\label{NLibError_8h_a3eae3d0ae2ec4889ed547bd2e81709a9}
+
+
+N\+Lib\textquotesingle{}s default error handler. 
+
+The error will be output to stderr, then the program will continue running normally.
+
+
+\begin{DoxyParams}{Parameters}
+{\em error\+\_\+str} & A string describing the error. Will be freed with g\+\_\+free() by the handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}!nlib\+\_\+on\+\_\+error@{nlib\+\_\+on\+\_\+error}}
+\index{nlib\+\_\+on\+\_\+error@{nlib\+\_\+on\+\_\+error}!N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+on\+\_\+error(char $\ast$error\+\_\+str)}{nlib_on_error(char *error_str)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+on\+\_\+error (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{error\+\_\+str}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibError_8h_af264a832dd1afd4c0f11533dd7608221}{}\label{NLibError_8h_af264a832dd1afd4c0f11533dd7608221}
+
+
+Function called by the N\+Lib-\/classes if an error occurred. Calls the appropriate error handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em error\+\_\+str} & A string describing the error. Has to be allocated with g\+\_\+malloc and will be freed with g\+\_\+free() by the error handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}!nlib\+\_\+set\+\_\+error\+\_\+handler@{nlib\+\_\+set\+\_\+error\+\_\+handler}}
+\index{nlib\+\_\+set\+\_\+error\+\_\+handler@{nlib\+\_\+set\+\_\+error\+\_\+handler}!N\+Lib\+Error.\+h@{N\+Lib\+Error.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+set\+\_\+error\+\_\+handler(\+N\+Lib\+Error\+Callback\+Func handler)}{nlib_set_error_handler(NLibErrorCallbackFunc handler)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+set\+\_\+error\+\_\+handler (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Error\+Callback\+Func}}]{handler}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibError_8h_a6f5d22f77dd7a511c0b32bdf829f7510}{}\label{NLibError_8h_a6f5d22f77dd7a511c0b32bdf829f7510}
+
+
+Sets N\+Lib\textquotesingle{}s error handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em handler} & Function pointer to the new error handler. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

@@ -1,0 +1,114 @@
+\hypertarget{NLibLayerPoolingCu_8h}{}\section{include/\+N\+Lib\+Layer\+Pooling\+Cu.h File Reference}
+\label{NLibLayerPoolingCu_8h}\index{include/\+N\+Lib\+Layer\+Pooling\+Cu.\+h@{include/\+N\+Lib\+Layer\+Pooling\+Cu.\+h}}
+
+
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Pooling layer on the G\+PU.  
+
+
+\subsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef unsigned short \hyperlink{NLibLayerPoolingCu_8h_a87f53c5b79c08f894673783a027e0edc}{N\+Lib\+Layer\+Pooling\+Type}
+\begin{DoxyCompactList}\small\item\em Type definition for pooling algorithms. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerPoolingCu_8h_acf4eb9ce5d7d85a6a9d691b86a5f5f55}{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init} (char $\ast$name, int receptive\+\_\+field, int stride, \hyperlink{NLibLayerPooling_8h_a87f53c5b79c08f894673783a027e0edc}{N\+Lib\+Layer\+Pooling\+Type} type, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, cudnn\+Handle\+\_\+t cudnn\+\_\+handle, cublas\+Handle\+\_\+t cublas\+\_\+handle)
+\begin{DoxyCompactList}\small\item\em Creates a new Pooling layer running on the G\+PU. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerPoolingCu_8h_aa240c153feb031828b7a1b2029e40a76}{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml} (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, cudnn\+Handle\+\_\+t cudnn\+\_\+handle, cublas\+Handle\+\_\+t cublas\+\_\+handle, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new Pooling layer running on the G\+PU according to an xml-\/node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Pooling layer on the G\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+18/04/2016
+\end{DoxyDate}
+The layer is compatible with Fully\+Connected-\/, Convolutional-\/ and Pooling-\/layers in both directions, but must not be used together with layers not using C\+U\+DA. A Pooling layer can only be used as a hidden layer. 
+
+\subsection{Typedef Documentation}
+\index{N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}!N\+Lib\+Layer\+Pooling\+Type@{N\+Lib\+Layer\+Pooling\+Type}}
+\index{N\+Lib\+Layer\+Pooling\+Type@{N\+Lib\+Layer\+Pooling\+Type}!N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Layer\+Pooling\+Type}{NLibLayerPoolingType}}]{\setlength{\rightskip}{0pt plus 5cm}typedef unsigned short {\bf N\+Lib\+Layer\+Pooling\+Type}}\hypertarget{NLibLayerPoolingCu_8h_a87f53c5b79c08f894673783a027e0edc}{}\label{NLibLayerPoolingCu_8h_a87f53c5b79c08f894673783a027e0edc}
+
+
+Type definition for pooling algorithms. 
+
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}!nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init@{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init@{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init}!N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init(char $\ast$name, int receptive\+\_\+field, int stride, N\+Lib\+Layer\+Pooling\+Type type, N\+Lib\+Layer $\ast$prev\+\_\+layer, cudnn\+Handle\+\_\+t cudnn\+\_\+handle, cublas\+Handle\+\_\+t cublas\+\_\+handle)}{nlib_layer_pool_cu_init(char *name, int receptive_field, int stride, NLibLayerPoolingType type, NLibLayer *prev_layer, cudnnHandle_t cudnn_handle, cublasHandle_t cublas_handle)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+init (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{name, }
+\item[{int}]{receptive\+\_\+field, }
+\item[{int}]{stride, }
+\item[{{\bf N\+Lib\+Layer\+Pooling\+Type}}]{type, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{cudnn\+Handle\+\_\+t}]{cudnn\+\_\+handle, }
+\item[{cublas\+Handle\+\_\+t}]{cublas\+\_\+handle}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerPoolingCu_8h_acf4eb9ce5d7d85a6a9d691b86a5f5f55}{}\label{NLibLayerPoolingCu_8h_acf4eb9ce5d7d85a6a9d691b86a5f5f55}
+
+
+Creates a new Pooling layer running on the G\+PU. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & String, der den Namen der Layer enthaelt. \\
+\hline
+{\em receptive\+\_\+field} & Size of each neuron\textquotesingle{}s receptive field. \\
+\hline
+{\em stride} & Stride \\
+\hline
+{\em type} & Pooling algorithm (either N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG or \+\_\+\+M\+AX). \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em cudnn\+\_\+handle} & cu\+D\+N\+N-\/handle \\
+\hline
+{\em cublas\+\_\+handle} & cu\+B\+L\+A\+S-\/handle \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated Pooling layer that should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage, or N\+U\+LL if an error occurred. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}!nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml}!N\+Lib\+Layer\+Pooling\+Cu.\+h@{N\+Lib\+Layer\+Pooling\+Cu.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml(xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, cudnn\+Handle\+\_\+t cudnn\+\_\+handle, cublas\+Handle\+\_\+t cublas\+\_\+handle, G\+Error $\ast$$\ast$error)}{nlib_layer_pool_cu_new_from_xml(xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, cudnnHandle_t cudnn_handle, cublasHandle_t cublas_handle, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+pool\+\_\+cu\+\_\+new\+\_\+from\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{cudnn\+Handle\+\_\+t}]{cudnn\+\_\+handle, }
+\item[{cublas\+Handle\+\_\+t}]{cublas\+\_\+handle, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerPoolingCu_8h_aa240c153feb031828b7a1b2029e40a76}{}\label{NLibLayerPoolingCu_8h_aa240c153feb031828b7a1b2029e40a76}
+
+
+Creates a new Pooling layer running on the G\+PU according to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em doc} & Pointer to an xml-\/document. \\
+\hline
+{\em layer\+\_\+node} & Pointer to the xml-\/node in which the layer is defined. \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em cudnn\+\_\+handle} & cu\+D\+N\+N-\/handle \\
+\hline
+{\em cublas\+\_\+handle} & cu\+B\+L\+A\+S-\/handle \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer}, or N\+U\+LL if an error occurred. The layer should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}

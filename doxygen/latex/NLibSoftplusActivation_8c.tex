@@ -1,0 +1,80 @@
+\hypertarget{NLibSoftplusActivation_8c}{}\section{src/modules/\+N\+Lib\+Softplus\+Activation.c File Reference}
+\label{NLibSoftplusActivation_8c}\index{src/modules/\+N\+Lib\+Softplus\+Activation.\+c@{src/modules/\+N\+Lib\+Softplus\+Activation.\+c}}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \hyperlink{NLibSoftplusActivation_8c_a5616bc19b86d9006035a94c07441fb20}{nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector} (gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Applies the Softplus-\/function\textquotesingle{}s first derivative elementwise to a vector. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibSoftplusActivation_8c_a2fa746ff3981d273e2d1edf991d0abd0}{nlib\+\_\+activation\+\_\+softplus\+\_\+vector} (gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Applies the Softplus-\/function elementwise to a vector. \end{DoxyCompactList}\item 
+\hyperlink{structNLibActivationModuleMetaDef}{N\+Lib\+Activation\+Module\+Meta\+Def} $\ast$ \hyperlink{NLibSoftplusActivation_8c_ac2f95af7728d0a7c553978df84a7212e}{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def} ()
+\end{DoxyCompactItemize}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}!nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}}
+\index{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}!N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}{nlib_activation_module_get_meta_def()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Meta\+Def}$\ast$ nlib\+\_\+activation\+\_\+module\+\_\+get\+\_\+meta\+\_\+def (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibSoftplusActivation_8c_ac2f95af7728d0a7c553978df84a7212e}{}\label{NLibSoftplusActivation_8c_ac2f95af7728d0a7c553978df84a7212e}
+\index{N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}!nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector@{nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector}}
+\index{nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector@{nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector}!N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector(gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)}{nlib_activation_softplus_derivative_vector(gsl_vector *in, gsl_vector *activations, gsl_vector *out, uint_fast32_t batch_size, uint_fast32_t neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+activation\+\_\+softplus\+\_\+derivative\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{activations, }
+\item[{gsl\+\_\+vector $\ast$}]{out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{uint\+\_\+fast32\+\_\+t}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibSoftplusActivation_8c_a5616bc19b86d9006035a94c07441fb20}{}\label{NLibSoftplusActivation_8c_a5616bc19b86d9006035a94c07441fb20}
+
+
+Applies the Softplus-\/function\textquotesingle{}s first derivative elementwise to a vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em activations} & The activation vector, or N\+U\+LL. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}!nlib\+\_\+activation\+\_\+softplus\+\_\+vector@{nlib\+\_\+activation\+\_\+softplus\+\_\+vector}}
+\index{nlib\+\_\+activation\+\_\+softplus\+\_\+vector@{nlib\+\_\+activation\+\_\+softplus\+\_\+vector}!N\+Lib\+Softplus\+Activation.\+c@{N\+Lib\+Softplus\+Activation.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+activation\+\_\+softplus\+\_\+vector(gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$out, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)}{nlib_activation_softplus_vector(gsl_vector *in, gsl_vector *out, uint_fast32_t batch_size, uint_fast32_t neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+activation\+\_\+softplus\+\_\+vector (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{out, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{uint\+\_\+fast32\+\_\+t}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibSoftplusActivation_8c_a2fa746ff3981d273e2d1edf991d0abd0}{}\label{NLibSoftplusActivation_8c_a2fa746ff3981d273e2d1edf991d0abd0}
+
+
+Applies the Softplus-\/function elementwise to a vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

@@ -1,0 +1,133 @@
+\hypertarget{structNLibLayerPrivate}{}\section{N\+Lib\+Layer\+Private Struct Reference}
+\label{structNLibLayerPrivate}\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+
+
+Data structure that contains an \hyperlink{structNLibLayer}{N\+Lib\+Layer}\textquotesingle{}s private data. Should not be accessed directly.  
+
+
+
+
+{\ttfamily \#include $<$N\+Lib\+Layer.\+h$>$}
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+char $\ast$ \hyperlink{structNLibLayerPrivate_a32504567e50ca9527efb9d538125a2f3}{name}
+\begin{DoxyCompactList}\small\item\em String containing the layer\textquotesingle{}s name. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPrivate_abcb5c9133492c45160aad3cb50cdbbbe}{type}
+\begin{DoxyCompactList}\small\item\em Type of the layer. \end{DoxyCompactList}\item 
+\hyperlink{NLibLayer_8h_a1d3f6a7b58ca9991c5db4388287622ce}{N\+Lib\+Layer\+Position} \hyperlink{structNLibLayerPrivate_a1ff91b85012c36fc3b03f4ed1fd8b128}{position}
+\begin{DoxyCompactList}\small\item\em Position of the layer in the network. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPrivate_afd47a1bec103c76f8cc623838f677329}{neuron\+\_\+count}
+\begin{DoxyCompactList}\small\item\em Total number of neurons in the layer. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPrivate_a3d080fb2bc744a0f0b2f8640517fc119}{sublayer\+\_\+count}
+\begin{DoxyCompactList}\small\item\em Number of feature maps/sublayers. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibLayerPrivate_a70872b9b6fad139325bff405f5eb3c29}{uses\+\_\+cuda}
+\begin{DoxyCompactList}\small\item\em true if C\+U\+DA is used \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPrivate_a85369314581e613a0ef7d38c73e1eed8}{training\+\_\+size}
+\begin{DoxyCompactList}\small\item\em Size of the whole training set the layer is currently being trained with. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerPrivate_ac98c8b4c9cf1c4e338f3fc2dbe3ddbbd}{mini\+\_\+batch\+\_\+size}
+\begin{DoxyCompactList}\small\item\em Mini-\/batch-\/size (Stochastic Gradient Descent) \end{DoxyCompactList}\item 
+double \hyperlink{structNLibLayerPrivate_a5c32d434878f59ae831073808501c319}{learning\+\_\+rate}
+\begin{DoxyCompactList}\small\item\em Learning rate. \end{DoxyCompactList}\item 
+double \hyperlink{structNLibLayerPrivate_af036fbeaa12837bea76a3ee2fd964ada}{regularization\+\_\+param}
+\begin{DoxyCompactList}\small\item\em Regularization constant (i.\+e. L2) \end{DoxyCompactList}\item 
+double \hyperlink{structNLibLayerPrivate_a686dcb53a390b31d46cc032dbfbcc0cf}{momentum}
+\begin{DoxyCompactList}\small\item\em Momentum in range \mbox{[}0.\+0, 1.\+0\mbox{]}. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibLayerPrivate_a21e3243d22d9bde41abf333fc3df29c9}{training\+\_\+initialized}
+\begin{DoxyCompactList}\small\item\em true if resources for training have been allocated \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure that contains an \hyperlink{structNLibLayer}{N\+Lib\+Layer}\textquotesingle{}s private data. Should not be accessed directly. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!learning\+\_\+rate@{learning\+\_\+rate}}
+\index{learning\+\_\+rate@{learning\+\_\+rate}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{learning\+\_\+rate}{learning_rate}}]{\setlength{\rightskip}{0pt plus 5cm}double N\+Lib\+Layer\+Private\+::learning\+\_\+rate}\hypertarget{structNLibLayerPrivate_a5c32d434878f59ae831073808501c319}{}\label{structNLibLayerPrivate_a5c32d434878f59ae831073808501c319}
+
+
+Learning rate. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!mini\+\_\+batch\+\_\+size@{mini\+\_\+batch\+\_\+size}}
+\index{mini\+\_\+batch\+\_\+size@{mini\+\_\+batch\+\_\+size}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{mini\+\_\+batch\+\_\+size}{mini_batch_size}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Private\+::mini\+\_\+batch\+\_\+size}\hypertarget{structNLibLayerPrivate_ac98c8b4c9cf1c4e338f3fc2dbe3ddbbd}{}\label{structNLibLayerPrivate_ac98c8b4c9cf1c4e338f3fc2dbe3ddbbd}
+
+
+Mini-\/batch-\/size (Stochastic Gradient Descent) 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!momentum@{momentum}}
+\index{momentum@{momentum}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{momentum}{momentum}}]{\setlength{\rightskip}{0pt plus 5cm}double N\+Lib\+Layer\+Private\+::momentum}\hypertarget{structNLibLayerPrivate_a686dcb53a390b31d46cc032dbfbcc0cf}{}\label{structNLibLayerPrivate_a686dcb53a390b31d46cc032dbfbcc0cf}
+
+
+Momentum in range \mbox{[}0.\+0, 1.\+0\mbox{]}. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!name@{name}}
+\index{name@{name}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{name}{name}}]{\setlength{\rightskip}{0pt plus 5cm}char$\ast$ N\+Lib\+Layer\+Private\+::name}\hypertarget{structNLibLayerPrivate_a32504567e50ca9527efb9d538125a2f3}{}\label{structNLibLayerPrivate_a32504567e50ca9527efb9d538125a2f3}
+
+
+String containing the layer\textquotesingle{}s name. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!neuron\+\_\+count@{neuron\+\_\+count}}
+\index{neuron\+\_\+count@{neuron\+\_\+count}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{neuron\+\_\+count}{neuron_count}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Private\+::neuron\+\_\+count}\hypertarget{structNLibLayerPrivate_afd47a1bec103c76f8cc623838f677329}{}\label{structNLibLayerPrivate_afd47a1bec103c76f8cc623838f677329}
+
+
+Total number of neurons in the layer. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!position@{position}}
+\index{position@{position}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{position}{position}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Position} N\+Lib\+Layer\+Private\+::position}\hypertarget{structNLibLayerPrivate_a1ff91b85012c36fc3b03f4ed1fd8b128}{}\label{structNLibLayerPrivate_a1ff91b85012c36fc3b03f4ed1fd8b128}
+
+
+Position of the layer in the network. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!regularization\+\_\+param@{regularization\+\_\+param}}
+\index{regularization\+\_\+param@{regularization\+\_\+param}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{regularization\+\_\+param}{regularization_param}}]{\setlength{\rightskip}{0pt plus 5cm}double N\+Lib\+Layer\+Private\+::regularization\+\_\+param}\hypertarget{structNLibLayerPrivate_af036fbeaa12837bea76a3ee2fd964ada}{}\label{structNLibLayerPrivate_af036fbeaa12837bea76a3ee2fd964ada}
+
+
+Regularization constant (i.\+e. L2) 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!sublayer\+\_\+count@{sublayer\+\_\+count}}
+\index{sublayer\+\_\+count@{sublayer\+\_\+count}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{sublayer\+\_\+count}{sublayer_count}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Private\+::sublayer\+\_\+count}\hypertarget{structNLibLayerPrivate_a3d080fb2bc744a0f0b2f8640517fc119}{}\label{structNLibLayerPrivate_a3d080fb2bc744a0f0b2f8640517fc119}
+
+
+Number of feature maps/sublayers. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!training\+\_\+initialized@{training\+\_\+initialized}}
+\index{training\+\_\+initialized@{training\+\_\+initialized}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{training\+\_\+initialized}{training_initialized}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Private\+::training\+\_\+initialized}\hypertarget{structNLibLayerPrivate_a21e3243d22d9bde41abf333fc3df29c9}{}\label{structNLibLayerPrivate_a21e3243d22d9bde41abf333fc3df29c9}
+
+
+true if resources for training have been allocated 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!training\+\_\+size@{training\+\_\+size}}
+\index{training\+\_\+size@{training\+\_\+size}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{training\+\_\+size}{training_size}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Private\+::training\+\_\+size}\hypertarget{structNLibLayerPrivate_a85369314581e613a0ef7d38c73e1eed8}{}\label{structNLibLayerPrivate_a85369314581e613a0ef7d38c73e1eed8}
+
+
+Size of the whole training set the layer is currently being trained with. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!type@{type}}
+\index{type@{type}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{type}{type}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Private\+::type}\hypertarget{structNLibLayerPrivate_abcb5c9133492c45160aad3cb50cdbbbe}{}\label{structNLibLayerPrivate_abcb5c9133492c45160aad3cb50cdbbbe}
+
+
+Type of the layer. 
+
+\index{N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}!uses\+\_\+cuda@{uses\+\_\+cuda}}
+\index{uses\+\_\+cuda@{uses\+\_\+cuda}!N\+Lib\+Layer\+Private@{N\+Lib\+Layer\+Private}}
+\subsubsection[{\texorpdfstring{uses\+\_\+cuda}{uses_cuda}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Private\+::uses\+\_\+cuda}\hypertarget{structNLibLayerPrivate_a70872b9b6fad139325bff405f5eb3c29}{}\label{structNLibLayerPrivate_a70872b9b6fad139325bff405f5eb3c29}
+
+
+true if C\+U\+DA is used 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\hyperlink{NLibLayer_8h}{N\+Lib\+Layer.\+h}\end{DoxyCompactItemize}

@@ -1,0 +1,126 @@
+\hypertarget{NLibLayerPooling_8h}{}\section{include/\+N\+Lib\+Layer\+Pooling.h File Reference}
+\label{NLibLayerPooling_8h}\index{include/\+N\+Lib\+Layer\+Pooling.\+h@{include/\+N\+Lib\+Layer\+Pooling.\+h}}
+
+
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Pooling layer on the C\+PU.  
+
+
+\subsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef unsigned short \hyperlink{NLibLayerPooling_8h_a87f53c5b79c08f894673783a027e0edc}{N\+Lib\+Layer\+Pooling\+Type}
+\begin{DoxyCompactList}\small\item\em Type definition for pooling algorithms. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \hyperlink{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca72e2f4887d483bf76db71fae3b3f91c0}{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG} = 1, 
+\hyperlink{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca262d95ca88815038d504acf13c89d5f2}{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX}
+ \}\begin{DoxyCompactList}\small\item\em Enum defining Pooling algorithms. \end{DoxyCompactList}
+\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerPooling_8h_ac6f691477de130fd93b346e547c90314}{nlib\+\_\+layer\+\_\+pool\+\_\+init} (char $\ast$name, int receptive\+\_\+field, int stride, \hyperlink{NLibLayerPooling_8h_a87f53c5b79c08f894673783a027e0edc}{N\+Lib\+Layer\+Pooling\+Type} type, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer)
+\begin{DoxyCompactList}\small\item\em Creates a new Pooling layer running on the C\+PU. \end{DoxyCompactList}\item 
+\hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$ \hyperlink{NLibLayerPooling_8h_a0e3151829413450d9bb20bbb871bbbcc}{nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml} (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Creates a new Pooling layer running on the C\+PU according to an xml-\/node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Subclass of an \hyperlink{structNLibLayer}{N\+Lib\+Layer}. Implements a Pooling layer on the C\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+21/04/2016
+\end{DoxyDate}
+Currently, this layer does not support backpropagation. The layer is compatible with Fully\+Connected-\/, Convolutional-\/ and Pooling-\/layers in both directions, but must not be used together with layers using C\+U\+DA. A Pooling layer can only be used as a hidden layer. 
+
+\subsection{Typedef Documentation}
+\index{N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}!N\+Lib\+Layer\+Pooling\+Type@{N\+Lib\+Layer\+Pooling\+Type}}
+\index{N\+Lib\+Layer\+Pooling\+Type@{N\+Lib\+Layer\+Pooling\+Type}!N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Layer\+Pooling\+Type}{NLibLayerPoolingType}}]{\setlength{\rightskip}{0pt plus 5cm}typedef unsigned short {\bf N\+Lib\+Layer\+Pooling\+Type}}\hypertarget{NLibLayerPooling_8h_a87f53c5b79c08f894673783a027e0edc}{}\label{NLibLayerPooling_8h_a87f53c5b79c08f894673783a027e0edc}
+
+
+Type definition for pooling algorithms. 
+
+
+
+\subsection{Enumeration Type Documentation}
+\subsubsection[{\texorpdfstring{anonymous enum}{anonymous enum}}]{\setlength{\rightskip}{0pt plus 5cm}anonymous enum}\hypertarget{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06c}{}\label{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06c}
+
+
+Enum defining Pooling algorithms. 
+
+\begin{Desc}
+\item[Enumerator]\par
+\begin{description}
+\index{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG@{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG}!N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}}\index{N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}!N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG@{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG}}\item[{\em 
+N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG\hypertarget{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca72e2f4887d483bf76db71fae3b3f91c0}{}\label{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca72e2f4887d483bf76db71fae3b3f91c0}
+}]Pooling\+: Calculates the average of all activations inside the receptive field. \index{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX@{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX}!N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}}\index{N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}!N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX@{N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX}}\item[{\em 
+N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+M\+AX\hypertarget{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca262d95ca88815038d504acf13c89d5f2}{}\label{NLibLayerPooling_8h_adc29c2ff13d900c2f185ee95427fb06ca262d95ca88815038d504acf13c89d5f2}
+}]Pooling\+: Chooses the biggest activation inside the receptive field. \end{description}
+\end{Desc}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}!nlib\+\_\+layer\+\_\+pool\+\_\+init@{nlib\+\_\+layer\+\_\+pool\+\_\+init}}
+\index{nlib\+\_\+layer\+\_\+pool\+\_\+init@{nlib\+\_\+layer\+\_\+pool\+\_\+init}!N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+pool\+\_\+init(char $\ast$name, int receptive\+\_\+field, int stride, N\+Lib\+Layer\+Pooling\+Type type, N\+Lib\+Layer $\ast$prev\+\_\+layer)}{nlib_layer_pool_init(char *name, int receptive_field, int stride, NLibLayerPoolingType type, NLibLayer *prev_layer)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+pool\+\_\+init (
+\begin{DoxyParamCaption}
+\item[{char $\ast$}]{name, }
+\item[{int}]{receptive\+\_\+field, }
+\item[{int}]{stride, }
+\item[{{\bf N\+Lib\+Layer\+Pooling\+Type}}]{type, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerPooling_8h_ac6f691477de130fd93b346e547c90314}{}\label{NLibLayerPooling_8h_ac6f691477de130fd93b346e547c90314}
+
+
+Creates a new Pooling layer running on the C\+PU. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & string containing the new layer\textquotesingle{}s name. \\
+\hline
+{\em receptive\+\_\+field} & Size of the receptive field in x-\/ and y-\/direction. \\
+\hline
+{\em stride} & Stride \\
+\hline
+{\em type} & Pooling algorithm (either N\+L\+I\+B\+\_\+\+L\+A\+Y\+E\+R\+\_\+\+P\+O\+O\+L\+I\+N\+G\+\_\+\+T\+Y\+P\+E\+\_\+\+A\+VG or \+\_\+\+M\+AX). \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the previous layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to a newly allocated Pooling layer. Should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}!nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml}}
+\index{nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml@{nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml}!N\+Lib\+Layer\+Pooling.\+h@{N\+Lib\+Layer\+Pooling.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml(xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, N\+Lib\+Layer $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}{nlib_layer_pool_new_from_xml(xmlDocPtr doc, xmlNodePtr layer_node, NLibLayer *prev_layer, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer}$\ast$ nlib\+\_\+layer\+\_\+pool\+\_\+new\+\_\+from\+\_\+xml (
+\begin{DoxyParamCaption}
+\item[{xml\+Doc\+Ptr}]{doc, }
+\item[{xml\+Node\+Ptr}]{layer\+\_\+node, }
+\item[{{\bf N\+Lib\+Layer} $\ast$}]{prev\+\_\+layer, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLayerPooling_8h_a0e3151829413450d9bb20bbb871bbbcc}{}\label{NLibLayerPooling_8h_a0e3151829413450d9bb20bbb871bbbcc}
+
+
+Creates a new Pooling layer running on the C\+PU according to an xml-\/node. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em doc} & Pointer to an xml-\/document. \\
+\hline
+{\em layer\+\_\+node} & Pointer to the xml-\/node in which the layer is defined. \\
+\hline
+{\em prev\+\_\+layer} & Pointer to the new layer\textquotesingle{}s previous layer. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly allocated \hyperlink{structNLibLayer}{N\+Lib\+Layer}, or N\+U\+LL if an error occurred. The layer should be freed with \hyperlink{NLibLayer_8h_ac486392c30cf34e4a60edb1c68e63ebf}{nlib\+\_\+layer\+\_\+free()} after usage. 
+\end{DoxyReturn}

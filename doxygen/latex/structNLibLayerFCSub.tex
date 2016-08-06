@@ -1,0 +1,163 @@
+\hypertarget{structNLibLayerFCSub}{}\section{N\+Lib\+Layer\+F\+C\+Sub Struct Reference}
+\label{structNLibLayerFCSub}\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+
+
+Data structure containing the specific data of a Fully\+Connected layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+gsl\+\_\+matrix $\ast$ \hyperlink{structNLibLayerFCSub_a16d8046449cd548663529bbbf064aa07}{weights}
+\begin{DoxyCompactList}\small\item\em weight matrix \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_a1c03c58178b2ddf77ea8f0e990063b7f}{biases}
+\begin{DoxyCompactList}\small\item\em bias vector \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_a9d4e007da2ebc274d4fbb44f9923efa1}{weighted\+\_\+sums}
+\begin{DoxyCompactList}\small\item\em weighted sum vector \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_a824b7ab16040bec5fe2a24d1dadf5253}{activations}
+\begin{DoxyCompactList}\small\item\em activation vector \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_a6d8acef939abb8e2d25ee4daa6495391}{error}
+\begin{DoxyCompactList}\small\item\em backpropagated error vector \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_ad72bc3f17637f787c65e044f0b17d7f3}{derivative\+\_\+activations}
+\begin{DoxyCompactList}\small\item\em vector containing the partial derivative with respect to the previous layer\textquotesingle{}s activations \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$ \hyperlink{structNLibLayerFCSub_a2e92a6494899b9d53fb126b653afd821}{gradient\+\_\+biases}
+\begin{DoxyCompactList}\small\item\em bias gradient \end{DoxyCompactList}\item 
+gsl\+\_\+matrix $\ast$ \hyperlink{structNLibLayerFCSub_a43fbbdb1d875322aa61439d621300f96}{gradient\+\_\+weights}
+\begin{DoxyCompactList}\small\item\em weight gradient \end{DoxyCompactList}\item 
+gsl\+\_\+vector $\ast$$\ast$ \hyperlink{structNLibLayerFCSub_a0b6292e90e64bec2d0c0b0cf4f8dff4e}{io\+\_\+vectors}
+\begin{DoxyCompactList}\small\item\em If the layer is used as an input/output layer, this array will contain input/desired output vectors. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCSub_abff213729f20acb12982bcc9f5a393be}{io\+\_\+vector\+\_\+num}
+\begin{DoxyCompactList}\small\item\em The number of currently used training samples. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCSub_a5bf80a4d31ac5d803c6030040b324974}{activation\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_afc26a1bab7d0e4a85450f033e20b88c8}{N\+Lib\+Activation\+Module\+Func\+No\+Cuda} \hyperlink{structNLibLayerFCSub_a102ef1caef25ed9e3f029527a4ae56e3}{activation\+\_\+func}
+\item 
+\hyperlink{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda} \hyperlink{structNLibLayerFCSub_a05b7675b56473e7a2cdd419e492655c0}{activation\+\_\+derivative}
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCSub_a5c90f276b8f671a8e093d31944d67dd8}{cost\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_a9e0904e8cd0fe0e2f0a0db6ba9b62dea}{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda} \hyperlink{structNLibLayerFCSub_ab2d3bad1f09f4a81e08220446a4f9f32}{output\+\_\+error\+\_\+func}
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCSub_a14e843636b21bdcf23134c10225057b7}{width}
+\begin{DoxyCompactList}\small\item\em width of each feature map \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerFCSub_aeea7b879e0e318a9e1f4b0cd4f341952}{height}
+\begin{DoxyCompactList}\small\item\em height of each feature map \end{DoxyCompactList}\item 
+\hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} \hyperlink{structNLibLayerFCSub_ad6c694061c0da9269c580b059a76cee3}{regularization\+\_\+method}
+\begin{DoxyCompactList}\small\item\em regularization method \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure containing the specific data of a Fully\+Connected layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!activation\+\_\+derivative@{activation\+\_\+derivative}}
+\index{activation\+\_\+derivative@{activation\+\_\+derivative}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+derivative}{activation_derivative}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda} N\+Lib\+Layer\+F\+C\+Sub\+::activation\+\_\+derivative}\hypertarget{structNLibLayerFCSub_a05b7675b56473e7a2cdd419e492655c0}{}\label{structNLibLayerFCSub_a05b7675b56473e7a2cdd419e492655c0}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!activation\+\_\+func@{activation\+\_\+func}}
+\index{activation\+\_\+func@{activation\+\_\+func}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+func}{activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func\+No\+Cuda} N\+Lib\+Layer\+F\+C\+Sub\+::activation\+\_\+func}\hypertarget{structNLibLayerFCSub_a102ef1caef25ed9e3f029527a4ae56e3}{}\label{structNLibLayerFCSub_a102ef1caef25ed9e3f029527a4ae56e3}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!activation\+\_\+id@{activation\+\_\+id}}
+\index{activation\+\_\+id@{activation\+\_\+id}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+id}{activation_id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Sub\+::activation\+\_\+id}\hypertarget{structNLibLayerFCSub_a5bf80a4d31ac5d803c6030040b324974}{}\label{structNLibLayerFCSub_a5bf80a4d31ac5d803c6030040b324974}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!activations@{activations}}
+\index{activations@{activations}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{activations}{activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::activations}\hypertarget{structNLibLayerFCSub_a824b7ab16040bec5fe2a24d1dadf5253}{}\label{structNLibLayerFCSub_a824b7ab16040bec5fe2a24d1dadf5253}
+
+
+activation vector 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!biases@{biases}}
+\index{biases@{biases}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{biases}{biases}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::biases}\hypertarget{structNLibLayerFCSub_a1c03c58178b2ddf77ea8f0e990063b7f}{}\label{structNLibLayerFCSub_a1c03c58178b2ddf77ea8f0e990063b7f}
+
+
+bias vector 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!cost\+\_\+id@{cost\+\_\+id}}
+\index{cost\+\_\+id@{cost\+\_\+id}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{cost\+\_\+id}{cost_id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Sub\+::cost\+\_\+id}\hypertarget{structNLibLayerFCSub_a5c90f276b8f671a8e093d31944d67dd8}{}\label{structNLibLayerFCSub_a5c90f276b8f671a8e093d31944d67dd8}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!derivative\+\_\+activations@{derivative\+\_\+activations}}
+\index{derivative\+\_\+activations@{derivative\+\_\+activations}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations}{derivative_activations}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::derivative\+\_\+activations}\hypertarget{structNLibLayerFCSub_ad72bc3f17637f787c65e044f0b17d7f3}{}\label{structNLibLayerFCSub_ad72bc3f17637f787c65e044f0b17d7f3}
+
+
+vector containing the partial derivative with respect to the previous layer\textquotesingle{}s activations 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!error@{error}}
+\index{error@{error}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{error}{error}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::error}\hypertarget{structNLibLayerFCSub_a6d8acef939abb8e2d25ee4daa6495391}{}\label{structNLibLayerFCSub_a6d8acef939abb8e2d25ee4daa6495391}
+
+
+backpropagated error vector 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!gradient\+\_\+biases@{gradient\+\_\+biases}}
+\index{gradient\+\_\+biases@{gradient\+\_\+biases}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+biases}{gradient_biases}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::gradient\+\_\+biases}\hypertarget{structNLibLayerFCSub_a2e92a6494899b9d53fb126b653afd821}{}\label{structNLibLayerFCSub_a2e92a6494899b9d53fb126b653afd821}
+
+
+bias gradient 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!gradient\+\_\+weights@{gradient\+\_\+weights}}
+\index{gradient\+\_\+weights@{gradient\+\_\+weights}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+weights}{gradient_weights}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+matrix$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::gradient\+\_\+weights}\hypertarget{structNLibLayerFCSub_a43fbbdb1d875322aa61439d621300f96}{}\label{structNLibLayerFCSub_a43fbbdb1d875322aa61439d621300f96}
+
+
+weight gradient 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Sub\+::height}\hypertarget{structNLibLayerFCSub_aeea7b879e0e318a9e1f4b0cd4f341952}{}\label{structNLibLayerFCSub_aeea7b879e0e318a9e1f4b0cd4f341952}
+
+
+height of each feature map 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!io\+\_\+vector\+\_\+num@{io\+\_\+vector\+\_\+num}}
+\index{io\+\_\+vector\+\_\+num@{io\+\_\+vector\+\_\+num}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{io\+\_\+vector\+\_\+num}{io_vector_num}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Sub\+::io\+\_\+vector\+\_\+num}\hypertarget{structNLibLayerFCSub_abff213729f20acb12982bcc9f5a393be}{}\label{structNLibLayerFCSub_abff213729f20acb12982bcc9f5a393be}
+
+
+The number of currently used training samples. 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!io\+\_\+vectors@{io\+\_\+vectors}}
+\index{io\+\_\+vectors@{io\+\_\+vectors}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{io\+\_\+vectors}{io_vectors}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::io\+\_\+vectors}\hypertarget{structNLibLayerFCSub_a0b6292e90e64bec2d0c0b0cf4f8dff4e}{}\label{structNLibLayerFCSub_a0b6292e90e64bec2d0c0b0cf4f8dff4e}
+
+
+If the layer is used as an input/output layer, this array will contain input/desired output vectors. 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!output\+\_\+error\+\_\+func@{output\+\_\+error\+\_\+func}}
+\index{output\+\_\+error\+\_\+func@{output\+\_\+error\+\_\+func}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{output\+\_\+error\+\_\+func}{output_error_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda} N\+Lib\+Layer\+F\+C\+Sub\+::output\+\_\+error\+\_\+func}\hypertarget{structNLibLayerFCSub_ab2d3bad1f09f4a81e08220446a4f9f32}{}\label{structNLibLayerFCSub_ab2d3bad1f09f4a81e08220446a4f9f32}
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!regularization\+\_\+method@{regularization\+\_\+method}}
+\index{regularization\+\_\+method@{regularization\+\_\+method}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{regularization\+\_\+method}{regularization_method}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Regularization\+Method} N\+Lib\+Layer\+F\+C\+Sub\+::regularization\+\_\+method}\hypertarget{structNLibLayerFCSub_ad6c694061c0da9269c580b059a76cee3}{}\label{structNLibLayerFCSub_ad6c694061c0da9269c580b059a76cee3}
+
+
+regularization method 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!weighted\+\_\+sums@{weighted\+\_\+sums}}
+\index{weighted\+\_\+sums@{weighted\+\_\+sums}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{weighted\+\_\+sums}{weighted_sums}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+vector$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::weighted\+\_\+sums}\hypertarget{structNLibLayerFCSub_a9d4e007da2ebc274d4fbb44f9923efa1}{}\label{structNLibLayerFCSub_a9d4e007da2ebc274d4fbb44f9923efa1}
+
+
+weighted sum vector 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!weights@{weights}}
+\index{weights@{weights}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{weights}{weights}}]{\setlength{\rightskip}{0pt plus 5cm}gsl\+\_\+matrix$\ast$ N\+Lib\+Layer\+F\+C\+Sub\+::weights}\hypertarget{structNLibLayerFCSub_a16d8046449cd548663529bbbf064aa07}{}\label{structNLibLayerFCSub_a16d8046449cd548663529bbbf064aa07}
+
+
+weight matrix 
+
+\index{N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+F\+C\+Sub@{N\+Lib\+Layer\+F\+C\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+F\+C\+Sub\+::width}\hypertarget{structNLibLayerFCSub_a14e843636b21bdcf23134c10225057b7}{}\label{structNLibLayerFCSub_a14e843636b21bdcf23134c10225057b7}
+
+
+width of each feature map 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerFC_8c}{N\+Lib\+Layer\+F\+C.\+c}\end{DoxyCompactItemize}

@@ -1,0 +1,102 @@
+\hypertarget{structNLibLayerModuleMetaStore}{}\section{N\+Lib\+Layer\+Module\+Meta\+Store Struct Reference}
+\label{structNLibLayerModuleMetaStore}\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+
+
+A structure containing the metadata of a layer module.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+const char $\ast$ \hyperlink{structNLibLayerModuleMetaStore_ae8a919c4919ae81b8b703b184296a24f}{name}
+\begin{DoxyCompactList}\small\item\em String containing the module\textquotesingle{}s unique name. \end{DoxyCompactList}\item 
+const char $\ast$ \hyperlink{structNLibLayerModuleMetaStore_a35618783b712e02ac2f1bde2e889a715}{identifier}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerModuleMetaStore_a5b34021076f5624755ceea8204c6e80d}{id}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s unique ID. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibLayerModuleMetaStore_a05d43256eddc6027b1ae51c7716d7fec}{supports\+\_\+in}
+\begin{DoxyCompactList}\small\item\em true if the module can be used as an input layer. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibLayerModuleMetaStore_a342bad359151a18f6759c42710a143f7}{supports\+\_\+out}
+\begin{DoxyCompactList}\small\item\em true if the module can be used as an output layer. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibLayerModuleMetaStore_acf7891029a64ae5bbf4f1170c4155bae}{uses\+\_\+cuda}
+\begin{DoxyCompactList}\small\item\em true if the module uses C\+U\+DA. \end{DoxyCompactList}\item 
+void $\ast$ \hyperlink{structNLibLayerModuleMetaStore_a16c64d3250dc255d8b1bf345ef20a6b1}{dlhandle}
+\begin{DoxyCompactList}\small\item\em The P\+O\+S\+I\+X-\/dl-\/handle of the module. \end{DoxyCompactList}\item 
+\hyperlink{NLibModuleLoader_8h_a7bc636821369425ba6ca2074e6dcc2c0}{N\+Lib\+Layer\+Module\+Init\+Func} \hyperlink{structNLibLayerModuleMetaStore_a91fb902525e2df57280c94549da238c4}{init}
+\begin{DoxyCompactList}\small\item\em Pointer to the module\textquotesingle{}s constructor. \end{DoxyCompactList}\item 
+\hyperlink{NLibModuleLoader_8h_a2a90ddc078a14a45ddef2175a878b0d1}{N\+Lib\+Layer\+Module\+Xml\+Init\+Func} \hyperlink{structNLibLayerModuleMetaStore_a3d6f246b36c2d22140bbcebef6ecf6a4}{xml\+\_\+init}
+\begin{DoxyCompactList}\small\item\em Pointer to the module\textquotesingle{}s xml-\/constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+A structure containing the metadata of a layer module. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!dlhandle@{dlhandle}}
+\index{dlhandle@{dlhandle}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{dlhandle}{dlhandle}}]{\setlength{\rightskip}{0pt plus 5cm}void$\ast$ N\+Lib\+Layer\+Module\+Meta\+Store\+::dlhandle}\hypertarget{structNLibLayerModuleMetaStore_a16c64d3250dc255d8b1bf345ef20a6b1}{}\label{structNLibLayerModuleMetaStore_a16c64d3250dc255d8b1bf345ef20a6b1}
+
+
+The P\+O\+S\+I\+X-\/dl-\/handle of the module. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!id@{id}}
+\index{id@{id}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Module\+Meta\+Store\+::id}\hypertarget{structNLibLayerModuleMetaStore_a5b34021076f5624755ceea8204c6e80d}{}\label{structNLibLayerModuleMetaStore_a5b34021076f5624755ceea8204c6e80d}
+
+
+The module\textquotesingle{}s unique ID. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!identifier@{identifier}}
+\index{identifier@{identifier}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{identifier}{identifier}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Layer\+Module\+Meta\+Store\+::identifier}\hypertarget{structNLibLayerModuleMetaStore_a35618783b712e02ac2f1bde2e889a715}{}\label{structNLibLayerModuleMetaStore_a35618783b712e02ac2f1bde2e889a715}
+
+
+The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!init@{init}}
+\index{init@{init}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{init}{init}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Init\+Func} N\+Lib\+Layer\+Module\+Meta\+Store\+::init}\hypertarget{structNLibLayerModuleMetaStore_a91fb902525e2df57280c94549da238c4}{}\label{structNLibLayerModuleMetaStore_a91fb902525e2df57280c94549da238c4}
+
+
+Pointer to the module\textquotesingle{}s constructor. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!name@{name}}
+\index{name@{name}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{name}{name}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Layer\+Module\+Meta\+Store\+::name}\hypertarget{structNLibLayerModuleMetaStore_ae8a919c4919ae81b8b703b184296a24f}{}\label{structNLibLayerModuleMetaStore_ae8a919c4919ae81b8b703b184296a24f}
+
+
+String containing the module\textquotesingle{}s unique name. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!supports\+\_\+in@{supports\+\_\+in}}
+\index{supports\+\_\+in@{supports\+\_\+in}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{supports\+\_\+in}{supports_in}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Module\+Meta\+Store\+::supports\+\_\+in}\hypertarget{structNLibLayerModuleMetaStore_a05d43256eddc6027b1ae51c7716d7fec}{}\label{structNLibLayerModuleMetaStore_a05d43256eddc6027b1ae51c7716d7fec}
+
+
+true if the module can be used as an input layer. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!supports\+\_\+out@{supports\+\_\+out}}
+\index{supports\+\_\+out@{supports\+\_\+out}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{supports\+\_\+out}{supports_out}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Module\+Meta\+Store\+::supports\+\_\+out}\hypertarget{structNLibLayerModuleMetaStore_a342bad359151a18f6759c42710a143f7}{}\label{structNLibLayerModuleMetaStore_a342bad359151a18f6759c42710a143f7}
+
+
+true if the module can be used as an output layer. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!uses\+\_\+cuda@{uses\+\_\+cuda}}
+\index{uses\+\_\+cuda@{uses\+\_\+cuda}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{uses\+\_\+cuda}{uses_cuda}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Module\+Meta\+Store\+::uses\+\_\+cuda}\hypertarget{structNLibLayerModuleMetaStore_acf7891029a64ae5bbf4f1170c4155bae}{}\label{structNLibLayerModuleMetaStore_acf7891029a64ae5bbf4f1170c4155bae}
+
+
+true if the module uses C\+U\+DA. 
+
+\index{N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}!xml\+\_\+init@{xml\+\_\+init}}
+\index{xml\+\_\+init@{xml\+\_\+init}!N\+Lib\+Layer\+Module\+Meta\+Store@{N\+Lib\+Layer\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{xml\+\_\+init}{xml_init}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Xml\+Init\+Func} N\+Lib\+Layer\+Module\+Meta\+Store\+::xml\+\_\+init}\hypertarget{structNLibLayerModuleMetaStore_a3d6f246b36c2d22140bbcebef6ecf6a4}{}\label{structNLibLayerModuleMetaStore_a3d6f246b36c2d22140bbcebef6ecf6a4}
+
+
+Pointer to the module\textquotesingle{}s xml-\/constructor. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/\hyperlink{NLibModuleLoader_8c}{N\+Lib\+Module\+Loader.\+c}\end{DoxyCompactItemize}

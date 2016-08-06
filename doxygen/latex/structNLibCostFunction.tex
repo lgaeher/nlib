@@ -1,0 +1,63 @@
+\hypertarget{structNLibCostFunction}{}\section{N\+Lib\+Cost\+Function Struct Reference}
+\label{structNLibCostFunction}\index{N\+Lib\+Cost\+Function@{N\+Lib\+Cost\+Function}}
+
+
+Data structure for cost functions.  
+
+
+
+
+{\ttfamily \#include $<$N\+Lib\+Cost\+Function.\+h$>$}
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+void($\ast$ \hyperlink{structNLibCostFunction_a479601a8218298c426a4d8c94b91d546}{output\+\_\+layer\+\_\+error} )(gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$weighted\+\_\+sums, gsl\+\_\+vector $\ast$desired\+\_\+out, gsl\+\_\+vector $\ast$output, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, \hyperlink{structNLibActivationFunction}{N\+Lib\+Activation\+Function} $\ast$activation\+\_\+func)
+\begin{DoxyCompactList}\small\item\em Function that calculates the error in the network\textquotesingle{}s output layer. \end{DoxyCompactList}\item 
+\hyperlink{NLibCostFunction_8h_af33bc84b39d428e847eeb507c87f8abd}{N\+Lib\+Cost\+Function\+Type} \hyperlink{structNLibCostFunction_a1dc1dae84bfcda7ca2c92044f22a1c7a}{type}
+\begin{DoxyCompactList}\small\item\em Cost function type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure for cost functions. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Cost\+Function@{N\+Lib\+Cost\+Function}!output\+\_\+layer\+\_\+error@{output\+\_\+layer\+\_\+error}}
+\index{output\+\_\+layer\+\_\+error@{output\+\_\+layer\+\_\+error}!N\+Lib\+Cost\+Function@{N\+Lib\+Cost\+Function}}
+\subsubsection[{\texorpdfstring{output\+\_\+layer\+\_\+error}{output_layer_error}}]{\setlength{\rightskip}{0pt plus 5cm}void($\ast$ N\+Lib\+Cost\+Function\+::output\+\_\+layer\+\_\+error) (gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$weighted\+\_\+sums, gsl\+\_\+vector $\ast$desired\+\_\+out, gsl\+\_\+vector $\ast$output, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, {\bf N\+Lib\+Activation\+Function} $\ast$activation\+\_\+func)}\hypertarget{structNLibCostFunction_a479601a8218298c426a4d8c94b91d546}{}\label{structNLibCostFunction_a479601a8218298c426a4d8c94b91d546}
+
+
+Function that calculates the error in the network\textquotesingle{}s output layer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em activations} & gsl\+\_\+vector containing the output activations \\
+\hline
+{\em weighted\+\_\+sums} & gsl\+\_\+vector containing the ouput layer\textquotesingle{}s weghted sums \\
+\hline
+{\em desired\+\_\+out} & gsl\+\_\+vector containing the desired output \\
+\hline
+{\em output} & Already allocated gsl\+\_\+vector to which the output will be written \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+{\em activation\+\_\+func} & Pointer to the activation function \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Cost\+Function@{N\+Lib\+Cost\+Function}!type@{type}}
+\index{type@{type}!N\+Lib\+Cost\+Function@{N\+Lib\+Cost\+Function}}
+\subsubsection[{\texorpdfstring{type}{type}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Function\+Type} N\+Lib\+Cost\+Function\+::type}\hypertarget{structNLibCostFunction_a1dc1dae84bfcda7ca2c92044f22a1c7a}{}\label{structNLibCostFunction_a1dc1dae84bfcda7ca2c92044f22a1c7a}
+
+
+Cost function type. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\hyperlink{NLibCostFunction_8h}{N\+Lib\+Cost\+Function.\+h}\end{DoxyCompactItemize}

@@ -1,0 +1,280 @@
+\hypertarget{structNLibLayerConvCuSub}{}\section{N\+Lib\+Layer\+Conv\+Cu\+Sub Struct Reference}
+\label{structNLibLayerConvCuSub}\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+
+
+Private data structure containing the specific data of a convolutional C\+U\+DA layer.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+cudnn\+Handle\+\_\+t \hyperlink{structNLibLayerConvCuSub_a69383d2cedf017011ab6c062f7a0aa85}{cudnn\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+D\+N\+N-\/handle \end{DoxyCompactList}\item 
+cublas\+Handle\+\_\+t \hyperlink{structNLibLayerConvCuSub_aa86e12e7288bb27e992d93f29ca3bbca}{cublas\+\_\+handle}
+\begin{DoxyCompactList}\small\item\em cu\+B\+L\+A\+S-\/handle \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_a5a54448882976b411f8c639581064e1b}{weights\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to the weight matrix in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_aeb958e48fd92f17df5d8312b561d3915}{biases\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to the bias vector in device memory. \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_ac2d7a2bc3d5973b99ddde009667e2bb7}{tensor\+\_\+desc\+\_\+src}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s input \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_afe76d63d93812c46ad8ee153fa224fae}{tensor\+\_\+desc\+\_\+dst}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s output \end{DoxyCompactList}\item 
+cudnn\+Tensor\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_acb5de8beba0fe250ab2e5f1da5bbe90a}{tensor\+\_\+desc\+\_\+bias}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s bias \end{DoxyCompactList}\item 
+cudnn\+Filter\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_a054fd6d8d6f849bd1a15b677cdc3cabc}{filter\+\_\+desc}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN descriptor for the layer\textquotesingle{}s convolution filter \end{DoxyCompactList}\item 
+cudnn\+Convolution\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_a3e467dee2c69d4b2eb60dc582e4b9377}{conv\+\_\+desc}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN descriptor for the convolution \end{DoxyCompactList}\item 
+cudnn\+Activation\+Descriptor\+\_\+t \hyperlink{structNLibLayerConvCuSub_a42d563f315a1407272c6b42bc352fc88}{actv\+\_\+desc}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN descriptor for the layer\textquotesingle{}s activation function \end{DoxyCompactList}\item 
+cudnn\+Convolution\+Fwd\+Algo\+\_\+t \hyperlink{structNLibLayerConvCuSub_a0c9a3020907cca8676012ce1d1bbfce2}{conv\+\_\+fwd\+\_\+algo}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN algorithm for forward-\/convolution \end{DoxyCompactList}\item 
+cudnn\+Convolution\+Bwd\+Filter\+Algo\+\_\+t \hyperlink{structNLibLayerConvCuSub_ae2d0998d90e9e030868dc38f1585d95d}{conv\+\_\+bwd\+\_\+filter\+\_\+algo}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN algorithm for backward-\/convolution of the layer\textquotesingle{}s convolution filter \end{DoxyCompactList}\item 
+cudnn\+Convolution\+Bwd\+Data\+Algo\+\_\+t \hyperlink{structNLibLayerConvCuSub_a6f216789c78808ec274aba0f67cbf2d9}{conv\+\_\+bwd\+\_\+data\+\_\+algo}
+\begin{DoxyCompactList}\small\item\em cu\+D\+NN algorithm for backward-\/convolution of the layer\textquotesingle{}s activations \end{DoxyCompactList}\item 
+void $\ast$ \hyperlink{structNLibLayerConvCuSub_a0538ab0c76807c8d4581e1fc03e4e666}{workspace}
+\begin{DoxyCompactList}\small\item\em Pointer to cu\+D\+NN\textquotesingle{}s temporary workspace in device memory. \end{DoxyCompactList}\item 
+size\+\_\+t \hyperlink{structNLibLayerConvCuSub_aef4ff6e19f6783b4581259fa5cf2d6eb}{workspace\+\_\+size}
+\begin{DoxyCompactList}\small\item\em Size of the workspace in bytes. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_aad9314cc29bf1ab1af8bcedb31943122}{activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to the activation vector in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_a6b5ec1179138d90b273c9e4e00b44ee2}{convolutions\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to the weighted sums/convolution vector in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_ab7450e779af9264543d2344bf5ffb316}{activations\+\_\+host}
+\begin{DoxyCompactList}\small\item\em Pointer to the activation vector in host memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_a98bad870e104300b05df0f9913725af1}{error\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to a vector containing the bakpropagated error in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_a889a93117e7013df83b800372d33e144}{gradient\+\_\+weights\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to a matrix containing the backpropagated weight gradient in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_aba4e0cb0f32d8646d8e4a32a07953ac0}{gradient\+\_\+biases\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to a vector containing the backpropagated bias gradient in device memory. \end{DoxyCompactList}\item 
+D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$ \hyperlink{structNLibLayerConvCuSub_a477799d6aa1c2b109c4115cdc5b88526}{derivative\+\_\+activations\+\_\+device}
+\begin{DoxyCompactList}\small\item\em Pointer to a vector containing the backpropagated derivative with respect to the activations. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvCuSub_a3ea3ed4ec0f5c163888ce18e5410a1e6}{width}
+\begin{DoxyCompactList}\small\item\em Width of each feature map. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvCuSub_a2925aa5eb8c2a9fa973fbbdd2e1b8168}{height}
+\begin{DoxyCompactList}\small\item\em Height of each feature map. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvCuSub_a4808bd46f18ea86f3676e773a64eaeb1}{stride}
+\begin{DoxyCompactList}\small\item\em Stride (convolution) \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvCuSub_a160a1f0580c0c7f9ac8002fa0aff979f}{receptive\+\_\+field}
+\begin{DoxyCompactList}\small\item\em size of receptive field in x-\/ and y-\/direction \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibLayerConvCuSub_a4ca3db623b2feac470ffb4dad377b466}{activation\+\_\+id}
+\item 
+\hyperlink{NLibModuleLoader_8h_abfab60d0efd1056258c768f5c871103b}{N\+Lib\+Activation\+Module\+Func\+Cuda} \hyperlink{structNLibLayerConvCuSub_af57a3a5455e47a9dfa013273f433a43f}{activation\+\_\+func}
+\item 
+\hyperlink{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}{N\+Lib\+Activation\+Module\+Derivative\+Cuda} \hyperlink{structNLibLayerConvCuSub_ad623fc5d4705f987e4f9c50fc7b5a9ad}{activation\+\_\+derivative}
+\item 
+bool \hyperlink{structNLibLayerConvCuSub_a2422ceb833aec7caabc6183bf2cd4b46}{override\+\_\+activation\+\_\+func}
+\item 
+\hyperlink{NLibLayer_8h_a9e03cf1d2021a3ace54f421f2b5ae273}{N\+Lib\+Regularization\+Method} \hyperlink{structNLibLayerConvCuSub_ac9cc7108d9efac1fe8720165f15057d1}{regularization\+\_\+method}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Private data structure containing the specific data of a convolutional C\+U\+DA layer. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!activation\+\_\+derivative@{activation\+\_\+derivative}}
+\index{activation\+\_\+derivative@{activation\+\_\+derivative}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+derivative}{activation_derivative}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative\+Cuda} N\+Lib\+Layer\+Conv\+Cu\+Sub\+::activation\+\_\+derivative}\hypertarget{structNLibLayerConvCuSub_ad623fc5d4705f987e4f9c50fc7b5a9ad}{}\label{structNLibLayerConvCuSub_ad623fc5d4705f987e4f9c50fc7b5a9ad}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!activation\+\_\+func@{activation\+\_\+func}}
+\index{activation\+\_\+func@{activation\+\_\+func}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+func}{activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func\+Cuda} N\+Lib\+Layer\+Conv\+Cu\+Sub\+::activation\+\_\+func}\hypertarget{structNLibLayerConvCuSub_af57a3a5455e47a9dfa013273f433a43f}{}\label{structNLibLayerConvCuSub_af57a3a5455e47a9dfa013273f433a43f}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!activation\+\_\+id@{activation\+\_\+id}}
+\index{activation\+\_\+id@{activation\+\_\+id}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activation\+\_\+id}{activation_id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::activation\+\_\+id}\hypertarget{structNLibLayerConvCuSub_a4ca3db623b2feac470ffb4dad377b466}{}\label{structNLibLayerConvCuSub_a4ca3db623b2feac470ffb4dad377b466}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!activations\+\_\+device@{activations\+\_\+device}}
+\index{activations\+\_\+device@{activations\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+device}{activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::activations\+\_\+device}\hypertarget{structNLibLayerConvCuSub_aad9314cc29bf1ab1af8bcedb31943122}{}\label{structNLibLayerConvCuSub_aad9314cc29bf1ab1af8bcedb31943122}
+
+
+Pointer to the activation vector in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!activations\+\_\+host@{activations\+\_\+host}}
+\index{activations\+\_\+host@{activations\+\_\+host}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{activations\+\_\+host}{activations_host}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::activations\+\_\+host}\hypertarget{structNLibLayerConvCuSub_ab7450e779af9264543d2344bf5ffb316}{}\label{structNLibLayerConvCuSub_ab7450e779af9264543d2344bf5ffb316}
+
+
+Pointer to the activation vector in host memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!actv\+\_\+desc@{actv\+\_\+desc}}
+\index{actv\+\_\+desc@{actv\+\_\+desc}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{actv\+\_\+desc}{actv_desc}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Activation\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::actv\+\_\+desc}\hypertarget{structNLibLayerConvCuSub_a42d563f315a1407272c6b42bc352fc88}{}\label{structNLibLayerConvCuSub_a42d563f315a1407272c6b42bc352fc88}
+
+
+cu\+D\+NN descriptor for the layer\textquotesingle{}s activation function 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!biases\+\_\+device@{biases\+\_\+device}}
+\index{biases\+\_\+device@{biases\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{biases\+\_\+device}{biases_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::biases\+\_\+device}\hypertarget{structNLibLayerConvCuSub_aeb958e48fd92f17df5d8312b561d3915}{}\label{structNLibLayerConvCuSub_aeb958e48fd92f17df5d8312b561d3915}
+
+
+Pointer to the bias vector in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!conv\+\_\+bwd\+\_\+data\+\_\+algo@{conv\+\_\+bwd\+\_\+data\+\_\+algo}}
+\index{conv\+\_\+bwd\+\_\+data\+\_\+algo@{conv\+\_\+bwd\+\_\+data\+\_\+algo}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{conv\+\_\+bwd\+\_\+data\+\_\+algo}{conv_bwd_data_algo}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Convolution\+Bwd\+Data\+Algo\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::conv\+\_\+bwd\+\_\+data\+\_\+algo}\hypertarget{structNLibLayerConvCuSub_a6f216789c78808ec274aba0f67cbf2d9}{}\label{structNLibLayerConvCuSub_a6f216789c78808ec274aba0f67cbf2d9}
+
+
+cu\+D\+NN algorithm for backward-\/convolution of the layer\textquotesingle{}s activations 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!conv\+\_\+bwd\+\_\+filter\+\_\+algo@{conv\+\_\+bwd\+\_\+filter\+\_\+algo}}
+\index{conv\+\_\+bwd\+\_\+filter\+\_\+algo@{conv\+\_\+bwd\+\_\+filter\+\_\+algo}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{conv\+\_\+bwd\+\_\+filter\+\_\+algo}{conv_bwd_filter_algo}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Convolution\+Bwd\+Filter\+Algo\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::conv\+\_\+bwd\+\_\+filter\+\_\+algo}\hypertarget{structNLibLayerConvCuSub_ae2d0998d90e9e030868dc38f1585d95d}{}\label{structNLibLayerConvCuSub_ae2d0998d90e9e030868dc38f1585d95d}
+
+
+cu\+D\+NN algorithm for backward-\/convolution of the layer\textquotesingle{}s convolution filter 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!conv\+\_\+desc@{conv\+\_\+desc}}
+\index{conv\+\_\+desc@{conv\+\_\+desc}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{conv\+\_\+desc}{conv_desc}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Convolution\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::conv\+\_\+desc}\hypertarget{structNLibLayerConvCuSub_a3e467dee2c69d4b2eb60dc582e4b9377}{}\label{structNLibLayerConvCuSub_a3e467dee2c69d4b2eb60dc582e4b9377}
+
+
+cu\+D\+NN descriptor for the convolution 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!conv\+\_\+fwd\+\_\+algo@{conv\+\_\+fwd\+\_\+algo}}
+\index{conv\+\_\+fwd\+\_\+algo@{conv\+\_\+fwd\+\_\+algo}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{conv\+\_\+fwd\+\_\+algo}{conv_fwd_algo}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Convolution\+Fwd\+Algo\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::conv\+\_\+fwd\+\_\+algo}\hypertarget{structNLibLayerConvCuSub_a0c9a3020907cca8676012ce1d1bbfce2}{}\label{structNLibLayerConvCuSub_a0c9a3020907cca8676012ce1d1bbfce2}
+
+
+cu\+D\+NN algorithm for forward-\/convolution 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!convolutions\+\_\+device@{convolutions\+\_\+device}}
+\index{convolutions\+\_\+device@{convolutions\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{convolutions\+\_\+device}{convolutions_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::convolutions\+\_\+device}\hypertarget{structNLibLayerConvCuSub_a6b5ec1179138d90b273c9e4e00b44ee2}{}\label{structNLibLayerConvCuSub_a6b5ec1179138d90b273c9e4e00b44ee2}
+
+
+Pointer to the weighted sums/convolution vector in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!cublas\+\_\+handle@{cublas\+\_\+handle}}
+\index{cublas\+\_\+handle@{cublas\+\_\+handle}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cublas\+\_\+handle}{cublas_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cublas\+Handle\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::cublas\+\_\+handle}\hypertarget{structNLibLayerConvCuSub_aa86e12e7288bb27e992d93f29ca3bbca}{}\label{structNLibLayerConvCuSub_aa86e12e7288bb27e992d93f29ca3bbca}
+
+
+cu\+B\+L\+A\+S-\/handle 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!cudnn\+\_\+handle@{cudnn\+\_\+handle}}
+\index{cudnn\+\_\+handle@{cudnn\+\_\+handle}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{cudnn\+\_\+handle}{cudnn_handle}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Handle\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::cudnn\+\_\+handle}\hypertarget{structNLibLayerConvCuSub_a69383d2cedf017011ab6c062f7a0aa85}{}\label{structNLibLayerConvCuSub_a69383d2cedf017011ab6c062f7a0aa85}
+
+
+cu\+D\+N\+N-\/handle 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}}
+\index{derivative\+\_\+activations\+\_\+device@{derivative\+\_\+activations\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{derivative\+\_\+activations\+\_\+device}{derivative_activations_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::derivative\+\_\+activations\+\_\+device}\hypertarget{structNLibLayerConvCuSub_a477799d6aa1c2b109c4115cdc5b88526}{}\label{structNLibLayerConvCuSub_a477799d6aa1c2b109c4115cdc5b88526}
+
+
+Pointer to a vector containing the backpropagated derivative with respect to the activations. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!error\+\_\+device@{error\+\_\+device}}
+\index{error\+\_\+device@{error\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{error\+\_\+device}{error_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::error\+\_\+device}\hypertarget{structNLibLayerConvCuSub_a98bad870e104300b05df0f9913725af1}{}\label{structNLibLayerConvCuSub_a98bad870e104300b05df0f9913725af1}
+
+
+Pointer to a vector containing the bakpropagated error in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!filter\+\_\+desc@{filter\+\_\+desc}}
+\index{filter\+\_\+desc@{filter\+\_\+desc}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{filter\+\_\+desc}{filter_desc}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Filter\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::filter\+\_\+desc}\hypertarget{structNLibLayerConvCuSub_a054fd6d8d6f849bd1a15b677cdc3cabc}{}\label{structNLibLayerConvCuSub_a054fd6d8d6f849bd1a15b677cdc3cabc}
+
+
+cu\+D\+NN descriptor for the layer\textquotesingle{}s convolution filter 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!gradient\+\_\+biases\+\_\+device@{gradient\+\_\+biases\+\_\+device}}
+\index{gradient\+\_\+biases\+\_\+device@{gradient\+\_\+biases\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+biases\+\_\+device}{gradient_biases_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::gradient\+\_\+biases\+\_\+device}\hypertarget{structNLibLayerConvCuSub_aba4e0cb0f32d8646d8e4a32a07953ac0}{}\label{structNLibLayerConvCuSub_aba4e0cb0f32d8646d8e4a32a07953ac0}
+
+
+Pointer to a vector containing the backpropagated bias gradient in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!gradient\+\_\+weights\+\_\+device@{gradient\+\_\+weights\+\_\+device}}
+\index{gradient\+\_\+weights\+\_\+device@{gradient\+\_\+weights\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{gradient\+\_\+weights\+\_\+device}{gradient_weights_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::gradient\+\_\+weights\+\_\+device}\hypertarget{structNLibLayerConvCuSub_a889a93117e7013df83b800372d33e144}{}\label{structNLibLayerConvCuSub_a889a93117e7013df83b800372d33e144}
+
+
+Pointer to a matrix containing the backpropagated weight gradient in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!height@{height}}
+\index{height@{height}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{height}{height}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::height}\hypertarget{structNLibLayerConvCuSub_a2925aa5eb8c2a9fa973fbbdd2e1b8168}{}\label{structNLibLayerConvCuSub_a2925aa5eb8c2a9fa973fbbdd2e1b8168}
+
+
+Height of each feature map. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!override\+\_\+activation\+\_\+func@{override\+\_\+activation\+\_\+func}}
+\index{override\+\_\+activation\+\_\+func@{override\+\_\+activation\+\_\+func}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{override\+\_\+activation\+\_\+func}{override_activation_func}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Layer\+Conv\+Cu\+Sub\+::override\+\_\+activation\+\_\+func}\hypertarget{structNLibLayerConvCuSub_a2422ceb833aec7caabc6183bf2cd4b46}{}\label{structNLibLayerConvCuSub_a2422ceb833aec7caabc6183bf2cd4b46}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!receptive\+\_\+field@{receptive\+\_\+field}}
+\index{receptive\+\_\+field@{receptive\+\_\+field}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{receptive\+\_\+field}{receptive_field}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::receptive\+\_\+field}\hypertarget{structNLibLayerConvCuSub_a160a1f0580c0c7f9ac8002fa0aff979f}{}\label{structNLibLayerConvCuSub_a160a1f0580c0c7f9ac8002fa0aff979f}
+
+
+size of receptive field in x-\/ and y-\/direction 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!regularization\+\_\+method@{regularization\+\_\+method}}
+\index{regularization\+\_\+method@{regularization\+\_\+method}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{regularization\+\_\+method}{regularization_method}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Regularization\+Method} N\+Lib\+Layer\+Conv\+Cu\+Sub\+::regularization\+\_\+method}\hypertarget{structNLibLayerConvCuSub_ac9cc7108d9efac1fe8720165f15057d1}{}\label{structNLibLayerConvCuSub_ac9cc7108d9efac1fe8720165f15057d1}
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!stride@{stride}}
+\index{stride@{stride}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{stride}{stride}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::stride}\hypertarget{structNLibLayerConvCuSub_a4808bd46f18ea86f3676e773a64eaeb1}{}\label{structNLibLayerConvCuSub_a4808bd46f18ea86f3676e773a64eaeb1}
+
+
+Stride (convolution) 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!tensor\+\_\+desc\+\_\+bias@{tensor\+\_\+desc\+\_\+bias}}
+\index{tensor\+\_\+desc\+\_\+bias@{tensor\+\_\+desc\+\_\+bias}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+bias}{tensor_desc_bias}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+bias}\hypertarget{structNLibLayerConvCuSub_acb5de8beba0fe250ab2e5f1da5bbe90a}{}\label{structNLibLayerConvCuSub_acb5de8beba0fe250ab2e5f1da5bbe90a}
+
+
+cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s bias 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}}
+\index{tensor\+\_\+desc\+\_\+dst@{tensor\+\_\+desc\+\_\+dst}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+dst}{tensor_desc_dst}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+dst}\hypertarget{structNLibLayerConvCuSub_afe76d63d93812c46ad8ee153fa224fae}{}\label{structNLibLayerConvCuSub_afe76d63d93812c46ad8ee153fa224fae}
+
+
+cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s output 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!tensor\+\_\+desc\+\_\+src@{tensor\+\_\+desc\+\_\+src}}
+\index{tensor\+\_\+desc\+\_\+src@{tensor\+\_\+desc\+\_\+src}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{tensor\+\_\+desc\+\_\+src}{tensor_desc_src}}]{\setlength{\rightskip}{0pt plus 5cm}cudnn\+Tensor\+Descriptor\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::tensor\+\_\+desc\+\_\+src}\hypertarget{structNLibLayerConvCuSub_ac2d7a2bc3d5973b99ddde009667e2bb7}{}\label{structNLibLayerConvCuSub_ac2d7a2bc3d5973b99ddde009667e2bb7}
+
+
+cu\+D\+NN tensor descriptor for the layer\textquotesingle{}s input 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!weights\+\_\+device@{weights\+\_\+device}}
+\index{weights\+\_\+device@{weights\+\_\+device}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{weights\+\_\+device}{weights_device}}]{\setlength{\rightskip}{0pt plus 5cm}D\+A\+T\+A\+\_\+\+T\+Y\+PE$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::weights\+\_\+device}\hypertarget{structNLibLayerConvCuSub_a5a54448882976b411f8c639581064e1b}{}\label{structNLibLayerConvCuSub_a5a54448882976b411f8c639581064e1b}
+
+
+Pointer to the weight matrix in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!width@{width}}
+\index{width@{width}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{width}{width}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::width}\hypertarget{structNLibLayerConvCuSub_a3ea3ed4ec0f5c163888ce18e5410a1e6}{}\label{structNLibLayerConvCuSub_a3ea3ed4ec0f5c163888ce18e5410a1e6}
+
+
+Width of each feature map. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!workspace@{workspace}}
+\index{workspace@{workspace}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{workspace}{workspace}}]{\setlength{\rightskip}{0pt plus 5cm}void$\ast$ N\+Lib\+Layer\+Conv\+Cu\+Sub\+::workspace}\hypertarget{structNLibLayerConvCuSub_a0538ab0c76807c8d4581e1fc03e4e666}{}\label{structNLibLayerConvCuSub_a0538ab0c76807c8d4581e1fc03e4e666}
+
+
+Pointer to cu\+D\+NN\textquotesingle{}s temporary workspace in device memory. 
+
+\index{N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}!workspace\+\_\+size@{workspace\+\_\+size}}
+\index{workspace\+\_\+size@{workspace\+\_\+size}!N\+Lib\+Layer\+Conv\+Cu\+Sub@{N\+Lib\+Layer\+Conv\+Cu\+Sub}}
+\subsubsection[{\texorpdfstring{workspace\+\_\+size}{workspace_size}}]{\setlength{\rightskip}{0pt plus 5cm}size\+\_\+t N\+Lib\+Layer\+Conv\+Cu\+Sub\+::workspace\+\_\+size}\hypertarget{structNLibLayerConvCuSub_aef4ff6e19f6783b4581259fa5cf2d6eb}{}\label{structNLibLayerConvCuSub_aef4ff6e19f6783b4581259fa5cf2d6eb}
+
+
+Size of the workspace in bytes. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/modules/\hyperlink{NLibLayerConvCu_8c}{N\+Lib\+Layer\+Conv\+Cu.\+c}\end{DoxyCompactItemize}

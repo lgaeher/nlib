@@ -1,0 +1,71 @@
+\hypertarget{structNLibCostModuleMetaStore}{}\section{N\+Lib\+Cost\+Module\+Meta\+Store Struct Reference}
+\label{structNLibCostModuleMetaStore}\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+
+
+A structure containing the metadata of a cost module.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+const char $\ast$ \hyperlink{structNLibCostModuleMetaStore_a3c4c9ab82e9ce971cb632c9db1f4ad7f}{name}
+\begin{DoxyCompactList}\small\item\em String containing the module\textquotesingle{}s unique name. \end{DoxyCompactList}\item 
+const char $\ast$ \hyperlink{structNLibCostModuleMetaStore_a0c266435eca489a6e17ec4faac18f3d6}{identifier}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibCostModuleMetaStore_ac87ab5ca512494b5bd7bd33ba8b0afc4}{id}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s unique ID. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibCostModuleMetaStore_a3c52f975fd257c39f38b4582b4684ca2}{uses\+\_\+cuda}
+\begin{DoxyCompactList}\small\item\em true if the module uses C\+U\+DA. \end{DoxyCompactList}\item 
+void $\ast$ \hyperlink{structNLibCostModuleMetaStore_ad08111357f52dfd8558ce6015814e956}{dlhandle}
+\begin{DoxyCompactList}\small\item\em The P\+O\+S\+I\+X-\/dl-\/handle of the module. \end{DoxyCompactList}\item 
+\hyperlink{unionNLibCostModuleOutputError}{N\+Lib\+Cost\+Module\+Output\+Error} \hyperlink{structNLibCostModuleMetaStore_a2f8269d1ac5885b838ddff7c6e4bf1aa}{output\+\_\+error}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+A structure containing the metadata of a cost module. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!dlhandle@{dlhandle}}
+\index{dlhandle@{dlhandle}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{dlhandle}{dlhandle}}]{\setlength{\rightskip}{0pt plus 5cm}void$\ast$ N\+Lib\+Cost\+Module\+Meta\+Store\+::dlhandle}\hypertarget{structNLibCostModuleMetaStore_ad08111357f52dfd8558ce6015814e956}{}\label{structNLibCostModuleMetaStore_ad08111357f52dfd8558ce6015814e956}
+
+
+The P\+O\+S\+I\+X-\/dl-\/handle of the module. 
+
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!id@{id}}
+\index{id@{id}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Cost\+Module\+Meta\+Store\+::id}\hypertarget{structNLibCostModuleMetaStore_ac87ab5ca512494b5bd7bd33ba8b0afc4}{}\label{structNLibCostModuleMetaStore_ac87ab5ca512494b5bd7bd33ba8b0afc4}
+
+
+The module\textquotesingle{}s unique ID. 
+
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!identifier@{identifier}}
+\index{identifier@{identifier}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{identifier}{identifier}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Cost\+Module\+Meta\+Store\+::identifier}\hypertarget{structNLibCostModuleMetaStore_a0c266435eca489a6e17ec4faac18f3d6}{}\label{structNLibCostModuleMetaStore_a0c266435eca489a6e17ec4faac18f3d6}
+
+
+The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. 
+
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!name@{name}}
+\index{name@{name}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{name}{name}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Cost\+Module\+Meta\+Store\+::name}\hypertarget{structNLibCostModuleMetaStore_a3c4c9ab82e9ce971cb632c9db1f4ad7f}{}\label{structNLibCostModuleMetaStore_a3c4c9ab82e9ce971cb632c9db1f4ad7f}
+
+
+String containing the module\textquotesingle{}s unique name. 
+
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!output\+\_\+error@{output\+\_\+error}}
+\index{output\+\_\+error@{output\+\_\+error}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{output\+\_\+error}{output_error}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Module\+Output\+Error} N\+Lib\+Cost\+Module\+Meta\+Store\+::output\+\_\+error}\hypertarget{structNLibCostModuleMetaStore_a2f8269d1ac5885b838ddff7c6e4bf1aa}{}\label{structNLibCostModuleMetaStore_a2f8269d1ac5885b838ddff7c6e4bf1aa}
+\index{N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}!uses\+\_\+cuda@{uses\+\_\+cuda}}
+\index{uses\+\_\+cuda@{uses\+\_\+cuda}!N\+Lib\+Cost\+Module\+Meta\+Store@{N\+Lib\+Cost\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{uses\+\_\+cuda}{uses_cuda}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Cost\+Module\+Meta\+Store\+::uses\+\_\+cuda}\hypertarget{structNLibCostModuleMetaStore_a3c52f975fd257c39f38b4582b4684ca2}{}\label{structNLibCostModuleMetaStore_a3c52f975fd257c39f38b4582b4684ca2}
+
+
+true if the module uses C\+U\+DA. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/\hyperlink{NLibModuleLoader_8c}{N\+Lib\+Module\+Loader.\+c}\end{DoxyCompactItemize}

@@ -1,0 +1,298 @@
+\hypertarget{NLibDataset_8h}{}\section{include/\+N\+Lib\+Dataset.h File Reference}
+\label{NLibDataset_8h}\index{include/\+N\+Lib\+Dataset.\+h@{include/\+N\+Lib\+Dataset.\+h}}
+
+
+An \hyperlink{structNLibDataset}{N\+Lib\+Dataset} stores training data needed for supervised learning.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{structNLibDataset}{N\+Lib\+Dataset}
+\begin{DoxyCompactList}\small\item\em Data structure of an \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \end{DoxyCompactList}\item 
+struct \hyperlink{structNLibDatasetPrivate}{N\+Lib\+Dataset\+Private}
+\begin{DoxyCompactList}\small\item\em Data structure containing the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}\textquotesingle{}s private data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$ \hyperlink{NLibDataset_8h_a9fd11744e210933d9cc627e4fd597e43}{nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files} (const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Loads an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} from a pair of I\+D\+X-\/files. \end{DoxyCompactList}\item 
+bool \hyperlink{NLibDataset_8h_a86c17466854c356604d2074bd59b1e0e}{nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self, const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Writes an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} to a pair of I\+D\+X-\/files (i.\+e. M\+N\+I\+S\+T-\/database). \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibDataset_8h_a6bc15ede0dca1960bb150a71ab507b6c}{nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the number of elements. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibDataset_8h_a9262301209560781651dd33610c4f30c}{nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the number of labels (output vector size). \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibDataset_8h_ac944a1dc2e05abdf77182d50c0d35d34}{nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the size of the input vectors. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibDataset_8h_a08c6410a03f8a6ab7688ccdb9b031191}{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the virtual width of the dataset\textquotesingle{}s inputs if projected in 2\+D-\/space. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibDataset_8h_a693d829cf59f0e2c1525008633cb4347}{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Returns the virtual height of the dataset\textquotesingle{}s inputs if projected in 2\+D-\/space. \end{DoxyCompactList}\item 
+void \hyperlink{NLibDataset_8h_aaaae8526852dc37102de9f8a3daa26b3}{nlib\+\_\+dataset\+\_\+free} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self)
+\begin{DoxyCompactList}\small\item\em Frees the memory taken up by an \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ \hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$ \hyperlink{NLibDataset_8h_ac64f14ea2261edea088881cbcaf21bd7}{nlib\+\_\+dataset\+\_\+new} (uint\+\_\+fast32\+\_\+t label\+\_\+number, uint\+\_\+fast32\+\_\+t vwidth, uint\+\_\+fast32\+\_\+t vheight)
+\begin{DoxyCompactList}\small\item\em Creates a new and empty \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \end{DoxyCompactList}\item 
+void \hyperlink{NLibDataset_8h_aaa81272a634b90dc57f85e1c65c39948}{nlib\+\_\+dataset\+\_\+append} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self, gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$desired\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Appends a pair of input-\/ and desired output-\/vectors to the dataset. \end{DoxyCompactList}\item 
+void \hyperlink{NLibDataset_8h_ac46b56a17b863ed79da1e4dd05621ef0}{nlib\+\_\+dataset\+\_\+append\+\_\+array} (\hyperlink{structNLibDataset}{N\+Lib\+Dataset} $\ast$self, uint\+\_\+fast32\+\_\+t number\+\_\+of\+\_\+elements, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t $\ast$labels)
+\begin{DoxyCompactList}\small\item\em Appends an array of labeled vectors to the dataset. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+An \hyperlink{structNLibDataset}{N\+Lib\+Dataset} stores training data needed for supervised learning. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+13/05/2016
+\end{DoxyDate}
+An \hyperlink{structNLibDataset}{N\+Lib\+Dataset} stores multiple Datasets consisting of input and desired output. Data is stored in 1-\/dimensional vectors, but input can be mapped to 2\+D-\/space (virtual\+\_\+width and virtual\+\_\+height). \hyperlink{structNLibDataset}{N\+Lib\+Dataset} was originally designed to store grayscale images (i.\+e. M\+N\+I\+S\+T-\/database), but it can be used for other forms of data, too. 
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+append@{nlib\+\_\+dataset\+\_\+append}}
+\index{nlib\+\_\+dataset\+\_\+append@{nlib\+\_\+dataset\+\_\+append}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+append(\+N\+Lib\+Dataset $\ast$self, gsl\+\_\+vector $\ast$in, gsl\+\_\+vector $\ast$desired\+\_\+out)}{nlib_dataset_append(NLibDataset *self, gsl_vector *in, gsl_vector *desired_out)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+dataset\+\_\+append (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self, }
+\item[{gsl\+\_\+vector $\ast$}]{in, }
+\item[{gsl\+\_\+vector $\ast$}]{desired\+\_\+out}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_aaa81272a634b90dc57f85e1c65c39948}{}\label{NLibDataset_8h_aaa81272a634b90dc57f85e1c65c39948}
+
+
+Appends a pair of input-\/ and desired output-\/vectors to the dataset. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+{\em in} & Input vector, will be copied internally. \\
+\hline
+{\em desired\+\_\+out} & Desired output vector, will be copied internally. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+append\+\_\+array@{nlib\+\_\+dataset\+\_\+append\+\_\+array}}
+\index{nlib\+\_\+dataset\+\_\+append\+\_\+array@{nlib\+\_\+dataset\+\_\+append\+\_\+array}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+append\+\_\+array(\+N\+Lib\+Dataset $\ast$self, uint\+\_\+fast32\+\_\+t number\+\_\+of\+\_\+elements, gsl\+\_\+vector $\ast$$\ast$data, uint\+\_\+fast32\+\_\+t $\ast$labels)}{nlib_dataset_append_array(NLibDataset *self, uint_fast32_t number_of_elements, gsl_vector **data, uint_fast32_t *labels)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+dataset\+\_\+append\+\_\+array (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self, }
+\item[{uint\+\_\+fast32\+\_\+t}]{number\+\_\+of\+\_\+elements, }
+\item[{gsl\+\_\+vector $\ast$$\ast$}]{data, }
+\item[{uint\+\_\+fast32\+\_\+t $\ast$}]{labels}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_ac46b56a17b863ed79da1e4dd05621ef0}{}\label{NLibDataset_8h_ac46b56a17b863ed79da1e4dd05621ef0}
+
+
+Appends an array of labeled vectors to the dataset. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+{\em number\+\_\+of\+\_\+elements} & Number of elements to append. \\
+\hline
+{\em data} & An array of pointers to gsl\+\_\+vectors. The vectors will be copied internally. \\
+\hline
+{\em labels} & An array of unsigned char-\/labels for the vectors. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+free@{nlib\+\_\+dataset\+\_\+free}}
+\index{nlib\+\_\+dataset\+\_\+free@{nlib\+\_\+dataset\+\_\+free}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+free(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_free(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+dataset\+\_\+free (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_aaaae8526852dc37102de9f8a3daa26b3}{}\label{NLibDataset_8h_aaaae8526852dc37102de9f8a3daa26b3}
+
+
+Frees the memory taken up by an \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number@{nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number}}
+\index{nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number@{nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_get_element_number(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+dataset\+\_\+get\+\_\+element\+\_\+number (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibDataset_8h_a6bc15ede0dca1960bb150a71ab507b6c}{}\label{NLibDataset_8h_a6bc15ede0dca1960bb150a71ab507b6c}
+
+
+Returns the number of elements. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of elements 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size@{nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size}}
+\index{nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size@{nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_get_input_size(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+dataset\+\_\+get\+\_\+input\+\_\+size (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibDataset_8h_ac944a1dc2e05abdf77182d50c0d35d34}{}\label{NLibDataset_8h_ac944a1dc2e05abdf77182d50c0d35d34}
+
+
+Returns the size of the input vectors. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Size of the input vectors. 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number@{nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number}}
+\index{nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number@{nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_get_label_number(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+dataset\+\_\+get\+\_\+label\+\_\+number (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibDataset_8h_a9262301209560781651dd33610c4f30c}{}\label{NLibDataset_8h_a9262301209560781651dd33610c4f30c}
+
+
+Returns the number of labels (output vector size). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of Labels (output vector size). 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height@{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height}}
+\index{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height@{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_get_virtual_height(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+height (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibDataset_8h_a693d829cf59f0e2c1525008633cb4347}{}\label{NLibDataset_8h_a693d829cf59f0e2c1525008633cb4347}
+
+
+Returns the virtual height of the dataset\textquotesingle{}s inputs if projected in 2\+D-\/space. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Virtual height of the dataset\textquotesingle{}s input. 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width@{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width}}
+\index{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width@{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width(\+N\+Lib\+Dataset $\ast$self)}{nlib_dataset_get_virtual_width(NLibDataset *self)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+dataset\+\_\+get\+\_\+virtual\+\_\+width (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{NLibDataset_8h_a08c6410a03f8a6ab7688ccdb9b031191}{}\label{NLibDataset_8h_a08c6410a03f8a6ab7688ccdb9b031191}
+
+
+Returns the virtual width of the dataset\textquotesingle{}s inputs if projected in 2\+D-\/space. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em self} & A pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Virtual width of the dataset\textquotesingle{}s input. 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+new@{nlib\+\_\+dataset\+\_\+new}}
+\index{nlib\+\_\+dataset\+\_\+new@{nlib\+\_\+dataset\+\_\+new}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+new(uint\+\_\+fast32\+\_\+t label\+\_\+number, uint\+\_\+fast32\+\_\+t vwidth, uint\+\_\+fast32\+\_\+t vheight)}{nlib_dataset_new(uint_fast32_t label_number, uint_fast32_t vwidth, uint_fast32_t vheight)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Dataset}$\ast$ nlib\+\_\+dataset\+\_\+new (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{label\+\_\+number, }
+\item[{uint\+\_\+fast32\+\_\+t}]{vwidth, }
+\item[{uint\+\_\+fast32\+\_\+t}]{vheight}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_ac64f14ea2261edea088881cbcaf21bd7}{}\label{NLibDataset_8h_ac64f14ea2261edea088881cbcaf21bd7}
+
+
+Creates a new and empty \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em label\+\_\+number} & Number of possible output labels \\
+\hline
+{\em vwidth} & Number of input values in x-\/direction (2\+D-\/space). \\
+\hline
+{\em vheight} & Number of input values in y-\/direction (2\+D-\/space). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated \hyperlink{structNLibDataset}{N\+Lib\+Dataset} which should be freed with \hyperlink{NLibDataset_8h_aaaae8526852dc37102de9f8a3daa26b3}{nlib\+\_\+dataset\+\_\+free()}. 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files@{nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files}}
+\index{nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files@{nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files(const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, G\+Error $\ast$$\ast$error)}{nlib_dataset_new_from_idx_files(const char *image_filename, const char *label_filename, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}\+\_\+\+\_\+attribute\+\_\+warn\+\_\+unused\+\_\+result\+\_\+\+\_\+ {\bf N\+Lib\+Dataset}$\ast$ nlib\+\_\+dataset\+\_\+new\+\_\+from\+\_\+idx\+\_\+files (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{image\+\_\+filename, }
+\item[{const char $\ast$}]{label\+\_\+filename, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_a9fd11744e210933d9cc627e4fd597e43}{}\label{NLibDataset_8h_a9fd11744e210933d9cc627e4fd597e43}
+
+
+Loads an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} from a pair of I\+D\+X-\/files. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em image\+\_\+filename} & N\+U\+L\+L-\/terminated string containing the path to the image file. \\
+\hline
+{\em label\+\_\+filename} & N\+U\+L\+L-\/terminated string containing the path to the label file. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A newly allocated \hyperlink{structNLibDataset}{N\+Lib\+Dataset} that should be freed with \hyperlink{NLibDataset_8h_aaaae8526852dc37102de9f8a3daa26b3}{nlib\+\_\+dataset\+\_\+free()} after usage. 
+\end{DoxyReturn}
+\index{N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}!nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files@{nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files}}
+\index{nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files@{nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files}!N\+Lib\+Dataset.\+h@{N\+Lib\+Dataset.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files(\+N\+Lib\+Dataset $\ast$self, const char $\ast$image\+\_\+filename, const char $\ast$label\+\_\+filename, G\+Error $\ast$$\ast$error)}{nlib_dataset_write_to_idx_files(NLibDataset *self, const char *image_filename, const char *label_filename, GError **error)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+dataset\+\_\+write\+\_\+to\+\_\+idx\+\_\+files (
+\begin{DoxyParamCaption}
+\item[{{\bf N\+Lib\+Dataset} $\ast$}]{self, }
+\item[{const char $\ast$}]{image\+\_\+filename, }
+\item[{const char $\ast$}]{label\+\_\+filename, }
+\item[{G\+Error $\ast$$\ast$}]{error}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibDataset_8h_a86c17466854c356604d2074bd59b1e0e}{}\label{NLibDataset_8h_a86c17466854c356604d2074bd59b1e0e}
+
+
+Writes an \hyperlink{structNLibDataset}{N\+Lib\+Dataset} to a pair of I\+D\+X-\/files (i.\+e. M\+N\+I\+S\+T-\/database). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Pointer to the \hyperlink{structNLibDataset}{N\+Lib\+Dataset}. \\
+\hline
+{\em image\+\_\+filename} & N\+U\+L\+L-\/terminated string containing the path to the image file. \\
+\hline
+{\em label\+\_\+filename} & N\+U\+L\+L-\/terminated string containing the path to the label file. \\
+\hline
+{\em error} & Pointer to a N\+U\+L\+L-\/initialized G\+Error, or N\+U\+LL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true on success, false otherwise. 
+\end{DoxyReturn}

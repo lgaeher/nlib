@@ -1,0 +1,62 @@
+\hypertarget{NLibQuadraticCostCuda_8h}{}\section{include/\+N\+Lib\+Quadratic\+Cost\+Cuda.h File Reference}
+\label{NLibQuadraticCostCuda_8h}\index{include/\+N\+Lib\+Quadratic\+Cost\+Cuda.\+h@{include/\+N\+Lib\+Quadratic\+Cost\+Cuda.\+h}}
+
+
+This class provides a C\+U\+D\+A-\/implementation of the Quadratic cost function.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \hyperlink{NLibQuadraticCostCuda_8h_ae40731cdd8ab40bdc7bd79f25a9672f8}{nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda} (cublas\+Handle\+\_\+t cublas\+\_\+handle, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$activations, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$desired\+\_\+output, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$error\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Calculates the output error with the Quadratic\+Cost-\/function/\+M\+SE. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+This class provides a C\+U\+D\+A-\/implementation of the Quadratic cost function. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+01/06/2016
+\end{DoxyDate}
+Currently, this only works with Sigmoid and Softmax output layers. 
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Quadratic\+Cost\+Cuda.\+h@{N\+Lib\+Quadratic\+Cost\+Cuda.\+h}!nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda@{nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda}}
+\index{nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda@{nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda}!N\+Lib\+Quadratic\+Cost\+Cuda.\+h@{N\+Lib\+Quadratic\+Cost\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda(cublas\+Handle\+\_\+t cublas\+\_\+handle, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$activations, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$desired\+\_\+output, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$error\+\_\+out)}{nlib_quadratic_cost_output_error_cuda(cublasHandle_t cublas_handle, unsigned int batch_size, unsigned int neuron_num, DATA_TYPE *activations, DATA_TYPE *desired_output, DATA_TYPE *error_out)}}]{\setlength{\rightskip}{0pt plus 5cm}bool nlib\+\_\+quadratic\+\_\+cost\+\_\+output\+\_\+error\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{cublas\+Handle\+\_\+t}]{cublas\+\_\+handle, }
+\item[{unsigned int}]{batch\+\_\+size, }
+\item[{unsigned int}]{neuron\+\_\+num, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{activations, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{desired\+\_\+output, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{error\+\_\+out}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibQuadraticCostCuda_8h_ae40731cdd8ab40bdc7bd79f25a9672f8}{}\label{NLibQuadraticCostCuda_8h_ae40731cdd8ab40bdc7bd79f25a9672f8}
+
+
+Calculates the output error with the Quadratic\+Cost-\/function/\+M\+SE. 
+
+Currently, this only works with Sigmoid-\//\+Softmax-\/output layers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cublas\+\_\+handle} & cu\+B\+L\+A\+S-\/handle which the operation shall use. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of output neurons. \\
+\hline
+{\em activations} & Pointer to the output activation vector in device memory. \\
+\hline
+{\em desired\+\_\+output} & Pointer to the desired output vector in device memory. \\
+\hline
+{\em error\+\_\+out} & Pointer to the output vector in device memory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the operation was successful, false otherwise. 
+\end{DoxyReturn}

@@ -1,0 +1,412 @@
+\hypertarget{NLibModuleLoader_8h}{}\section{include/\+N\+Lib\+Module\+Loader.h File Reference}
+\label{NLibModuleLoader_8h}\index{include/\+N\+Lib\+Module\+Loader.\+h@{include/\+N\+Lib\+Module\+Loader.\+h}}
+
+
+The N\+Lib\+Module\+Loader is responsible for loading N\+Lib-\/modules at runtime and managing them.  
+
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+union \hyperlink{unionNLibActivationModuleFunc}{N\+Lib\+Activation\+Module\+Func}
+\item 
+union \hyperlink{unionNLibActivationModuleDerivative}{N\+Lib\+Activation\+Module\+Derivative}
+\item 
+union \hyperlink{unionNLibCostModuleOutputError}{N\+Lib\+Cost\+Module\+Output\+Error}
+\item 
+struct \hyperlink{structNLibLayerModuleMetaDef}{N\+Lib\+Layer\+Module\+Meta\+Def}
+\begin{DoxyCompactList}\small\item\em A structure containing the metadata of a layer module. \end{DoxyCompactList}\item 
+struct \hyperlink{structNLibActivationModuleMetaDef}{N\+Lib\+Activation\+Module\+Meta\+Def}
+\item 
+struct \hyperlink{structNLibCostModuleMetaDef}{N\+Lib\+Cost\+Module\+Meta\+Def}
+\end{DoxyCompactItemize}
+\subsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$($\ast$ \hyperlink{NLibModuleLoader_8h_a7bc636821369425ba6ca2074e6dcc2c0}{N\+Lib\+Layer\+Module\+Init\+Func}) ()
+\begin{DoxyCompactList}\small\item\em Function pointer type for layer module constructors. Unknown parameter list. \end{DoxyCompactList}\item 
+typedef \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$($\ast$ \hyperlink{NLibModuleLoader_8h_a2a90ddc078a14a45ddef2175a878b0d1}{N\+Lib\+Layer\+Module\+Xml\+Init\+Func}) (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, \hyperlink{structNLibLayer}{N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)
+\begin{DoxyCompactList}\small\item\em Function pointer type for layer module xml constructors. \end{DoxyCompactList}\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_afc26a1bab7d0e4a85450f033e20b88c8}{N\+Lib\+Activation\+Module\+Func\+No\+Cuda}) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_a9e0904e8cd0fe0e2f0a0db6ba9b62dea}{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda}) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, \hyperlink{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_abfab60d0efd1056258c768f5c871103b}{N\+Lib\+Activation\+Module\+Func\+Cuda}) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}{N\+Lib\+Activation\+Module\+Derivative\+Cuda}) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\item 
+typedef void($\ast$ \hyperlink{NLibModuleLoader_8h_a2a5f239bdff79a8c94644ab68b8b1346}{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda}) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$s, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, \hyperlink{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}{N\+Lib\+Activation\+Module\+Derivative\+Cuda}, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)
+\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibModuleLoader_8h_acfda0135d39bc6581a5d3e4f2cc5ea7f}{nlib\+\_\+module\+\_\+loader\+\_\+init} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Module\+Loader. This is done automatically by \hyperlink{NLibMain_8h_a8748265d4468ee917926023adfd3da2e}{nlib\+\_\+init()}. \end{DoxyCompactList}\item 
+void \hyperlink{NLibModuleLoader_8h_a638545faadf6d080a23d98c94c376b5c}{nlib\+\_\+module\+\_\+loader\+\_\+exit} ()
+\begin{DoxyCompactList}\small\item\em Exits the Module\+Loader, unloads all modules and frees resources. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_a960684a2c40a2b1b5462b48f7744d303}{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer} (const char $\ast$filename)
+\begin{DoxyCompactList}\small\item\em Loads a layer-\/module. \end{DoxyCompactList}\item 
+void \hyperlink{NLibModuleLoader_8h_ace50f7ac3a95412c06d4130ad18274eb}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers} ()
+\begin{DoxyCompactList}\small\item\em Unloads all loaded layer modules. \end{DoxyCompactList}\item 
+void \hyperlink{NLibModuleLoader_8h_af447576f9af477af914e6f6dbc92e293}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name} (const char $\ast$name)
+\begin{DoxyCompactList}\small\item\em Unloads a layer-\/module given by it\textquotesingle{}s name. \end{DoxyCompactList}\item 
+void \hyperlink{NLibModuleLoader_8h_ae14002a98ccfa24958c441a8ade2b8e7}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\begin{DoxyCompactList}\small\item\em Unloads a layer-\/module given by it\textquotesingle{}s ID. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_ac6365106c14a7c09a209478f114a1724}{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name} (const char $\ast$name)
+\begin{DoxyCompactList}\small\item\em Returns a layer-\/module\textquotesingle{}s ID given it\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\hyperlink{NLibModuleLoader_8h_a2a90ddc078a14a45ddef2175a878b0d1}{N\+Lib\+Layer\+Module\+Xml\+Init\+Func} \hyperlink{NLibModuleLoader_8h_a9f4e2df54006db848a668649666bc4d3}{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier} (const char $\ast$identifier, bool use\+\_\+cuda)
+\begin{DoxyCompactList}\small\item\em Returns the xml-\/init-\/function of a loaded layer-\/module given it\textquotesingle{}s identifier and the information whether it should use C\+U\+DA or not. \end{DoxyCompactList}\item 
+\hyperlink{NLibModuleLoader_8h_a7bc636821369425ba6ca2074e6dcc2c0}{N\+Lib\+Layer\+Module\+Init\+Func} \hyperlink{NLibModuleLoader_8h_a687a625ad58082f1d7a8493b8f068fa8}{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier} (const char $\ast$identifier, bool use\+\_\+cuda)
+\begin{DoxyCompactList}\small\item\em Returns the init-\/function of a loaded layer-\/module given it\textquotesingle{}s identifier and the information whether it should use C\+U\+DA or not. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_a6a803cc4d0ada52db04232de084f1488}{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func} (const char $\ast$filename)
+\item 
+void \hyperlink{NLibModuleLoader_8h_aad7ce5ea73e22c9fb44846d31a7d235c}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs} ()
+\item 
+void \hyperlink{NLibModuleLoader_8h_abfe7d0b6a1cc9459011a806cc342dfaf}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name} (const char $\ast$name)
+\item 
+void \hyperlink{NLibModuleLoader_8h_ace41ee0f411549d79da75f08ec79c58b}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_a41e9808bfe3b7bef4a876f24bbb92dc0}{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier} (const char $\ast$identifier, bool use\+\_\+cuda)
+\item 
+const char $\ast$ \hyperlink{NLibModuleLoader_8h_a050d03844507d1ff41e11676a0fdd33d}{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+\hyperlink{unionNLibActivationModuleFunc}{N\+Lib\+Activation\+Module\+Func} $\ast$ \hyperlink{NLibModuleLoader_8h_a9c01e28d391f7cb5d079049d00275046}{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+\hyperlink{unionNLibActivationModuleDerivative}{N\+Lib\+Activation\+Module\+Derivative} $\ast$ \hyperlink{NLibModuleLoader_8h_acc6b62cc7810c57a895d46e64a2f0880}{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_a436ec8c8b8010ea2c216329a8571288f}{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func} (const char $\ast$filename)
+\item 
+void \hyperlink{NLibModuleLoader_8h_a008d86459630ad37294f96ec2e097a47}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs} ()
+\item 
+void \hyperlink{NLibModuleLoader_8h_abf8c500950639c145d8e032dc20fbc82}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name} (const char $\ast$name)
+\item 
+void \hyperlink{NLibModuleLoader_8h_a7baaca72d54f6a2e747e801dbf5bef61}{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{NLibModuleLoader_8h_a427a857ea791790a771d6be4d5adb0fb}{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier} (const char $\ast$identifier, bool use\+\_\+cuda)
+\item 
+const char $\ast$ \hyperlink{NLibModuleLoader_8h_a831ec6c5a4e766fd73b4e811424a9e8d}{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\item 
+\hyperlink{unionNLibCostModuleOutputError}{N\+Lib\+Cost\+Module\+Output\+Error} $\ast$ \hyperlink{NLibModuleLoader_8h_a8dada03a741aee92ba86c3e3f9e6a04b}{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id} (uint\+\_\+fast32\+\_\+t id)
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+The N\+Lib\+Module\+Loader is responsible for loading N\+Lib-\/modules at runtime and managing them. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+25/06/2016
+\end{DoxyDate}
+Currently, the Module\+Loader can load layer modules. The Module\+Loader manages those modules and can return pointers to certain functions provided by the modules. It is optimized to prevent additional overhead after loading the module. 
+
+\subsection{Typedef Documentation}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Activation\+Module\+Derivative\+Cuda@{N\+Lib\+Activation\+Module\+Derivative\+Cuda}}
+\index{N\+Lib\+Activation\+Module\+Derivative\+Cuda@{N\+Lib\+Activation\+Module\+Derivative\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Activation\+Module\+Derivative\+Cuda}{NLibActivationModuleDerivativeCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Activation\+Module\+Derivative\+Cuda) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}{}\label{NLibModuleLoader_8h_a3ee5e5b40752a02ba0d13cccf90caeb0}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda@{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}}
+\index{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda@{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}{NLibActivationModuleDerivativeNoCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{}\label{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Activation\+Module\+Func\+Cuda@{N\+Lib\+Activation\+Module\+Func\+Cuda}}
+\index{N\+Lib\+Activation\+Module\+Func\+Cuda@{N\+Lib\+Activation\+Module\+Func\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Activation\+Module\+Func\+Cuda}{NLibActivationModuleFuncCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Activation\+Module\+Func\+Cuda) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_abfab60d0efd1056258c768f5c871103b}{}\label{NLibModuleLoader_8h_abfab60d0efd1056258c768f5c871103b}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Activation\+Module\+Func\+No\+Cuda@{N\+Lib\+Activation\+Module\+Func\+No\+Cuda}}
+\index{N\+Lib\+Activation\+Module\+Func\+No\+Cuda@{N\+Lib\+Activation\+Module\+Func\+No\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Activation\+Module\+Func\+No\+Cuda}{NLibActivationModuleFuncNoCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Activation\+Module\+Func\+No\+Cuda) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_afc26a1bab7d0e4a85450f033e20b88c8}{}\label{NLibModuleLoader_8h_afc26a1bab7d0e4a85450f033e20b88c8}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Cost\+Module\+Output\+Error\+Cuda@{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda}}
+\index{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda@{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Cost\+Module\+Output\+Error\+Cuda}{NLibCostModuleOutputErrorCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Cost\+Module\+Output\+Error\+Cuda) (cublas\+Handle\+\_\+t, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$s, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$, {\bf N\+Lib\+Activation\+Module\+Derivative\+Cuda}, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_a2a5f239bdff79a8c94644ab68b8b1346}{}\label{NLibModuleLoader_8h_a2a5f239bdff79a8c94644ab68b8b1346}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda@{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda}}
+\index{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda@{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda}{NLibCostModuleOutputErrorNoCuda}}]{\setlength{\rightskip}{0pt plus 5cm}typedef void($\ast$ N\+Lib\+Cost\+Module\+Output\+Error\+No\+Cuda) (gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, gsl\+\_\+vector $\ast$, {\bf N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}, uint\+\_\+fast32\+\_\+t, uint\+\_\+fast32\+\_\+t)}\hypertarget{NLibModuleLoader_8h_a9e0904e8cd0fe0e2f0a0db6ba9b62dea}{}\label{NLibModuleLoader_8h_a9e0904e8cd0fe0e2f0a0db6ba9b62dea}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Layer\+Module\+Init\+Func@{N\+Lib\+Layer\+Module\+Init\+Func}}
+\index{N\+Lib\+Layer\+Module\+Init\+Func@{N\+Lib\+Layer\+Module\+Init\+Func}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Layer\+Module\+Init\+Func}{NLibLayerModuleInitFunc}}]{\setlength{\rightskip}{0pt plus 5cm}typedef {\bf N\+Lib\+Layer}$\ast$($\ast$ N\+Lib\+Layer\+Module\+Init\+Func) ()}\hypertarget{NLibModuleLoader_8h_a7bc636821369425ba6ca2074e6dcc2c0}{}\label{NLibModuleLoader_8h_a7bc636821369425ba6ca2074e6dcc2c0}
+
+
+Function pointer type for layer module constructors. Unknown parameter list. 
+
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!N\+Lib\+Layer\+Module\+Xml\+Init\+Func@{N\+Lib\+Layer\+Module\+Xml\+Init\+Func}}
+\index{N\+Lib\+Layer\+Module\+Xml\+Init\+Func@{N\+Lib\+Layer\+Module\+Xml\+Init\+Func}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{N\+Lib\+Layer\+Module\+Xml\+Init\+Func}{NLibLayerModuleXmlInitFunc}}]{\setlength{\rightskip}{0pt plus 5cm}typedef {\bf N\+Lib\+Layer}$\ast$($\ast$ N\+Lib\+Layer\+Module\+Xml\+Init\+Func) (xml\+Doc\+Ptr doc, xml\+Node\+Ptr layer\+\_\+node, {\bf N\+Lib\+Layer} $\ast$prev\+\_\+layer, G\+Error $\ast$$\ast$error)}\hypertarget{NLibModuleLoader_8h_a2a90ddc078a14a45ddef2175a878b0d1}{}\label{NLibModuleLoader_8h_a2a90ddc078a14a45ddef2175a878b0d1}
+
+
+Function pointer type for layer module xml constructors. 
+
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier(const char $\ast$identifier, bool use\+\_\+cuda)}{nlib_module_loader_activation_func_get_id_by_identifier(const char *identifier, bool use_cuda)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{identifier, }
+\item[{bool}]{use\+\_\+cuda}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a41e9808bfe3b7bef4a876f24bbb92dc0}{}\label{NLibModuleLoader_8h_a41e9808bfe3b7bef4a876f24bbb92dc0}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_activation_func_get_identifier_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ nlib\+\_\+module\+\_\+loader\+\_\+activation\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a050d03844507d1ff41e11676a0fdd33d}{}\label{NLibModuleLoader_8h_a050d03844507d1ff41e11676a0fdd33d}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier(const char $\ast$identifier, bool use\+\_\+cuda)}{nlib_module_loader_cost_func_get_id_by_identifier(const char *identifier, bool use_cuda)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+id\+\_\+by\+\_\+identifier (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{identifier, }
+\item[{bool}]{use\+\_\+cuda}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a427a857ea791790a771d6be4d5adb0fb}{}\label{NLibModuleLoader_8h_a427a857ea791790a771d6be4d5adb0fb}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_cost_func_get_identifier_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ nlib\+\_\+module\+\_\+loader\+\_\+cost\+\_\+func\+\_\+get\+\_\+identifier\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a831ec6c5a4e766fd73b4e811424a9e8d}{}\label{NLibModuleLoader_8h_a831ec6c5a4e766fd73b4e811424a9e8d}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+exit@{nlib\+\_\+module\+\_\+loader\+\_\+exit}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+exit@{nlib\+\_\+module\+\_\+loader\+\_\+exit}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+exit()}{nlib_module_loader_exit()}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+exit (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a638545faadf6d080a23d98c94c376b5c}{}\label{NLibModuleLoader_8h_a638545faadf6d080a23d98c94c376b5c}
+
+
+Exits the Module\+Loader, unloads all modules and frees resources. 
+
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_get_activation_derivative_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative}$\ast$ nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+derivative\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_acc6b62cc7810c57a895d46e64a2f0880}{}\label{NLibModuleLoader_8h_acc6b62cc7810c57a895d46e64a2f0880}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_get_activation_func_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func}$\ast$ nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+activation\+\_\+func\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a9c01e28d391f7cb5d079049d00275046}{}\label{NLibModuleLoader_8h_a9c01e28d391f7cb5d079049d00275046}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_get_cost_output_error_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Module\+Output\+Error}$\ast$ nlib\+\_\+module\+\_\+loader\+\_\+get\+\_\+cost\+\_\+output\+\_\+error\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a8dada03a741aee92ba86c3e3f9e6a04b}{}\label{NLibModuleLoader_8h_a8dada03a741aee92ba86c3e3f9e6a04b}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+init@{nlib\+\_\+module\+\_\+loader\+\_\+init}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+init@{nlib\+\_\+module\+\_\+loader\+\_\+init}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+init()}{nlib_module_loader_init()}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+init (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_acfda0135d39bc6581a5d3e4f2cc5ea7f}{}\label{NLibModuleLoader_8h_acfda0135d39bc6581a5d3e4f2cc5ea7f}
+
+
+Initializes the Module\+Loader. This is done automatically by \hyperlink{NLibMain_8h_a8748265d4468ee917926023adfd3da2e}{nlib\+\_\+init()}. 
+
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name(const char $\ast$name)}{nlib_module_loader_layer_get_id_by_name(const char *name)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+id\+\_\+by\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_ac6365106c14a7c09a209478f114a1724}{}\label{NLibModuleLoader_8h_ac6365106c14a7c09a209478f114a1724}
+
+
+Returns a layer-\/module\textquotesingle{}s ID given it\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The module\textquotesingle{}s unique name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The module\textquotesingle{}s unique ID. 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier(const char $\ast$identifier, bool use\+\_\+cuda)}{nlib_module_loader_layer_get_init_by_identifier(const char *identifier, bool use_cuda)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Init\+Func} nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+init\+\_\+by\+\_\+identifier (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{identifier, }
+\item[{bool}]{use\+\_\+cuda}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a687a625ad58082f1d7a8493b8f068fa8}{}\label{NLibModuleLoader_8h_a687a625ad58082f1d7a8493b8f068fa8}
+
+
+Returns the init-\/function of a loaded layer-\/module given it\textquotesingle{}s identifier and the information whether it should use C\+U\+DA or not. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em identifier} & The module\textquotesingle{}s identifier. \\
+\hline
+{\em use\+\_\+cuda} & true if the layer should use C\+U\+DA. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An N\+Lib\+Layer\+Module\+Init\+Func pointer. The actual parameter list is different for every module and is unknown by the module system. Thus, this function is only useful if the targeted module is known at compile-\/time. 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier@{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier(const char $\ast$identifier, bool use\+\_\+cuda)}{nlib_module_loader_layer_get_xml_init_by_identifier(const char *identifier, bool use_cuda)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Layer\+Module\+Xml\+Init\+Func} nlib\+\_\+module\+\_\+loader\+\_\+layer\+\_\+get\+\_\+xml\+\_\+init\+\_\+by\+\_\+identifier (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{identifier, }
+\item[{bool}]{use\+\_\+cuda}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a9f4e2df54006db848a668649666bc4d3}{}\label{NLibModuleLoader_8h_a9f4e2df54006db848a668649666bc4d3}
+
+
+Returns the xml-\/init-\/function of a loaded layer-\/module given it\textquotesingle{}s identifier and the information whether it should use C\+U\+DA or not. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em identifier} & The module\textquotesingle{}s identifier. \\
+\hline
+{\em use\+\_\+cuda} & true if the layer should use C\+U\+DA. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An N\+Lib\+Layer\+Module\+Xml\+Init\+Func pointer. 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func(const char $\ast$filename)}{nlib_module_loader_load_activation_func(const char *filename)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+activation\+\_\+func (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{filename}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a6a803cc4d0ada52db04232de084f1488}{}\label{NLibModuleLoader_8h_a6a803cc4d0ada52db04232de084f1488}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func(const char $\ast$filename)}{nlib_module_loader_load_cost_func(const char *filename)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+cost\+\_\+func (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{filename}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a436ec8c8b8010ea2c216329a8571288f}{}\label{NLibModuleLoader_8h_a436ec8c8b8010ea2c216329a8571288f}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer@{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer(const char $\ast$filename)}{nlib_module_loader_load_layer(const char *filename)}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{filename}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a960684a2c40a2b1b5462b48f7744d303}{}\label{NLibModuleLoader_8h_a960684a2c40a2b1b5462b48f7744d303}
+
+
+Loads a layer-\/module. 
+
+A layer module must contain a correctly implemented \hyperlink{NLibLayerConv_8c_a9a36cae4d39ce5bb8721620f905a453e}{nlib\+\_\+layer\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}-\/function.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Path to the library, or name of the library if it is in standard library-\/directories or in L\+D\+\_\+\+L\+I\+B\+R\+A\+R\+Y\+\_\+\+P\+A\+TH. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The module\textquotesingle{}s unique ID. 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_unload_activation_func_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_ace41ee0f411549d79da75f08ec79c58b}{}\label{NLibModuleLoader_8h_ace41ee0f411549d79da75f08ec79c58b}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name(const char $\ast$name)}{nlib_module_loader_unload_activation_func_by_name(const char *name)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+activation\+\_\+func\+\_\+by\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_abfe7d0b6a1cc9459011a806cc342dfaf}{}\label{NLibModuleLoader_8h_abfe7d0b6a1cc9459011a806cc342dfaf}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs()}{nlib_module_loader_unload_all_activation_funcs()}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+activation\+\_\+funcs (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_aad7ce5ea73e22c9fb44846d31a7d235c}{}\label{NLibModuleLoader_8h_aad7ce5ea73e22c9fb44846d31a7d235c}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs()}{nlib_module_loader_unload_all_cost_funcs()}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+cost\+\_\+funcs (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a008d86459630ad37294f96ec2e097a47}{}\label{NLibModuleLoader_8h_a008d86459630ad37294f96ec2e097a47}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers()}{nlib_module_loader_unload_all_layers()}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+all\+\_\+layers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_ace50f7ac3a95412c06d4130ad18274eb}{}\label{NLibModuleLoader_8h_ace50f7ac3a95412c06d4130ad18274eb}
+
+
+Unloads all loaded layer modules. 
+
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_unload_cost_func_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_a7baaca72d54f6a2e747e801dbf5bef61}{}\label{NLibModuleLoader_8h_a7baaca72d54f6a2e747e801dbf5bef61}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name(const char $\ast$name)}{nlib_module_loader_unload_cost_func_by_name(const char *name)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+cost\+\_\+func\+\_\+by\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_abf8c500950639c145d8e032dc20fbc82}{}\label{NLibModuleLoader_8h_abf8c500950639c145d8e032dc20fbc82}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id(uint\+\_\+fast32\+\_\+t id)}{nlib_module_loader_unload_layer_by_id(uint_fast32_t id)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+id (
+\begin{DoxyParamCaption}
+\item[{uint\+\_\+fast32\+\_\+t}]{id}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_ae14002a98ccfa24958c441a8ade2b8e7}{}\label{NLibModuleLoader_8h_ae14002a98ccfa24958c441a8ade2b8e7}
+
+
+Unloads a layer-\/module given by it\textquotesingle{}s ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The module\textquotesingle{}s unique ID (which has been returned by \hyperlink{NLibModuleLoader_8h_a960684a2c40a2b1b5462b48f7744d303}{nlib\+\_\+module\+\_\+loader\+\_\+load\+\_\+layer()}). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}!nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name}}
+\index{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name@{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name}!N\+Lib\+Module\+Loader.\+h@{N\+Lib\+Module\+Loader.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name(const char $\ast$name)}{nlib_module_loader_unload_layer_by_name(const char *name)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+module\+\_\+loader\+\_\+unload\+\_\+layer\+\_\+by\+\_\+name (
+\begin{DoxyParamCaption}
+\item[{const char $\ast$}]{name}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibModuleLoader_8h_af447576f9af477af914e6f6dbc92e293}{}\label{NLibModuleLoader_8h_af447576f9af477af914e6f6dbc92e293}
+
+
+Unloads a layer-\/module given by it\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The module\textquotesingle{}s unique name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

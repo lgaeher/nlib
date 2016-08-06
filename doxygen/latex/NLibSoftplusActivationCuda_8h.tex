@@ -1,0 +1,84 @@
+\hypertarget{NLibSoftplusActivationCuda_8h}{}\section{include/\+N\+Lib\+Softplus\+Activation\+Cuda.h File Reference}
+\label{NLibSoftplusActivationCuda_8h}\index{include/\+N\+Lib\+Softplus\+Activation\+Cuda.\+h@{include/\+N\+Lib\+Softplus\+Activation\+Cuda.\+h}}
+
+
+This class provides a C\+U\+D\+A-\/implementation of the Softplus-\/activation function.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibSoftplusActivationCuda_8h_ac5e9848754736b5820f3e51b8033a253}{nlib\+\_\+softplus\+\_\+activation\+\_\+cuda} (D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Computes the Softplus-\/activation function using C\+U\+DA. \end{DoxyCompactList}\item 
+void \hyperlink{NLibSoftplusActivationCuda_8h_a44bc0130fbf91f48d65e5672be69e134}{nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda} (D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Computes the first derivative of the leaky Re\+Lu-\/activation function using C\+U\+DA. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+This class provides a C\+U\+D\+A-\/implementation of the Softplus-\/activation function. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+04/06/2016 
+\end{DoxyDate}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Softplus\+Activation\+Cuda.\+h@{N\+Lib\+Softplus\+Activation\+Cuda.\+h}!nlib\+\_\+softplus\+\_\+activation\+\_\+cuda@{nlib\+\_\+softplus\+\_\+activation\+\_\+cuda}}
+\index{nlib\+\_\+softplus\+\_\+activation\+\_\+cuda@{nlib\+\_\+softplus\+\_\+activation\+\_\+cuda}!N\+Lib\+Softplus\+Activation\+Cuda.\+h@{N\+Lib\+Softplus\+Activation\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+softplus\+\_\+activation\+\_\+cuda(\+D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)}{nlib_softplus_activation_cuda(DATA_TYPE *in, DATA_TYPE *out, unsigned int batch_size, unsigned int neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+softplus\+\_\+activation\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{in, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{out, }
+\item[{unsigned int}]{batch\+\_\+size, }
+\item[{unsigned int}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibSoftplusActivationCuda_8h_ac5e9848754736b5820f3e51b8033a253}{}\label{NLibSoftplusActivationCuda_8h_ac5e9848754736b5820f3e51b8033a253}
+
+
+Computes the Softplus-\/activation function using C\+U\+DA. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Pointer to the input vector in device memory. \\
+\hline
+{\em out} & Pointer to the output vector in device memory. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Softplus\+Activation\+Cuda.\+h@{N\+Lib\+Softplus\+Activation\+Cuda.\+h}!nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda@{nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda}}
+\index{nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda@{nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda}!N\+Lib\+Softplus\+Activation\+Cuda.\+h@{N\+Lib\+Softplus\+Activation\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda(\+D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)}{nlib_softplus_activation_derivative_cuda(DATA_TYPE *in, DATA_TYPE *out, unsigned int batch_size, unsigned int neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+softplus\+\_\+activation\+\_\+derivative\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{in, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{out, }
+\item[{unsigned int}]{batch\+\_\+size, }
+\item[{unsigned int}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibSoftplusActivationCuda_8h_a44bc0130fbf91f48d65e5672be69e134}{}\label{NLibSoftplusActivationCuda_8h_a44bc0130fbf91f48d65e5672be69e134}
+
+
+Computes the first derivative of the leaky Re\+Lu-\/activation function using C\+U\+DA. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Pointer to the input vector in device memory. \\
+\hline
+{\em out} & Pointer to the output vector in device memory. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}

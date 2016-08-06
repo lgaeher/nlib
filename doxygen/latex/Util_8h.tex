@@ -1,0 +1,78 @@
+\hypertarget{Util_8h}{}\section{include/\+Util.h File Reference}
+\label{Util_8h}\index{include/\+Util.\+h@{include/\+Util.\+h}}
+
+
+Provides several different non-\/related utility functions.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t \hyperlink{Util_8h_a597e672519812e8d75607a12d7a217fd}{sprintf\+\_\+alloc} (char $\ast$$\ast$str, const char $\ast$format,...)
+\begin{DoxyCompactList}\small\item\em Writes a formated string (like sprintf) to a char pointer, but automatically allocates enough memory to hold the string. \end{DoxyCompactList}\item 
+void \hyperlink{Util_8h_a5c9ee57d0e5f92c545d90dad6bc2d183}{shuffle\+\_\+array} (void $\ast$array, size\+\_\+t n, size\+\_\+t size)
+\begin{DoxyCompactList}\small\item\em Shuffles an array. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Provides several different non-\/related utility functions. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+10/04/2016 
+\end{DoxyDate}
+
+
+\subsection{Function Documentation}
+\index{Util.\+h@{Util.\+h}!shuffle\+\_\+array@{shuffle\+\_\+array}}
+\index{shuffle\+\_\+array@{shuffle\+\_\+array}!Util.\+h@{Util.\+h}}
+\subsubsection[{\texorpdfstring{shuffle\+\_\+array(void $\ast$array, size\+\_\+t n, size\+\_\+t size)}{shuffle_array(void *array, size_t n, size_t size)}}]{\setlength{\rightskip}{0pt plus 5cm}void shuffle\+\_\+array (
+\begin{DoxyParamCaption}
+\item[{void $\ast$}]{array, }
+\item[{size\+\_\+t}]{n, }
+\item[{size\+\_\+t}]{size}
+\end{DoxyParamCaption}
+)}\hypertarget{Util_8h_a5c9ee57d0e5f92c545d90dad6bc2d183}{}\label{Util_8h_a5c9ee57d0e5f92c545d90dad6bc2d183}
+
+
+Shuffles an array. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em array1} & Pointer to an array to get shuffled. \\
+\hline
+{\em n} & The number of elements of both arrays. \\
+\hline
+{\em size} & The size of each element in bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{Util.\+h@{Util.\+h}!sprintf\+\_\+alloc@{sprintf\+\_\+alloc}}
+\index{sprintf\+\_\+alloc@{sprintf\+\_\+alloc}!Util.\+h@{Util.\+h}}
+\subsubsection[{\texorpdfstring{sprintf\+\_\+alloc(char $\ast$$\ast$str, const char $\ast$format,...)}{sprintf_alloc(char **str, const char *format,...)}}]{\setlength{\rightskip}{0pt plus 5cm}size\+\_\+t sprintf\+\_\+alloc (
+\begin{DoxyParamCaption}
+\item[{char $\ast$$\ast$}]{str, }
+\item[{const char $\ast$}]{format, }
+\item[{}]{...}
+\end{DoxyParamCaption}
+)}\hypertarget{Util_8h_a597e672519812e8d75607a12d7a217fd}{}\label{Util_8h_a597e672519812e8d75607a12d7a217fd}
+
+
+Writes a formated string (like sprintf) to a char pointer, but automatically allocates enough memory to hold the string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Pointer to the char pointer. The allocated memory has to be freed with g\+\_\+free(). \\
+\hline
+{\em format} & Format string. \\
+\hline
+{\em ...} & Format argument list. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of bytes written. 
+\end{DoxyReturn}

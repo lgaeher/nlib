@@ -1,0 +1,80 @@
+\hypertarget{NLibQuadraticCost_8c}{}\section{src/modules/\+N\+Lib\+Quadratic\+Cost.c File Reference}
+\label{NLibQuadraticCost_8c}\index{src/modules/\+N\+Lib\+Quadratic\+Cost.\+c@{src/modules/\+N\+Lib\+Quadratic\+Cost.\+c}}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \hyperlink{NLibQuadraticCost_8c_a2a72e8235c3b0ad25447da1c51830e8e}{nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations} (gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$desired\+\_\+out, gsl\+\_\+vector $\ast$out)
+\begin{DoxyCompactList}\small\item\em Calculates the partial derivative of the Quadratic Cost with respect to the output activations. \end{DoxyCompactList}\item 
+static void \hyperlink{NLibQuadraticCost_8c_ac5079f46fa79ac8dc5d5d4c7b947c671}{nlib\+\_\+quadratic\+\_\+cost\+\_\+error} (gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$desired\+\_\+output, gsl\+\_\+vector $\ast$weighted\+\_\+sums, gsl\+\_\+vector $\ast$out, \hyperlink{NLibModuleLoader_8h_af140e6ed64aaa70fc909c40e4bd62082}{N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda} acderivative, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Function that calculates the error in the network\textquotesingle{}s output layer using the Quadratic Cost. \end{DoxyCompactList}\item 
+\hyperlink{structNLibCostModuleMetaDef}{N\+Lib\+Cost\+Module\+Meta\+Def} $\ast$ \hyperlink{NLibQuadraticCost_8c_a97955cb44d75a63c24f793424b532ceb}{nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def} ()
+\end{DoxyCompactItemize}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}!nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}}
+\index{nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def@{nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def}!N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def()}{nlib_cost_module_get_meta_def()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Cost\+Module\+Meta\+Def}$\ast$ nlib\+\_\+cost\+\_\+module\+\_\+get\+\_\+meta\+\_\+def (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibQuadraticCost_8c_a97955cb44d75a63c24f793424b532ceb}{}\label{NLibQuadraticCost_8c_a97955cb44d75a63c24f793424b532ceb}
+\index{N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}!nlib\+\_\+quadratic\+\_\+cost\+\_\+error@{nlib\+\_\+quadratic\+\_\+cost\+\_\+error}}
+\index{nlib\+\_\+quadratic\+\_\+cost\+\_\+error@{nlib\+\_\+quadratic\+\_\+cost\+\_\+error}!N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+quadratic\+\_\+cost\+\_\+error(gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$desired\+\_\+output, gsl\+\_\+vector $\ast$weighted\+\_\+sums, gsl\+\_\+vector $\ast$out, N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda acderivative, uint\+\_\+fast32\+\_\+t batch\+\_\+size, uint\+\_\+fast32\+\_\+t neuron\+\_\+num)}{nlib_quadratic_cost_error(gsl_vector *activations, gsl_vector *desired_output, gsl_vector *weighted_sums, gsl_vector *out, NLibActivationModuleDerivativeNoCuda acderivative, uint_fast32_t batch_size, uint_fast32_t neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+quadratic\+\_\+cost\+\_\+error (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{activations, }
+\item[{gsl\+\_\+vector $\ast$}]{desired\+\_\+output, }
+\item[{gsl\+\_\+vector $\ast$}]{weighted\+\_\+sums, }
+\item[{gsl\+\_\+vector $\ast$}]{out, }
+\item[{{\bf N\+Lib\+Activation\+Module\+Derivative\+No\+Cuda}}]{acderivative, }
+\item[{uint\+\_\+fast32\+\_\+t}]{batch\+\_\+size, }
+\item[{uint\+\_\+fast32\+\_\+t}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibQuadraticCost_8c_ac5079f46fa79ac8dc5d5d4c7b947c671}{}\label{NLibQuadraticCost_8c_ac5079f46fa79ac8dc5d5d4c7b947c671}
+
+
+Function that calculates the error in the network\textquotesingle{}s output layer using the Quadratic Cost. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em activations} & gsl\+\_\+vector containing the output activations \\
+\hline
+{\em desired\+\_\+out} & gsl\+\_\+vector containing the desired output \\
+\hline
+{\em weighted\+\_\+sums} & gsl\+\_\+vector containing the ouput layer\textquotesingle{}s weighted sums \\
+\hline
+{\em out} & Already allocated gsl\+\_\+vector to which the output will be written \\
+\hline
+{\em acderivative} & Pointer to the function calculating the activation function\textquotesingle{}s first derivative. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}!nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations@{nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations}}
+\index{nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations@{nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations}!N\+Lib\+Quadratic\+Cost.\+c@{N\+Lib\+Quadratic\+Cost.\+c}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations(gsl\+\_\+vector $\ast$activations, gsl\+\_\+vector $\ast$desired\+\_\+out, gsl\+\_\+vector $\ast$out)}{nlib_quadratic_cost_partial_activations(gsl_vector *activations, gsl_vector *desired_out, gsl_vector *out)}}]{\setlength{\rightskip}{0pt plus 5cm}static void nlib\+\_\+quadratic\+\_\+cost\+\_\+partial\+\_\+activations (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{activations, }
+\item[{gsl\+\_\+vector $\ast$}]{desired\+\_\+out, }
+\item[{gsl\+\_\+vector $\ast$}]{out}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{NLibQuadraticCost_8c_a2a72e8235c3b0ad25447da1c51830e8e}{}\label{NLibQuadraticCost_8c_a2a72e8235c3b0ad25447da1c51830e8e}
+
+
+Calculates the partial derivative of the Quadratic Cost with respect to the output activations. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em activations} & gsl\+\_\+vector containing the output activations. \\
+\hline
+{\em desired\+\_\+out} & gsl\+\_\+vector containing the desired output. \\
+\hline
+{\em out} & output vector \\
+\hline
+\end{DoxyParams}

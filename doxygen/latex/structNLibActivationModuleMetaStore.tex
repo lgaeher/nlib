@@ -1,0 +1,76 @@
+\hypertarget{structNLibActivationModuleMetaStore}{}\section{N\+Lib\+Activation\+Module\+Meta\+Store Struct Reference}
+\label{structNLibActivationModuleMetaStore}\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+
+
+A structure containing the metadata of an activation module.  
+
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+const char $\ast$ \hyperlink{structNLibActivationModuleMetaStore_a3fca25d6359a4d740ce64ba716039181}{name}
+\begin{DoxyCompactList}\small\item\em String containing the module\textquotesingle{}s unique name. \end{DoxyCompactList}\item 
+const char $\ast$ \hyperlink{structNLibActivationModuleMetaStore_a4ec5db8dbb03b4f5023fc0ac89796036}{identifier}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. \end{DoxyCompactList}\item 
+uint\+\_\+fast32\+\_\+t \hyperlink{structNLibActivationModuleMetaStore_a884e741e0fe5a53342860fecaa2a7392}{id}
+\begin{DoxyCompactList}\small\item\em The module\textquotesingle{}s unique ID. \end{DoxyCompactList}\item 
+bool \hyperlink{structNLibActivationModuleMetaStore_ab7ab2f2dc39e72315b63920188278792}{uses\+\_\+cuda}
+\begin{DoxyCompactList}\small\item\em true if the module uses C\+U\+DA. \end{DoxyCompactList}\item 
+void $\ast$ \hyperlink{structNLibActivationModuleMetaStore_a8fccce5da6c4277c129389dbf83f3351}{dlhandle}
+\begin{DoxyCompactList}\small\item\em The P\+O\+S\+I\+X-\/dl-\/handle of the module. \end{DoxyCompactList}\item 
+\hyperlink{unionNLibActivationModuleFunc}{N\+Lib\+Activation\+Module\+Func} \hyperlink{structNLibActivationModuleMetaStore_a395c1d7b7ee584a250cd3b93ef223c7a}{activation}
+\item 
+\hyperlink{unionNLibActivationModuleDerivative}{N\+Lib\+Activation\+Module\+Derivative} \hyperlink{structNLibActivationModuleMetaStore_af435252d4f70d703a278049358f5c3cd}{derivative}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+A structure containing the metadata of an activation module. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!activation@{activation}}
+\index{activation@{activation}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{activation}{activation}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Func} N\+Lib\+Activation\+Module\+Meta\+Store\+::activation}\hypertarget{structNLibActivationModuleMetaStore_a395c1d7b7ee584a250cd3b93ef223c7a}{}\label{structNLibActivationModuleMetaStore_a395c1d7b7ee584a250cd3b93ef223c7a}
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!derivative@{derivative}}
+\index{derivative@{derivative}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{derivative}{derivative}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Module\+Derivative} N\+Lib\+Activation\+Module\+Meta\+Store\+::derivative}\hypertarget{structNLibActivationModuleMetaStore_af435252d4f70d703a278049358f5c3cd}{}\label{structNLibActivationModuleMetaStore_af435252d4f70d703a278049358f5c3cd}
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!dlhandle@{dlhandle}}
+\index{dlhandle@{dlhandle}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{dlhandle}{dlhandle}}]{\setlength{\rightskip}{0pt plus 5cm}void$\ast$ N\+Lib\+Activation\+Module\+Meta\+Store\+::dlhandle}\hypertarget{structNLibActivationModuleMetaStore_a8fccce5da6c4277c129389dbf83f3351}{}\label{structNLibActivationModuleMetaStore_a8fccce5da6c4277c129389dbf83f3351}
+
+
+The P\+O\+S\+I\+X-\/dl-\/handle of the module. 
+
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!id@{id}}
+\index{id@{id}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}uint\+\_\+fast32\+\_\+t N\+Lib\+Activation\+Module\+Meta\+Store\+::id}\hypertarget{structNLibActivationModuleMetaStore_a884e741e0fe5a53342860fecaa2a7392}{}\label{structNLibActivationModuleMetaStore_a884e741e0fe5a53342860fecaa2a7392}
+
+
+The module\textquotesingle{}s unique ID. 
+
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!identifier@{identifier}}
+\index{identifier@{identifier}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{identifier}{identifier}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Activation\+Module\+Meta\+Store\+::identifier}\hypertarget{structNLibActivationModuleMetaStore_a4ec5db8dbb03b4f5023fc0ac89796036}{}\label{structNLibActivationModuleMetaStore_a4ec5db8dbb03b4f5023fc0ac89796036}
+
+
+The module\textquotesingle{}s identifier (used in xml-\/files, for example). Two modules (differing by their use of C\+U\+DA) can have the same identifier. 
+
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!name@{name}}
+\index{name@{name}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{name}{name}}]{\setlength{\rightskip}{0pt plus 5cm}const char$\ast$ N\+Lib\+Activation\+Module\+Meta\+Store\+::name}\hypertarget{structNLibActivationModuleMetaStore_a3fca25d6359a4d740ce64ba716039181}{}\label{structNLibActivationModuleMetaStore_a3fca25d6359a4d740ce64ba716039181}
+
+
+String containing the module\textquotesingle{}s unique name. 
+
+\index{N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}!uses\+\_\+cuda@{uses\+\_\+cuda}}
+\index{uses\+\_\+cuda@{uses\+\_\+cuda}!N\+Lib\+Activation\+Module\+Meta\+Store@{N\+Lib\+Activation\+Module\+Meta\+Store}}
+\subsubsection[{\texorpdfstring{uses\+\_\+cuda}{uses_cuda}}]{\setlength{\rightskip}{0pt plus 5cm}bool N\+Lib\+Activation\+Module\+Meta\+Store\+::uses\+\_\+cuda}\hypertarget{structNLibActivationModuleMetaStore_ab7ab2f2dc39e72315b63920188278792}{}\label{structNLibActivationModuleMetaStore_ab7ab2f2dc39e72315b63920188278792}
+
+
+true if the module uses C\+U\+DA. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/\hyperlink{NLibModuleLoader_8c}{N\+Lib\+Module\+Loader.\+c}\end{DoxyCompactItemize}

@@ -1,0 +1,80 @@
+\hypertarget{structNLibActivationFunction}{}\section{N\+Lib\+Activation\+Function Struct Reference}
+\label{structNLibActivationFunction}\index{N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}}
+
+
+Data structure for activation functions.  
+
+
+
+
+{\ttfamily \#include $<$N\+Lib\+Activation\+Function.\+h$>$}
+
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+void($\ast$ \hyperlink{structNLibActivationFunction_ab91eff8dac9ee76418d7a36767488f3a}{activation\+\_\+derivative} )(gsl\+\_\+vector $\ast$in, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, gsl\+\_\+vector $\ast$out)
+\begin{DoxyCompactList}\small\item\em Function that calculates the first derivative of the activation function. \end{DoxyCompactList}\item 
+void($\ast$ \hyperlink{structNLibActivationFunction_a965d45ba287f0665746e185c44870c37}{activation} )(gsl\+\_\+vector $\ast$in, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, gsl\+\_\+vector $\ast$out)
+\begin{DoxyCompactList}\small\item\em Function that calculates the value of the activation function. \end{DoxyCompactList}\item 
+\hyperlink{NLibActivationFunction_8h_a5cf81da8102c4a4552a9346bd569cadc}{N\+Lib\+Activation\+Function\+Type} \hyperlink{structNLibActivationFunction_ae8ef74d035c3b23950d7bef02af812f2}{type}
+\begin{DoxyCompactList}\small\item\em Activation function type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Data structure for activation functions. 
+
+\subsection{Field Documentation}
+\index{N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}!activation@{activation}}
+\index{activation@{activation}!N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}}
+\subsubsection[{\texorpdfstring{activation}{activation}}]{\setlength{\rightskip}{0pt plus 5cm}void($\ast$ N\+Lib\+Activation\+Function\+::activation) (gsl\+\_\+vector $\ast$in, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, gsl\+\_\+vector $\ast$out)}\hypertarget{structNLibActivationFunction_a965d45ba287f0665746e185c44870c37}{}\label{structNLibActivationFunction_a965d45ba287f0665746e185c44870c37}
+
+
+Function that calculates the value of the activation function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}!activation\+\_\+derivative@{activation\+\_\+derivative}}
+\index{activation\+\_\+derivative@{activation\+\_\+derivative}!N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}}
+\subsubsection[{\texorpdfstring{activation\+\_\+derivative}{activation_derivative}}]{\setlength{\rightskip}{0pt plus 5cm}void($\ast$ N\+Lib\+Activation\+Function\+::activation\+\_\+derivative) (gsl\+\_\+vector $\ast$in, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num, gsl\+\_\+vector $\ast$out)}\hypertarget{structNLibActivationFunction_ab91eff8dac9ee76418d7a36767488f3a}{}\label{structNLibActivationFunction_ab91eff8dac9ee76418d7a36767488f3a}
+
+
+Function that calculates the first derivative of the activation function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Input vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons of the layer. \\
+\hline
+{\em out} & Output vector. batch\+\_\+size $\ast$ neuron\+\_\+num elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}!type@{type}}
+\index{type@{type}!N\+Lib\+Activation\+Function@{N\+Lib\+Activation\+Function}}
+\subsubsection[{\texorpdfstring{type}{type}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf N\+Lib\+Activation\+Function\+Type} N\+Lib\+Activation\+Function\+::type}\hypertarget{structNLibActivationFunction_ae8ef74d035c3b23950d7bef02af812f2}{}\label{structNLibActivationFunction_ae8ef74d035c3b23950d7bef02af812f2}
+
+
+Activation function type. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\hyperlink{NLibActivationFunction_8h}{N\+Lib\+Activation\+Function.\+h}\end{DoxyCompactItemize}

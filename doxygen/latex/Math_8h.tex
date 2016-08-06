@@ -1,0 +1,80 @@
+\hypertarget{Math_8h}{}\section{include/\+Math.h File Reference}
+\label{Math_8h}\index{include/\+Math.\+h@{include/\+Math.\+h}}
+
+
+Provides several mathematical functions operating on the C\+PU.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \hyperlink{Math_8h_ac3ee773ac32a0ef63f3841eb3696d7ee}{gsl\+\_\+vector\+\_\+sum\+\_\+elements} (gsl\+\_\+vector $\ast$v)
+\begin{DoxyCompactList}\small\item\em Calculates the sum of all elements of a gsl\+\_\+vector. \end{DoxyCompactList}\item 
+void \hyperlink{Math_8h_ad7232f741789dc38b2d8816aa79cdaaf}{gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose} (double alpha, gsl\+\_\+vector $\ast$a, gsl\+\_\+vector $\ast$b, double beta, gsl\+\_\+matrix $\ast$out)
+\begin{DoxyCompactList}\small\item\em Transposes vector b and then calculates the dot-\/product of vectors a and b, resulting in a matrix. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Provides several mathematical functions operating on the C\+PU. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12/04/2016 
+\end{DoxyDate}
+
+
+\subsection{Function Documentation}
+\index{Math.\+h@{Math.\+h}!gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose@{gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose}}
+\index{gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose@{gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose}!Math.\+h@{Math.\+h}}
+\subsubsection[{\texorpdfstring{gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose(double alpha, gsl\+\_\+vector $\ast$a, gsl\+\_\+vector $\ast$b, double beta, gsl\+\_\+matrix $\ast$out)}{gsl_vector_dot_product_transpose(double alpha, gsl_vector *a, gsl_vector *b, double beta, gsl_matrix *out)}}]{\setlength{\rightskip}{0pt plus 5cm}void gsl\+\_\+vector\+\_\+dot\+\_\+product\+\_\+transpose (
+\begin{DoxyParamCaption}
+\item[{double}]{alpha, }
+\item[{gsl\+\_\+vector $\ast$}]{a, }
+\item[{gsl\+\_\+vector $\ast$}]{b, }
+\item[{double}]{beta, }
+\item[{gsl\+\_\+matrix $\ast$}]{out}
+\end{DoxyParamCaption}
+)}\hypertarget{Math_8h_ad7232f741789dc38b2d8816aa79cdaaf}{}\label{Math_8h_ad7232f741789dc38b2d8816aa79cdaaf}
+
+
+Transposes vector b and then calculates the dot-\/product of vectors a and b, resulting in a matrix. 
+
+The resulting operation\+: out = (alpha $\ast$ a) $\ast$ b$^\wedge$T + beta $\ast$ out
+
+
+\begin{DoxyParams}{Parameters}
+{\em alpha} & Scaling factor for vector a. \\
+\hline
+{\em a} & First vector. \\
+\hline
+{\em b} & Second vector. \\
+\hline
+{\em beta} & Factor by which out is multiplied before adding the dot-\/product of a and b$^\wedge$T. \\
+\hline
+{\em out} & Output matrix which already has been allocated enough memory to hold the result. rows\+: elements(a); columns\+: elements(b) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{Math.\+h@{Math.\+h}!gsl\+\_\+vector\+\_\+sum\+\_\+elements@{gsl\+\_\+vector\+\_\+sum\+\_\+elements}}
+\index{gsl\+\_\+vector\+\_\+sum\+\_\+elements@{gsl\+\_\+vector\+\_\+sum\+\_\+elements}!Math.\+h@{Math.\+h}}
+\subsubsection[{\texorpdfstring{gsl\+\_\+vector\+\_\+sum\+\_\+elements(gsl\+\_\+vector $\ast$v)}{gsl_vector_sum_elements(gsl_vector *v)}}]{\setlength{\rightskip}{0pt plus 5cm}double gsl\+\_\+vector\+\_\+sum\+\_\+elements (
+\begin{DoxyParamCaption}
+\item[{gsl\+\_\+vector $\ast$}]{v}
+\end{DoxyParamCaption}
+)}\hypertarget{Math_8h_ac3ee773ac32a0ef63f3841eb3696d7ee}{}\label{Math_8h_ac3ee773ac32a0ef63f3841eb3696d7ee}
+
+
+Calculates the sum of all elements of a gsl\+\_\+vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & gsl\+\_\+vector \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+sum over all elements of the vector 
+\end{DoxyReturn}

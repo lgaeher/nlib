@@ -1,0 +1,84 @@
+\hypertarget{NLibLeakyReLuActivationCuda_8h}{}\section{include/\+N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.h File Reference}
+\label{NLibLeakyReLuActivationCuda_8h}\index{include/\+N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h@{include/\+N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h}}
+
+
+This class provides a C\+U\+D\+A-\/implementation of the leaky Re\+Lu-\/activation function.  
+
+
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{NLibLeakyReLuActivationCuda_8h_aa17a01d0431563f71ac8196745a7aeb1}{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda} (D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Computes the leaky Re\+Lu-\/activation function using C\+U\+DA. \end{DoxyCompactList}\item 
+void \hyperlink{NLibLeakyReLuActivationCuda_8h_a9f02af3b77537ea0eccb5747f78db020}{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda} (D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)
+\begin{DoxyCompactList}\small\item\em Computes the first derivative of the leaky Re\+Lu-\/activation function using C\+U\+DA. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+This class provides a C\+U\+D\+A-\/implementation of the leaky Re\+Lu-\/activation function. 
+
+\begin{DoxyAuthor}{Author}
+Lennard Gaeher 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+03/06/2016 
+\end{DoxyDate}
+
+
+\subsection{Function Documentation}
+\index{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h@{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h}!nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda@{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda}}
+\index{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda@{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda}!N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h@{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda(\+D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)}{nlib_leaky_relu_activation_cuda(DATA_TYPE *in, DATA_TYPE *out, unsigned int batch_size, unsigned int neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{in, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{out, }
+\item[{unsigned int}]{batch\+\_\+size, }
+\item[{unsigned int}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLeakyReLuActivationCuda_8h_aa17a01d0431563f71ac8196745a7aeb1}{}\label{NLibLeakyReLuActivationCuda_8h_aa17a01d0431563f71ac8196745a7aeb1}
+
+
+Computes the leaky Re\+Lu-\/activation function using C\+U\+DA. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Pointer to the input vector in device memory. \\
+\hline
+{\em out} & Pointer to the output vector in device memory. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\index{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h@{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h}!nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda@{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda}}
+\index{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda@{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda}!N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h@{N\+Lib\+Leaky\+Re\+Lu\+Activation\+Cuda.\+h}}
+\subsubsection[{\texorpdfstring{nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda(\+D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$in, D\+A\+T\+A\+\_\+\+T\+Y\+P\+E $\ast$out, unsigned int batch\+\_\+size, unsigned int neuron\+\_\+num)}{nlib_leaky_relu_activation_derivative_cuda(DATA_TYPE *in, DATA_TYPE *out, unsigned int batch_size, unsigned int neuron_num)}}]{\setlength{\rightskip}{0pt plus 5cm}void nlib\+\_\+leaky\+\_\+relu\+\_\+activation\+\_\+derivative\+\_\+cuda (
+\begin{DoxyParamCaption}
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{in, }
+\item[{D\+A\+T\+A\+\_\+\+T\+Y\+PE $\ast$}]{out, }
+\item[{unsigned int}]{batch\+\_\+size, }
+\item[{unsigned int}]{neuron\+\_\+num}
+\end{DoxyParamCaption}
+)}\hypertarget{NLibLeakyReLuActivationCuda_8h_a9f02af3b77537ea0eccb5747f78db020}{}\label{NLibLeakyReLuActivationCuda_8h_a9f02af3b77537ea0eccb5747f78db020}
+
+
+Computes the first derivative of the leaky Re\+Lu-\/activation function using C\+U\+DA. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & Pointer to the input vector in device memory. \\
+\hline
+{\em out} & Pointer to the output vector in device memory. \\
+\hline
+{\em batch\+\_\+size} & Number of elements per batch. \\
+\hline
+{\em neuron\+\_\+num} & Number of neurons. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
