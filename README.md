@@ -1,5 +1,7 @@
 # nlib
-A simple C deep learning library
+A simple C deep learning library I wrote back in school for a project that I used for experiments with handwriting recognition. 
+
+The code hasn't been touched in 10 years and obviously shouldn't be used by anyone; this repository just exists so the code doesn't get lost.
 
 # Features
  - A simple and easy-to-use interface; creation and training of networks in just 3 lines of code
